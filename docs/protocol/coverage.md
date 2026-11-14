@@ -36,8 +36,9 @@ M5, M15, retrações e REAL. A validação estrutural não libera publicação.
 | `accounts.profile` | `FeatureNotImplementedError`. | Shape público não homologado. |
 | `market.list_assets` | Lista completa com `mode=None`; elegibilidade OPEN + modo ACTIVE quando filtrado. | 37 entradas, seis elegíveis na nova coleta; fotografia não é allowlist. |
 | `market.get_asset`, `market.get_timeframes` | Símbolo exato, configuração por modo, TTL monotônico e refresh. | Configuração desconhecida falha fechado; execução permanece M1. |
-| `market.get_candles` | GET `/dataProvider/aggregatedTrades`, M1, OHLCV Decimal/UTC, range/limit. | BTCUSDX/ETHUSDX consultados nativamente; resposta esparsa preservada. `CandleGapError` contém candles/lacunas reais. |
-| `market.stream_candles` | M1, filas proprias, receipts, lacunas explicitas; API publica nativa validada BTC/ETH. | Perda encerra iterador; consumidor reinicia explicitamente. |
+| `market.operation_surface` | Snapshot imutável de contas por aliases e inventário, com fontes, geração e TTL. | REAL visível; descoberta não autoriza execução. |
+| `market.get_candles` | GET `/dataProvider/aggregatedTrades`, M1/M5/M15, OHLCV Decimal/UTC, range/limit. | M5/M15 validados em CRXUSDT; exigem configuração ativa. `CandleGapError` contém candles/lacunas reais. |
+| `market.stream_candles` | M1/M5/M15, filas próprias, receipts e lacunas explícitas; amostras nativas documentadas. | Perda encerra iterador; consumidor reinicia explicitamente. |
 | `market.stream_ticker`, `market.stream_order_book` | `FeatureNotImplementedError`. | Fora do recorte. |
 
 Caches válidos não repetem login nem inventário por consulta. Uma geração nova
@@ -70,7 +71,7 @@ Veja [execucao](../order-execution.md) para UNKNOWN, cancelamento e deduplicacao
 | Escopo | Situação |
 | --- | --- |
 | TEST/OPTION/M1 | Consultas, execucao e homologacao publica TEST/OPTION/M1 confirmadas; demais escopos permanecem fora. |
-| TEST/OPTION/M5, M15 | Configuração observada; execução fora do recorte. |
+| TEST/OPTION/M5, M15 | Consulta/stream e ordens normais do navegador observados em CRXUSDT; parser e diagnóstico limitado offline implementados. Publicação Python permanece bloqueada até homologar autorização e agenda nativas. |
 | TEST/RETRACTION_DURATION, RETRACTION_ENDTIME | Sem execução/envelope nativo homologado. |
 | REAL | Sem homologação; runtime recusa seleção/envio. |
 

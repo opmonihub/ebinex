@@ -1,5 +1,14 @@
 # Contrato nativo de ordens TEST OPTION/M1
 
+O parser de eventos também projeta os envelopes OPTION M5/M15 observados pelo
+navegador, sem liberar sua publicação. `validate_option_schedule` verifica o
+timeframe, entrada e duração de 60/300/900 segundos e levanta erro tipado com a
+ordem aceita preservada quando a agenda diverge ou falta. Uma projeção não é
+aceitação de intenção: conta, IDs, símbolo, direção e valor continuam sendo
+comparados ao journal. O histórico de recuperação usa o timeframe da tentativa.
+Veja [evidência e horários](protocol/operation-surface.md) para os limites da
+captura e do diagnóstico experimental.
+
 A execução exige `ClientConfig(enable_test_orders=True)` explícito. O padrão é
 `False`. O snapshot `authorization_ready` indica opt-in habilitado, configuração
 TEST, sessão atual válida, conta TEST confirmada e contexto não fechado. Os demais

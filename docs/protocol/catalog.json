@@ -443,6 +443,80 @@
       "modes": [
         "OPTION"
       ]
+    },
+    {
+      "id": "capture-native-operation-surface",
+      "locator": "docs/protocol/native-operation-surface-report.json",
+      "collected_at": "2026-11-14T13:20:30.561115+00:00",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Native Python HTTP reads via tools/native_operation_surface_probe.py; aggregate and structural projection only; zero orders.",
+      "client_version": null,
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "native-read-only",
+      "fixture_path": "tests/fixtures/protocol/native-operation-surface-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ]
+    },
+    {
+      "id": "capture-native-option-timeframe-market",
+      "locator": "docs/protocol/native-option-timeframe-public-api-report.json",
+      "collected_at": "2026-11-14T13:36:27.927553+00:00",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Bounded native Python read-only history and graph subscription for CRXUSDT M5/M15, followed by public get_candles/stream_candles verification; zero orders.",
+      "client_version": null,
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "native-read-only",
+      "fixture_path": "tests/fixtures/protocol/native-option-timeframe-market-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-browser-option-m5-order",
+      "locator": "docs/protocol/browser-option-m5-order-report.json",
+      "collected_at": "2026-11-14T16:00:50.266Z",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Explicitly authorized normal TEST browser click, one CRXUSDT OPTION BULL M5, investment 1. Passive STOMP projection; bounded GET /orders through platform HTTP client, exact client identity/context matched in memory.",
+      "client_version": "TraderoomPage-DDq1Srcy.js",
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "browser-demo",
+      "fixture_path": "tests/fixtures/protocol/browser-option-m5-order-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-browser-option-m15-order",
+      "locator": "docs/protocol/browser-option-m15-order-report.json",
+      "collected_at": "2026-11-14T16:00:50.266Z",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Explicitly authorized normal TEST browser click, one CRXUSDT OPTION BULL M15, investment 1. Passive STOMP projection; bounded GET /orders through platform HTTP client, exact client identity/context matched in memory.",
+      "client_version": "TraderoomPage-DDq1Srcy.js",
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "browser-demo",
+      "fixture_path": "tests/fixtures/protocol/browser-option-m15-order-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
     }
   ],
   "http_contracts": [
@@ -611,6 +685,15 @@
           "provenance": "observed-traffic",
           "source_ids": [
             "capture-native-sdk-session"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-operation-surface",
+          "statement": "Native authenticated TEST session listed REAL and TEST trading environments; identifiers and balances omitted. No REAL execution was exercised.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-operation-surface"
           ],
           "validation_layer": "wire"
         }
@@ -790,6 +873,15 @@
             "capture-native-sdk-session"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "native-operation-surface",
+          "statement": "Native TEST inventory returned 37 assets; OPTION M5/M15 active in three OPEN assets; retraction modes INACTIVE. Configuration is not execution homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-operation-surface"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -959,6 +1051,15 @@
             "capture-native-sdk-session"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "native-m5-m15-market",
+          "statement": "Native TEST OPTION CRXUSDT M5/M15 history and trade OHLCV observed, with SUBSCRIBE/UNSUBSCRIBE receipts; public API verified in a separate sample. This does not evidence execution payloads or long-term continuity.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-option-timeframe-market"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -1104,6 +1205,15 @@
             "capture-http"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "native-operation-surface",
+          "statement": "Native TEST GET returned 19 records with structural projection only; field meanings remain unresolved.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-operation-surface"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -1112,6 +1222,23 @@
         },
         "errors": {
           "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        },
+        "native_shape_projection": {
+          "type": "array",
+          "count": 19,
+          "truncated": false,
+          "item_shapes": [
+            {
+              "type": "object",
+              "field_count": 2,
+              "truncated": false,
+              "field_value_shapes": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          ]
         }
       },
       "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
@@ -1209,6 +1336,24 @@
           "provenance": "observed-traffic",
           "source_ids": [
             "capture-native-sdk-session"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "option-m5-browser-contract",
+          "statement": "Browser TEST CRXUSDT OPTION M5: one investment-1 BULL accepted, settled WIN, schedule confirmed by exact client-ID/context history. Browser interactionProof present/redacted; native Python proof omission remains unverified. This does not authorize SDK publication.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-browser-option-m5-order"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "option-m15-browser-contract",
+          "statement": "Browser TEST CRXUSDT OPTION M15: one investment-1 BULL accepted, settled WIN, schedule confirmed by exact client-ID/context history. Browser interactionProof present/redacted; native Python proof omission remains unverified. This does not authorize SDK publication.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-browser-option-m15-order"
           ],
           "validation_layer": "wire"
         }
@@ -1320,6 +1465,15 @@
             "design-continuous-summary"
           ],
           "validation_layer": "inference"
+        },
+        {
+          "topic": "native-operation-surface",
+          "statement": "Native TEST GET returned an object with four fields containing arrays; names, values and field meanings remain unresolved.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-operation-surface"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -1328,6 +1482,81 @@
         },
         "errors": {
           "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        },
+        "native_shape_projection": {
+          "type": "object",
+          "field_count": 4,
+          "truncated": false,
+          "field_value_shapes": [
+            {
+              "type": "array",
+              "count": 2,
+              "truncated": false,
+              "item_shapes": [
+                {
+                  "type": "object",
+                  "field_count": 2,
+                  "truncated": false,
+                  "field_value_shapes": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "count": 3,
+              "truncated": false,
+              "item_shapes": [
+                {
+                  "type": "object",
+                  "field_count": 2,
+                  "truncated": false,
+                  "field_value_shapes": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "count": 6,
+              "truncated": false,
+              "item_shapes": [
+                {
+                  "type": "object",
+                  "field_count": 2,
+                  "truncated": false,
+                  "field_value_shapes": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "count": 37,
+              "truncated": false,
+              "item_shapes": [
+                {
+                  "type": "object",
+                  "field_count": 2,
+                  "truncated": false,
+                  "field_value_shapes": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       },
       "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
@@ -1337,7 +1566,7 @@
         "q-history-pagination"
       ],
       "conflicts": [],
-      "validation_status": "unverified",
+      "validation_status": "partial",
       "python_validation": "unverified",
       "scope_evidenced": false,
       "ready_for_integration": false,
@@ -1647,6 +1876,15 @@
             "capture-native-m1-graph-contract"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "native-m5-m15-market",
+          "statement": "Native TEST OPTION CRXUSDT M5/M15 history and trade OHLCV observed, with SUBSCRIBE/UNSUBSCRIBE receipts; public API verified in a separate sample. This does not evidence execution payloads or long-term continuity.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-option-timeframe-market"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -1714,6 +1952,15 @@
             "capture-native-m1-graph-contract"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "native-m5-m15-market",
+          "statement": "Native TEST OPTION CRXUSDT M5/M15 history and trade OHLCV observed, with SUBSCRIBE/UNSUBSCRIBE receipts; public API verified in a separate sample. This does not evidence execution payloads or long-term continuity.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-option-timeframe-market"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -1773,6 +2020,15 @@
           "provenance": "observed-traffic",
           "source_ids": [
             "capture-native-m1-graph-contract"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-m5-m15-market",
+          "statement": "Native TEST OPTION CRXUSDT M5/M15 history and trade OHLCV observed, with SUBSCRIBE/UNSUBSCRIBE receipts; public API verified in a separate sample. This does not evidence execution payloads or long-term continuity.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-option-timeframe-market"
           ],
           "validation_layer": "wire"
         }
@@ -2248,6 +2504,24 @@
             "capture-native-demo-single-order"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "option-m5-browser-contract",
+          "statement": "Browser TEST CRXUSDT OPTION M5: one investment-1 BULL accepted, settled WIN, schedule confirmed by exact client-ID/context history. Browser interactionProof present/redacted; native Python proof omission remains unverified. This does not authorize SDK publication.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-browser-option-m5-order"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "option-m15-browser-contract",
+          "statement": "Browser TEST CRXUSDT OPTION M15: one investment-1 BULL accepted, settled WIN, schedule confirmed by exact client-ID/context history. Browser interactionProof present/redacted; native Python proof omission remains unverified. This does not authorize SDK publication.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-browser-option-m15-order"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -2341,6 +2615,24 @@
           "provenance": "observed-traffic",
           "source_ids": [
             "capture-native-demo-single-order"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "option-m5-browser-contract",
+          "statement": "Browser TEST CRXUSDT OPTION M5: one investment-1 BULL accepted, settled WIN, schedule confirmed by exact client-ID/context history. Browser interactionProof present/redacted; native Python proof omission remains unverified. This does not authorize SDK publication.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-browser-option-m5-order"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "option-m15-browser-contract",
+          "statement": "Browser TEST CRXUSDT OPTION M15: one investment-1 BULL accepted, settled WIN, schedule confirmed by exact client-ID/context history. Browser interactionProof present/redacted; native Python proof omission remains unverified. This does not authorize SDK publication.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-browser-option-m15-order"
           ],
           "validation_layer": "wire"
         }
@@ -3352,6 +3644,24 @@
           "source_ids": [
             "capture-demo-one",
             "capture-boundary-orders"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "option-m5-browser-contract",
+          "statement": "Browser TEST CRXUSDT OPTION M5: one investment-1 BULL accepted, settled WIN, schedule confirmed by exact client-ID/context history. Browser interactionProof present/redacted; native Python proof omission remains unverified. This does not authorize SDK publication.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-browser-option-m5-order"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "option-m15-browser-contract",
+          "statement": "Browser TEST CRXUSDT OPTION M15: one investment-1 BULL accepted, settled WIN, schedule confirmed by exact client-ID/context history. Browser interactionProof present/redacted; native Python proof omission remains unverified. This does not authorize SDK publication.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-browser-option-m15-order"
           ],
           "validation_layer": "wire"
         }
@@ -5311,8 +5621,8 @@
       ],
       "scoped_gaps": {
         "TEST/OPTION/M1": "Mode-specific inventory derivation implemented; configuration does not prove order support.",
-        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
-        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M5": "Native CRXUSDT market query and stream sample verified. Other assets require active native configuration; execution payload/authorization/settlement remain unverified.",
+        "TEST/OPTION/M15": "Native CRXUSDT market query and stream sample verified. Other assets require active native configuration; execution payload/authorization/settlement remain unverified.",
         "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
         "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
         "REAL": "Outside this change execution scope; no operational native support demonstrated."
@@ -5364,8 +5674,8 @@
       ],
       "scoped_gaps": {
         "TEST/OPTION/M1": "M1 REST query implemented; native sparse BTCUSDX/ETHUSDX samples; stream pending.",
-        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
-        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M5": "Native CRXUSDT market query and stream sample verified. Other assets require active native configuration; execution payload/authorization/settlement remain unverified.",
+        "TEST/OPTION/M15": "Native CRXUSDT market query and stream sample verified. Other assets require active native configuration; execution payload/authorization/settlement remain unverified.",
         "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
         "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
         "REAL": "Outside this change execution scope; no operational native support demonstrated."
@@ -5420,8 +5730,8 @@
       ],
       "scoped_gaps": {
         "TEST/OPTION/M1": "Public M1 stream confirmed on BTCUSDX and ETHUSDX for eight seconds each, 10 and 5 candles, cleanup confirmed; long-running stream not measured.",
-        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
-        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M5": "Native CRXUSDT market query and stream sample verified. Other assets require active native configuration; execution payload/authorization/settlement remain unverified.",
+        "TEST/OPTION/M15": "Native CRXUSDT market query and stream sample verified. Other assets require active native configuration; execution payload/authorization/settlement remain unverified.",
         "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
         "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
         "REAL": "Outside this change execution scope; no operational native support demonstrated."
@@ -6077,6 +6387,60 @@
       ],
       "scoped_gaps": {
         "TEST/OPTION/M1": "Immutable counters and latest elapsed milliseconds only, without private identities; no percentile claim.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
+    },
+    {
+      "method": "market.operation_surface",
+      "contract_ids": [
+        "http-accounts-list",
+        "http-assets"
+      ],
+      "gap": "Read-only aliases and dynamic configuration; discovery does not authorize execution. REAL and inactive modes remain non-operational.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Mode-specific inventory derivation implemented; configuration does not prove order support."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Mode-specific inventory derivation implemented; configuration does not prove order support.",
+        "TEST/OPTION/M5": "Native CRXUSDT market query and stream sample verified. Other assets require active native configuration; execution payload/authorization/settlement remain unverified.",
+        "TEST/OPTION/M15": "Native CRXUSDT market query and stream sample verified. Other assets require active native configuration; execution payload/authorization/settlement remain unverified.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
         "REAL": "Outside this change execution scope; no operational native support demonstrated."
       }
     }

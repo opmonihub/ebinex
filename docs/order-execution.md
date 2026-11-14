@@ -44,6 +44,15 @@ segundos antes da vela, descontando orçamento de transporte e incerteza do
 relógio. O deadline monotônico é conferido também sob o lock de envio.
 Isso limita o início local; não garante recepção do servidor no horário.
 
+Chamadas concorrentes entram em uma fila limitada do cliente. O SDK serializa
+preparo, publicação e espera pelo aceite autoritativo; depois do aceite, outras
+ordens podem ser enviadas enquanto a anterior aguarda liquidação. Cada chamada
+conserva seu deadline e obtém cotação após ser admitida. Ambiguidade ou erro de
+agenda bloqueia chamadas já enfileiradas, que ficam NOT_SENT sem substituir alvo.
+Sinais independentes posteriores mantêm a política de observação sem replay.
+Falha de journal bloqueia execução nesse cliente até seu encerramento; abrir
+outro exige novamente validação do armazenamento e reconciliação.
+
 O journal persiste intenção, hash e `clientOrderID` estável antes de publicar;
 `DISPATCHING` deve estar durável e confirmado antes dos bytes. Chamadas iguais
 com a mesma identidade acompanham a tentativa existente. Mudança da intenção
@@ -70,6 +79,13 @@ Não provocam cancelamento automático ou segundo envio.
 de conta, sinal ou ordem. São últimas amostras/contagens, sem percentis presumidos.
 O [harness manual](../tools/native_order_homologation.py) limita operações TEST
 explicitamente e produz relatório sanitizado separado da suíte offline.
+
+O [teste de carga M1](m1-load-test.md) possui um executor manual separado para
+50 tentativas em cinco lotes de dez, com eventos incrementais, checkpoints e
+reconciliação sem reenvio. Sua execução TEST exige opt-in explícito; o executor
+anterior mantém o limite de duas ordens.
+O [diagnóstico técnico](m1-reliability-debug-2026-11-14.md) registra a investigação
+de concorrência e journal com evidências nativas, sem usar ganho/perda como critério.
 
 Para um exemplo executável completamente offline, o cenário
 [`test_public_order_path_accepts_pending_and_tracks_terminal`](../tests/unit/test_order_execution.py)

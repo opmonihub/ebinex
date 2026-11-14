@@ -1,4 +1,4 @@
-# Candles M1
+# Candles OPTION M1, M5 e M15
 
 `market.get_candles(symbol, "M1", *, start, end, limit=500)` consulta
 `GET /dataProvider/aggregatedTrades` com Authorization e accountId da conta TEST
@@ -7,7 +7,7 @@ milissegundos Unix e `limit`. A consulta não faz login, não recarrega o invent
 e não inicia polling. Mudança de sessão/conta durante o I/O invalida a resposta.
 
 `start` e `end` exigem timezone, precisão de milissegundos e `start < end`; os
-valores são normalizados em UTC sem arredondar. Somente M1 está implementado.
+valores são normalizados em UTC sem arredondar. M1, M5 e M15 estão implementados.
 `limit` deve ser inteiro entre 1 e 500: esse teto e o padrão 500 são políticas
 locais do SDK, não limites máximos comprovados do servidor.
 
@@ -16,7 +16,7 @@ milissegundos e valores OHLCV numéricos, normalmente strings. A projeção perm
 somente esses campos, converte números em `Decimal` e timestamps em datetimes UTC.
 Os candles são imutáveis e retornados em ordem crescente. Campos auxiliares como
 `n/f/u/vw` não são interpretados. Booleanos, valores não finitos, preços não
-positivos, volume negativo, OHLC inconsistente, timestamp desalinhado de M1,
+positivos, volume negativo, OHLC inconsistente, timestamp desalinhado do timeframe,
 duplicatas, registros fora do intervalo solicitado ou quantidade acima de `limit`
 geram `TransportError`; dados inválidos não são descartados silenciosamente.
 
@@ -34,13 +34,13 @@ BTCUSDX e ETHUSDX com `limit=2` retornaram dois timestamps distantes dentro do
 intervalo, deixando minutos intermediários ausentes. Essa amostra não sustenta
 que `limit` devolva as primeiras linhas nem que o intervalo seja contínuo.
 
-Quando timestamps retornados não são consecutivos em M1, a consulta levanta
+Quando timestamps retornados não são consecutivos no timeframe, a consulta levanta
 `CandleGapError`, subclasse local de `TransportError`, disponível em
 `ebinex_sdk.services.market`. A exceção contém:
 
 - `candles`: tupla dos candles reais válidos, ordenados, sem dados fabricados.
 - `gaps`: tupla de pares de datetimes UTC, indicando primeiro e último timestamp
-  M1 ausente entre dois candles recebidos, ambos inclusivos.
+  ausente entre dois candles recebidos, ambos inclusivos.
 
 Exemplo de tratamento:
 
@@ -129,3 +129,28 @@ overflow, timestamps e reinício explícito em outra geração; não são captur
 O [probe da fachada](protocol/native-sdk-session-report.json)
 também verificou a chamada pública em BTCUSDX/ETHUSDX: dois candles por ativo,
 sem lacuna interna nessa amostra. Isso não invalida a resposta esparsa anterior.
+
+## Expansão de leitura M5/M15
+
+`get_candles` e `stream_candles` aceitam M5/M15 com `mode="OPTION"`, o padrão.
+Antes da consulta ou inscrição adicional, verificam o inventário da sessão/conta:
+mercado OPEN, modalidade ACTIVE e timeframe configurado. O cache respeita a mesma
+geração e seu TTL; não há allowlist fixa de símbolos. M1 preserva seu contrato de
+consulta anterior, sem acrescentar uma requisição de inventário por chamada.
+
+O intervalo de alinhamento e de lacunas passa a ser 300 s em M5 e 900 s em M15.
+O destino de stream é `/topic/graph:{symbol}:{timeframe}`, com o mesmo envelope
+`trade` e validações de símbolo, timeframe, geração, OHLCV e continuidade. Não há
+agregação sintética de candles M1 para simular esses timeframes.
+
+H1/D1 e modos de retração não possuem suporte de candles liberado. São recusados
+com `UnsupportedMarketError` antes do I/O da operação, em vez de retornarem dados
+vazios. `get_timeframes` recusa modalidades ausentes ou INACTIVE com o mesmo tipo.
+
+A [amostra de transporte](protocol/native-option-timeframe-market-report.json)
+confirmou histórico e `trade` em CRXUSDT M5/M15, além dos receipts. Uma
+[amostra posterior da API pública](protocol/native-option-timeframe-public-api-report.json)
+validou três candles históricos e uma atualização por timeframe, com liberação
+de listeners e inscrições. A [fixture documental](../tests/fixtures/protocol/native-option-timeframe-market-projection.json)
+mantém essas amostras separadas. Foram leituras TEST, sem ordens; não comprovam
+execução, liquidação, continuidade prolongada ou disponibilidade universal.

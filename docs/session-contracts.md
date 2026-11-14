@@ -6,6 +6,11 @@ abre conexões nem lê arquivos de sessão ou chaves. Os parâmetros opcionais
 fornecer dependências
 explícitas; todos os serviços do cliente recebem o mesmo contexto interno. O
 transporte HTTP padrão é criado somente no primeiro uso. O SDK não carrega `.env`.
+`accounts.select` só permite TEST, recusa tentativas ativas/não resolvidas e valida
+o journal de destino antes de trocar conta e geração. Se houver cancelamento após
+iniciada a gravação protegida, termina o commit coerente antes de propagar o
+cancelamento; reconsulte a conta selecionada. Invalidação concorrente durante a
+gravação remove autenticação e exige nova validação, preservando os journals.
 `websocket_factory` produz um transporte novo por tentativa de conexão; não pode
 ser combinado com `websocket`. Uma instância única injetada não substitui uma
 factory quando a recuperação exige outro transporte.

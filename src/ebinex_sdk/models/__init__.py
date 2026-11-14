@@ -10,12 +10,21 @@ from ebinex_sdk.models.reconciliation import (
     ReconciliationStatus,
 )
 from ebinex_sdk.models.session import Session
+from ebinex_sdk.models.surface import (
+    AccountSurface,
+    AssetSurface,
+    ModeSurface,
+    OperationSurface,
+    TimeframeSurface,
+)
 
 __all__ = [
     "Account",
     "AccountEnvironment",
+    "AccountSurface",
     "Asset",
     "AssetMode",
+    "AssetSurface",
     "Balance",
     "BrokerClockEstimate",
     "Candle",
@@ -23,6 +32,8 @@ __all__ = [
     "ConnectionState",
     "HistoricalOrder",
     "MarketEvent",
+    "ModeSurface",
+    "OperationSurface",
     "Order",
     "OrderCorrelation",
     "OrderRequest",
@@ -33,4 +44,5 @@ __all__ = [
     "ReconciliationResult",
     "ReconciliationStatus",
     "Session",
+    "TimeframeSurface",
 ]

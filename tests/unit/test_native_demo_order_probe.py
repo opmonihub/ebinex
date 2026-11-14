@@ -408,15 +408,25 @@ def test_parameter_shape_or_ambiguity_fails_without_guessing(document: Any) -> N
 
 
 @pytest.mark.parametrize("historical_status", ["PENDING", "WIN", "LOSE"])
+@pytest.mark.parametrize("frame", ["M1", "M5", "M15"])
+@pytest.mark.parametrize("schedule_offset", [0, 60])
 async def test_terminal_event_requires_history_and_never_regresses_journal(
     tmp_path: Path,
     historical_status: str,
+    frame: str,
+    schedule_offset: int,
 ) -> None:
     settings = config(tmp_path).auth_persistence.storage
     assert settings is not None
     store = ProtectedStore(settings)
     await store.open()
-    attempt = entry()
+    from datetime import timedelta
+
+    duration = probe.OPTION_DURATION[frame]
+    request = entry().request.model_copy(
+        update={"timeframe": frame, "symbol": "BTCUSDX" if frame == "M1" else "CRXUSDT"}
+    )
+    attempt = entry().model_copy(update={"request": request})
     queue: asyncio.Queue[ReceivedEvent] = asyncio.Queue()
     queue.put_nowait(
         ReceivedEvent(
@@ -426,15 +436,19 @@ async def test_terminal_event_requires_history_and_never_regresses_journal(
                     "id": "synthetic-broker",
                     "accountId": binding().account_id,
                     "clientOrderId": attempt.client_order_id,
-                    "symbol": "BTCUSDX",
+                    "symbol": request.symbol,
                     "binaryOrderType": "OPTION",
-                    "candleTimeFrame": "M1",
+                    "candleTimeFrame": frame,
                     "direction": "BULL",
                     "invest": 1,
                     "status": "WIN",
                     "environment": "TEST",
-                    "candleStartTime": attempt.intended_entry_at.isoformat(),
-                    "candleEndTime": "2026-11-14T12:02:00+00:00",
+                    "candleStartTime": (
+                        attempt.intended_entry_at + timedelta(seconds=schedule_offset)
+                    ).isoformat(),
+                    "candleEndTime": (
+                        attempt.intended_entry_at + timedelta(seconds=duration + schedule_offset)
+                    ).isoformat(),
                 }
             ),
             1,
@@ -446,8 +460,9 @@ async def test_terminal_event_requires_history_and_never_regresses_journal(
     async def reconcile(**kwargs: Any) -> SimpleNamespace:
         nonlocal now, history_calls
         assert kwargs["client_order_id"] == attempt.client_order_id
+        assert kwargs["timeframes"] == (frame,)
         history_calls += 1
-        now = 150
+        now = duration * 2 + 30
         return SimpleNamespace(
             order=Order(
                 id="synthetic-broker",
@@ -456,7 +471,7 @@ async def test_terminal_event_requires_history_and_never_regresses_journal(
                 status=historical_status,
                 request=attempt.request,
                 accepted_entry_at=attempt.intended_entry_at,
-                accepted_duration=60,
+                accepted_duration=duration,
             )
         )
 
@@ -475,6 +490,8 @@ async def test_terminal_event_requires_history_and_never_regresses_journal(
         durable = await store.read_journal(binding(), attempt.signal_id)
         assert durable is not None and durable.state == "TERMINAL"
         assert report["status"] == "WIN"
-        assert bool(report.get("native_test_confirmed")) is (historical_status == "WIN")
+        assert bool(report.get("native_test_confirmed")) is (
+            historical_status == "WIN" and not schedule_offset
+        )
     finally:
         await store.close()

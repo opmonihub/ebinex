@@ -314,7 +314,7 @@ def test_accepted_schedule_is_preserved_for_execution_mismatch_diagnosis(
         {"invest": True},
         {"profit": "NaN"},
         {"price": "Infinity"},
-        {"candleTimeFrame": "M5"},
+        {"candleTimeFrame": "H1"},
         {"candleStartTime": "2026-11-14T11:27:00"},
         {"candleEndTime": "2026-11-14T11:26:00+00:00"},
         {"id": ""},

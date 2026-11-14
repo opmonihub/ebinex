@@ -94,7 +94,8 @@ async def test_dynamic_eligibility_preserves_exact_symbols_and_complete_inventor
         "CLOSEDUSDT",
     ]
     assert (await service.get_asset("BTCUSDT")).modes["OPTION"].status == "INACTIVE"
-    assert await service.get_timeframes("BTCUSDT") == ()
+    with pytest.raises(TransportError):
+        await service.get_timeframes("BTCUSDT")
     assert await service.get_timeframes("BTCUSDX") == ("M1", "M5")
     assert await service.list_assets(timeframe="M15") == ()
     assert len(calls) == 1

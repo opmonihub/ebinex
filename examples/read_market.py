@@ -39,7 +39,12 @@ async def main(*, live_read_only: bool = False) -> None:
         async with asyncio.timeout(45):
             await client.connect()
             assets = await client.market.list_assets(mode="OPTION", timeframe="M1")
+            surface = await client.market.operation_surface()
             print(f"Ativos elegíveis OPTION/M1: {len(assets)}")
+            print(
+                f"Ambientes observados: {sorted({a.environment.value for a in surface.accounts})}"
+            )
+            print(f"Geração da superfície: {surface.generation}")
             print(f"STOMP conectado: {client.is_connected}")
             print(f"Ordens prontas: {client.readiness.orders_ready}")
     except TimeoutError:

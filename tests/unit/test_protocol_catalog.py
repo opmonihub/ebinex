@@ -17,7 +17,8 @@ OPERATIONS = (
     "client.__aenter__ client.__aexit__ auth.login auth.restore auth.authenticate "
     "auth.invalidate_local auth.logout accounts.list "
     "accounts.select accounts.balance accounts.profile market.list_assets market.get_asset "
-    "market.get_timeframes market.get_candles market.stream_candles market.stream_ticker "
+    "market.get_timeframes market.operation_surface market.get_candles "
+    "market.stream_candles market.stream_ticker "
     "market.stream_order_book orders.place orders.get orders.wait_result orders.history "
     "orders.reconcile orders.diagnostics"
 ).split()

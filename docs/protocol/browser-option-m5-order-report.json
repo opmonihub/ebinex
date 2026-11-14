@@ -1,0 +1,1715 @@
+{
+  "kind": "browser-TEST-option-timeframe-order",
+  "at": "2026-11-14T16:00:50.266Z",
+  "scope": {
+    "direction": "BULL",
+    "environment": "TEST",
+    "investment": 1,
+    "max_orders": 1,
+    "mode": "OPTION",
+    "symbol": "CRXUSDT",
+    "timeframes": [
+      "M5"
+    ]
+  },
+  "orders_sent": 1,
+  "public_orders_place_used": false,
+  "native_python_execution_homologated": false,
+  "acceptance_observed": true,
+  "terminal_observed": true,
+  "status": "WIN",
+  "history_exact_client_identity_and_context": true,
+  "broker_identity_equality_independently_recorded": false,
+  "accepted_schedule_confirmed_in_history": true,
+  "schedule": {
+    "entry_at_utc": "2026-11-14T15:35:00+00:00",
+    "end_at_utc": "2026-11-14T15:40:00+00:00",
+    "duration_seconds": 300,
+    "display_timezone": "America/Sao_Paulo",
+    "display_offset_on_sample_date": "-03:00",
+    "entry_at_display": "2026-11-14T12:35:00-03:00",
+    "end_at_display": "2026-11-14T12:40:00-03:00",
+    "clock_drift_measured": false
+  },
+  "authorization_observation": {
+    "interaction_proof_present": true,
+    "proof_material_retained": false,
+    "native_python_proof_omission_verified": false
+  },
+  "unresolved": [
+    "Native Python authorization without browser proof",
+    "Outgoing asset value was discarded; only its observed type is retained",
+    "Broker ID equality was not separately retained by the client-ID observer"
+  ],
+  "preflights": [
+    {
+      "account_generation": 1,
+      "asset_active": true,
+      "at": "2026-11-14T15:33:52.559Z",
+      "buy_enabled": true,
+      "candleTimeframe": "M5",
+      "chartCandleTimeframe": "M5",
+      "chart_ready": true,
+      "environment": "TEST",
+      "frame": "M5",
+      "investment_one": true,
+      "operationMode": "OPTION",
+      "order_channel_ready": true,
+      "phase": "HEALTHY",
+      "symbol": "CRXUSDT",
+      "test_label_confirmed": true,
+      "transport_connected": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-14T15:33:52.651Z",
+      "command": "SEND",
+      "destination": "/user/topic/execute",
+      "payload": {
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": 1794670800000,
+        "candleTimeFrame": "M5",
+        "clientOrderId": "client-order-m5",
+        "direction": "BULL",
+        "interactionProof": "[REDACTED]",
+        "invest": "1",
+        "price": 106.7756,
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "integer"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "interactionProof": {
+          "type": "object"
+        },
+        "invest": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "source": "browser-stomp-send",
+      "wire_queued": true
+    },
+    {
+      "at": "2026-11-14T15:33:52.771Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": "2026-11-14T15:40:00.000+00:00",
+        "candleStartTime": "2026-11-14T15:35:00.000+00:00",
+        "candleTimeFrame": "M5",
+        "clientOrderId": "client-order-m5",
+        "createdAt": "2026-11-14T15:33:52.767+00:00",
+        "createdAtBrokerTime": "2026-11-14T15:33:52.767+00:00",
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "price": 106.7756,
+        "status": "PENDING",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "null"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "string"
+        },
+        "candleStartTime": {
+          "type": "string"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "null"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "null"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "createdAtBrokerTime": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "null"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "null"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "null"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "null"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-stomp-message"
+    },
+    {
+      "at": "2026-11-14T15:33:52.793Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": 1794670800000,
+        "candleStartTime": 1794670500000,
+        "candleTimeFrame": "M5",
+        "clientOrderId": "client-order-m5",
+        "createdAt": 1794670432767,
+        "createdAtBrokerTime": 1794670432767,
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "price": 106.7756,
+        "status": "PENDING",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "null"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "integer"
+        },
+        "candleStartTime": {
+          "type": "integer"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "null"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "null"
+        },
+        "createdAt": {
+          "type": "integer"
+        },
+        "createdAtBrokerTime": {
+          "type": "integer"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "null"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "null"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "null"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "null"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-stomp-message"
+    },
+    {
+      "at": "2026-11-14T15:34:44.623Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accept": 0,
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": 1794670800000,
+        "candleStartTime": 1794670500000,
+        "candleTimeFrame": "M5",
+        "clientOrderId": "client-order-m5",
+        "createdAt": 1794670432767,
+        "createdAtBrokerTime": 1794670432767,
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "loss": 0,
+        "price": 106.7756,
+        "profit": 0,
+        "refund": 0,
+        "status": "PENDING",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "integer"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "integer"
+        },
+        "candleStartTime": {
+          "type": "integer"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "null"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "null"
+        },
+        "createdAt": {
+          "type": "integer"
+        },
+        "createdAtBrokerTime": {
+          "type": "integer"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "integer"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "integer"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "integer"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "integer"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-stomp-message"
+    },
+    {
+      "at": "2026-11-14T15:35:00.359Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accept": 1,
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": 1794670800000,
+        "candleStartTime": 1794670500000,
+        "candleTimeFrame": "M5",
+        "clientOrderId": "client-order-m5",
+        "cop": 106.8344,
+        "createdAt": 1794670432767,
+        "createdAtBrokerTime": 1794670432767,
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "loss": 0,
+        "price": 106.7756,
+        "profit": 0,
+        "refund": 0,
+        "status": "OPEN",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "integer"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "integer"
+        },
+        "candleStartTime": {
+          "type": "integer"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "null"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "integer"
+        },
+        "createdAtBrokerTime": {
+          "type": "integer"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "integer"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "integer"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "integer"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "integer"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-stomp-message"
+    },
+    {
+      "at": "2026-11-14T15:38:05.831Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accept": 1,
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": 1794670800000,
+        "candleStartTime": 1794670500000,
+        "candleTimeFrame": "M5",
+        "clientOrderId": "client-order-m5",
+        "cop": 106.8344,
+        "createdAt": 1794670432767,
+        "createdAtBrokerTime": 1794670432767,
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "loss": 0,
+        "price": 106.7756,
+        "profit": 0,
+        "refund": 0,
+        "status": "OPEN",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "integer"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "integer"
+        },
+        "candleStartTime": {
+          "type": "integer"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "null"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "integer"
+        },
+        "createdAtBrokerTime": {
+          "type": "integer"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "integer"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "integer"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "integer"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "integer"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-stomp-message"
+    },
+    {
+      "at": "2026-11-14T15:40:00.745Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accept": 1,
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": 1794670800000,
+        "candleStartTime": 1794670500000,
+        "candleTimeFrame": "M5",
+        "ccp": 106.9908,
+        "clientOrderId": "client-order-m5",
+        "cop": 106.8344,
+        "createdAt": 1794670432767,
+        "createdAtBrokerTime": 1794670432767,
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "loss": 0,
+        "price": 106.7756,
+        "profit": 0.9,
+        "refund": 0,
+        "status": "WIN",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "integer"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "integer"
+        },
+        "candleStartTime": {
+          "type": "integer"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "number"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "integer"
+        },
+        "createdAtBrokerTime": {
+          "type": "integer"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "number"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "integer"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "number"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "integer"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-stomp-message"
+    },
+    {
+      "at": "2026-11-14T15:48:02.668Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accept": 1,
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": "2026-11-14T15:40:00.000+00:00",
+        "candleStartTime": "2026-11-14T15:35:00.000+00:00",
+        "candleTimeFrame": "M5",
+        "ccp": 106.9908,
+        "clientOrderId": "client-order-m5",
+        "cop": 106.8344,
+        "createdAt": "2026-11-14T15:33:52.767+00:00",
+        "createdAtBrokerTime": "2026-11-14T15:33:52.767+00:00",
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "loss": 0,
+        "price": 106.7756,
+        "profit": 0.9,
+        "refund": 0,
+        "status": "WIN",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "integer"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "string"
+        },
+        "candleStartTime": {
+          "type": "string"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "number"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "createdAtBrokerTime": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "number"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "integer"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "number"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "integer"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-http-history"
+    },
+    {
+      "at": "2026-11-14T15:51:39.718Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accept": 1,
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": "2026-11-14T15:40:00.000+00:00",
+        "candleStartTime": "2026-11-14T15:35:00.000+00:00",
+        "candleTimeFrame": "M5",
+        "ccp": 106.9908,
+        "clientOrderId": "client-order-m5",
+        "cop": 106.8344,
+        "createdAt": "2026-11-14T15:33:52.767+00:00",
+        "createdAtBrokerTime": "2026-11-14T15:33:52.767+00:00",
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "loss": 0,
+        "price": 106.7756,
+        "profit": 0.9,
+        "refund": 0,
+        "status": "WIN",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "integer"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "string"
+        },
+        "candleStartTime": {
+          "type": "string"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "number"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "createdAtBrokerTime": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "number"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "integer"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "number"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "integer"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-http-history"
+    },
+    {
+      "at": "2026-11-14T16:00:01.359Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accept": 1,
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": "2026-11-14T15:40:00.000+00:00",
+        "candleStartTime": "2026-11-14T15:35:00.000+00:00",
+        "candleTimeFrame": "M5",
+        "ccp": 106.9908,
+        "clientOrderId": "client-order-m5",
+        "cop": 106.8344,
+        "createdAt": "2026-11-14T15:33:52.767+00:00",
+        "createdAtBrokerTime": "2026-11-14T15:33:52.767+00:00",
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "loss": 0,
+        "price": 106.7756,
+        "profit": 0.9,
+        "refund": 0,
+        "status": "WIN",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "integer"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "string"
+        },
+        "candleStartTime": {
+          "type": "string"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "number"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "createdAtBrokerTime": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "number"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "integer"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "number"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "integer"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-http-history"
+    },
+    {
+      "at": "2026-11-14T16:00:01.712Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accept": 1,
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": "2026-11-14T15:40:00.000+00:00",
+        "candleStartTime": "2026-11-14T15:35:00.000+00:00",
+        "candleTimeFrame": "M5",
+        "ccp": 106.9908,
+        "clientOrderId": "client-order-m5",
+        "cop": 106.8344,
+        "createdAt": "2026-11-14T15:33:52.767+00:00",
+        "createdAtBrokerTime": "2026-11-14T15:33:52.767+00:00",
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "loss": 0,
+        "price": 106.7756,
+        "profit": 0.9,
+        "refund": 0,
+        "status": "WIN",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "integer"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "string"
+        },
+        "candleStartTime": {
+          "type": "string"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "number"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "createdAtBrokerTime": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "number"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "integer"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "number"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "integer"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-http-history"
+    },
+    {
+      "at": "2026-11-14T16:00:44.301Z",
+      "client_id_matched": true,
+      "context_matched": true,
+      "payload": {
+        "accept": 1,
+        "accountId": "account-demo",
+        "binaryOrderType": "OPTION",
+        "candleEndTime": "2026-11-14T15:40:00.000+00:00",
+        "candleStartTime": "2026-11-14T15:35:00.000+00:00",
+        "candleTimeFrame": "M5",
+        "ccp": 106.9908,
+        "clientOrderId": "client-order-m5",
+        "cop": 106.8344,
+        "createdAt": "2026-11-14T15:33:52.767+00:00",
+        "createdAtBrokerTime": "2026-11-14T15:33:52.767+00:00",
+        "direction": "BULL",
+        "environment": "TEST",
+        "fingerprintOrderId": "[REDACTED]",
+        "id": "order-m5",
+        "invest": 1,
+        "loss": 0,
+        "price": 106.7756,
+        "profit": 0.9,
+        "refund": 0,
+        "status": "WIN",
+        "symbol": "CRXUSDT"
+      },
+      "schema": {
+        "accept": {
+          "type": "integer"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "binaryOrderType": {
+          "type": "string"
+        },
+        "candleEndTime": {
+          "type": "string"
+        },
+        "candleStartTime": {
+          "type": "string"
+        },
+        "candleTimeFrame": {
+          "type": "string"
+        },
+        "ccp": {
+          "type": "number"
+        },
+        "clientOrderId": {
+          "type": "string"
+        },
+        "cop": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "createdAtBrokerTime": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "integer"
+        },
+        "fees": {
+          "type": "number"
+        },
+        "fingerprintOrderId": {
+          "type": "null"
+        },
+        "id": {
+          "type": "string"
+        },
+        "influencerOrder": {
+          "type": "boolean"
+        },
+        "invest": {
+          "type": "integer"
+        },
+        "loss": {
+          "type": "integer"
+        },
+        "payoutComposition": {
+          "type": "object"
+        },
+        "platformLiquidity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "number"
+        },
+        "referralComission": {
+          "type": "null"
+        },
+        "referralId": {
+          "type": "null"
+        },
+        "refund": {
+          "type": "integer"
+        },
+        "settlementClaimId": {
+          "type": "null"
+        },
+        "settlementLastAttemptAt": {
+          "type": "null"
+        },
+        "settlementLeaseUntil": {
+          "type": "null"
+        },
+        "settlementPriceTime": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "status": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "usedBonus": {
+          "type": "integer"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "userIp": {
+          "type": "string"
+        }
+      },
+      "source": "browser-http-history"
+    }
+  ],
+  "capture_lifecycle": {
+    "passive_observer_removed": true,
+    "owned_browser_closed": true,
+    "authentication_state_saved": false
+  }
+}

@@ -434,8 +434,8 @@ class RealtimeSupervisor:
             self._receipts.pop(receipt, None)
 
     async def listen_market(self, destination: str) -> AsyncGenerator[ReceivedEvent, None]:
-        """Receipt-confirmed M1 graph fanout; loss terminates delivery explicitly."""
-        if re.fullmatch(r"/topic/graph:[A-Za-z0-9_-]+:M1", destination) is None:
+        """Receipt-confirmed verified graph fanout; loss terminates delivery explicitly."""
+        if re.fullmatch(r"/topic/graph:[A-Za-z0-9_-]+:(?:M1|M5|M15)", destination) is None:
             raise TransportError("Unsupported market stream destination.")
         queue: asyncio.Queue[ReceivedEvent | TransportError] = asyncio.Queue(
             self.context.config.event_queue_size

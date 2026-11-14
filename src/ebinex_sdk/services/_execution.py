@@ -31,6 +31,7 @@ from ebinex_sdk.services._order_wire import (
     build_option_payload,
     parse_default_asset,
     parse_order_event,
+    validate_option_schedule,
 )
 from ebinex_sdk.services.accounts import AccountService
 from ebinex_sdk.services.market import MarketService
@@ -81,6 +82,11 @@ class OrderExecution:
         self._events: asyncio.Queue[Order] = asyncio.Queue(service._config.event_queue_size)
         self._worker: asyncio.Task[None] | None = None
         self._update_lock = asyncio.Lock()
+        # The broker can reject overlapping account-level submit transactions.
+        # Hold admission through authoritative acceptance, not just socket write.
+        self._submission_lock = asyncio.Lock()
+        self._submission_epoch = 0
+        self._journal_failed = False
         self._closed = False
         self._metrics: dict[str, int] = {}
         self._dispatched_at: dict[str, float] = {}
@@ -184,7 +190,11 @@ class OrderExecution:
                     "order_snapshot": merged,
                 }
             )
-            await store.write_journal(binding, updated)
+            try:
+                await store.write_journal(binding, updated)
+            except StorageError:
+                self._fail_journal()
+                raise
             self._records[signal] = updated
             self._orders[merged.id] = merged
             self._orders.move_to_end(merged.id)
@@ -266,6 +276,8 @@ class OrderExecution:
         self._check_request(request)
         if self._closed:
             raise OrderError("Execution client is closed.")
+        if self._journal_failed:
+            raise StorageError("Execution requires a new client after journal failure.")
         _, binding = self._storage()
         signal = timing.signal_id if timing is not None else uuid4().hex
         # Repeated signals retain the persisted target even if the minute has advanced.
@@ -306,7 +318,9 @@ class OrderExecution:
                 )
             raise
         intent = self._intent(request, deadline.entry_at.isoformat())
-        task = asyncio.create_task(self._execute(request, signal, intent, deadline, binding))
+        task = asyncio.create_task(
+            self._execute(request, signal, intent, deadline, binding, self._submission_epoch)
+        )
         self._flights[signal] = _Flight(intent, task)
         try:
             # The first caller owns cancellation. Duplicate callers only observe its task.
@@ -316,7 +330,11 @@ class OrderExecution:
 
     async def _persist(self, entry: JournalEntry) -> None:
         store, binding = self._storage()
-        await store.write_journal(binding, entry)
+        try:
+            await store.write_journal(binding, entry)
+        except StorageError:
+            self._fail_journal()
+            raise
         self._records[entry.signal_id] = entry
         self._by_client[entry.client_order_id] = entry.signal_id
 
@@ -355,15 +373,37 @@ class OrderExecution:
         intent: str,
         deadline: EntryDeadline,
         expected_binding: StorageBinding,
+        submission_epoch: int,
     ) -> Order:
-        async with self.context.account_lock:
-            if self._storage()[1] != expected_binding:
-                raise OrderError("The signal's TEST account changed before execution ownership.")
-            self.context.active_attempts += 1
         try:
-            return await self._execute_owned(request, signal, intent, deadline)
-        finally:
-            self.context.active_attempts -= 1
+            async with self.context.account_lock:
+                if self._storage()[1] != expected_binding:
+                    raise OrderError(
+                        "The signal's TEST account changed before execution ownership."
+                    )
+                self.context.active_attempts += 1
+            try:
+                return await self._execute_owned(
+                    request, signal, intent, deadline, submission_epoch
+                )
+            finally:
+                self.context.active_attempts -= 1
+        except StorageError:
+            # Includes initial reads and errors while persisting cancellation.
+            self._fail_journal()
+            raise
+
+    def _fail_journal(self) -> None:
+        if not self._journal_failed:
+            self._submission_epoch += 1
+        self._journal_failed = True
+        self.context.reconciliation_ready = False
+
+    def _check_submission(self, epoch: int) -> None:
+        if self._journal_failed:
+            raise StorageError("Execution requires a new client after journal failure.")
+        if epoch != self._submission_epoch:
+            raise OrderError("An earlier queued submission requires observation before proceeding.")
 
     async def _execute_owned(
         self,
@@ -371,6 +411,7 @@ class OrderExecution:
         signal: str,
         intent: str,
         deadline: EntryDeadline,
+        submission_epoch: int,
     ) -> Order:
         store, binding = self._storage()
         existing = await store.read_journal(binding, signal)
@@ -389,9 +430,24 @@ class OrderExecution:
             generation=self.context.generation,
         )
         dispatched = False
+        admitted = False
         quote: Any = None
         try:
             await self._persist(entry)
+            remaining = deadline.remaining(self.context.clock)
+            if remaining <= 0:
+                raise OrderDeadlineError("The original deadline expired before admission.")
+            try:
+                async with asyncio.timeout(remaining):
+                    await self._submission_lock.acquire()
+            except TimeoutError:
+                raise OrderDeadlineError(
+                    "The original deadline expired in the submit queue."
+                ) from None
+            admitted = True
+            self._check_submission(submission_epoch)
+            if deadline.expired(self.context.clock):
+                raise OrderDeadlineError("The original deadline expired in the submit queue.")
             await self._ready(deadline)
             generation = self.context.generation
             account, session, transport = (
@@ -432,6 +488,7 @@ class OrderExecution:
 
             def preflight() -> None:
                 ctx, supervisor = self.context, self.context.realtime
+                self._check_submission(submission_epoch)
                 if deadline.expired(ctx.clock):
                     raise OrderDeadlineError("The original dispatch deadline has expired.")
                 if (
@@ -511,11 +568,20 @@ class OrderExecution:
                 quote = None
             return await self._await_acceptance(entry)
         except asyncio.CancelledError:
+            if dispatched and self._accepted(self._records.get(signal, entry)) is None:
+                self._submission_epoch += 1
             await self._finish_cancel(entry, dispatched)
             raise
         except (OrderScheduleMismatchError, OrderScheduleUnverifiedError):
+            self._submission_epoch += 1
             raise
         except Exception as error:
+            if isinstance(error, StorageError):
+                self._fail_journal()
+            elif dispatched and self._accepted(self._records.get(signal, entry)) is None:
+                # Already queued calls become NOT_SENT; a later independent call
+                # retains the existing contract for observing old UNKNOWN signals.
+                self._submission_epoch += 1
             await self._finish_cancel(entry, dispatched)
             if isinstance(error, OrderDeadlineError):
                 self._metric("deadlines")
@@ -530,11 +596,15 @@ class OrderExecution:
                 ) from None
             raise
         finally:
-            if quote is not None:
-                try:
-                    await quote.aclose()
-                except Exception:
-                    pass
+            try:
+                if quote is not None:
+                    try:
+                        await quote.aclose()
+                    except Exception:
+                        pass
+            finally:
+                if admitted:
+                    self._submission_lock.release()
 
     def _remember(self, entry: JournalEntry) -> None:
         current = self._records.get(entry.signal_id)
@@ -556,6 +626,7 @@ class OrderExecution:
             client_order_id=entry.client_order_id,
             broker_order_id=entry.broker_order_id,
             symbols=(entry.request.symbol,),
+            timeframes=(entry.request.timeframe,),
             max_pages=3,
             page_size=100,
             timeout=self.service._config.request_timeout,
@@ -563,13 +634,13 @@ class OrderExecution:
         return result.order
 
     def _schedule(self, order: Order, entry: JournalEntry) -> Order:
-        if order.accepted_entry_at is None or order.accepted_duration is None:
+        try:
+            return validate_option_schedule(
+                order, entry_at=entry.intended_entry_at, timeframe=entry.request.timeframe
+            )
+        except (OrderScheduleMismatchError, OrderScheduleUnverifiedError):
             self.context.reconciliation_ready = False
-            raise OrderScheduleUnverifiedError(order)
-        if order.accepted_entry_at != entry.intended_entry_at or order.accepted_duration != 60:
-            self.context.reconciliation_ready = False
-            raise OrderScheduleMismatchError(order)
-        return order
+            raise
 
     async def _await_acceptance(self, entry: JournalEntry) -> Order:
         waiter = self._waiters.setdefault(entry.signal_id, asyncio.Event())
@@ -610,7 +681,7 @@ class OrderExecution:
 
     async def recover(self) -> bool:
         started = self.context.clock.monotonic()
-        if self.context.journal_storage is None:
+        if self.context.journal_storage is None or self._journal_failed:
             return False
         store, binding = self._storage()
         entries = await store.list_journal(binding)

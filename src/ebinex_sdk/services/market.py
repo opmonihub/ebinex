@@ -1,4 +1,4 @@
-"""Dynamic inventory and native M1 historical/live candles with explicit data gaps."""
+"""Dynamic inventory and native OPTION candles with explicit data gaps."""
 
 import asyncio
 import json
@@ -13,21 +13,34 @@ from pydantic import ValidationError
 
 from ebinex_sdk._context import ClientContext
 from ebinex_sdk.config import ClientConfig
-from ebinex_sdk.exceptions import AuthenticationError, FeatureNotImplementedError, TransportError
+from ebinex_sdk.exceptions import (
+    AuthenticationError,
+    FeatureNotImplementedError,
+    TransportError,
+    UnsupportedMarketError,
+)
 from ebinex_sdk.models import AccountEnvironment, Asset, AssetMode, Candle, MarketEvent
 from ebinex_sdk.models.readiness import ConnectionState
+from ebinex_sdk.models.surface import (
+    AccountSurface,
+    AssetSurface,
+    ModeSurface,
+    OperationSurface,
+    TimeframeSurface,
+)
 from ebinex_sdk.services._accounts import invalidate_auth
 from ebinex_sdk.services._base import Service
+from ebinex_sdk.services.accounts import AccountService
 
 _MODES = frozenset({"OPTION", "RETRACTION_DURATION", "RETRACTION_ENDTIME"})
 _TIMEFRAME = re.compile(r"[SMHDW][1-9][0-9]*\Z")
 _Scope = tuple[int, str, int]
 _EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
-_MINUTE = timedelta(minutes=1)
+_CANDLE_SECONDS = {"M1": 60, "M5": 300, "M15": 900}
 
 
 class CandleGapError(TransportError):
-    """Observed M1 gaps in history or streaming, with actual candles and missing ranges."""
+    """Observed gaps in history or streaming, with actual candles and missing ranges."""
 
     def __init__(
         self,
@@ -36,7 +49,7 @@ class CandleGapError(TransportError):
     ) -> None:
         self.candles = candles
         self.gaps = gaps
-        super().__init__("Candle series contains M1 gaps; completeness is unverified.")
+        super().__init__("Candle series contains gaps; completeness is unverified.")
 
 
 def _epoch_milliseconds(value: datetime) -> int:
@@ -56,7 +69,13 @@ def _candle_decimal(value: Any, *, volume: bool = False) -> Decimal:
 
 
 def _parse_candles(
-    document: Any, *, symbol: str, start_ms: int, end_ms: int, limit: int
+    document: Any,
+    *,
+    symbol: str,
+    start_ms: int,
+    end_ms: int,
+    limit: int,
+    timeframe: str = "M1",
 ) -> tuple[Candle, ...]:
     if not isinstance(document, list) or len(document) > limit:
         raise ValueError("Invalid candle response envelope or size")
@@ -69,7 +88,7 @@ def _parse_candles(
         if (
             type(timestamp) is not int
             or not start_ms <= timestamp <= end_ms
-            or timestamp % 60_000
+            or timestamp % (_CANDLE_SECONDS[timeframe] * 1000)
             or timestamp in timestamps
         ):
             raise ValueError("Invalid candle timestamp")
@@ -83,7 +102,7 @@ def _parse_candles(
         candles.append(
             Candle(
                 symbol=symbol,
-                timeframe="M1",
+                timeframe=timeframe,
                 timestamp=_EPOCH + timedelta(milliseconds=timestamp),
                 open=opened,
                 high=high,
@@ -96,10 +115,13 @@ def _parse_candles(
 
 
 def _candle_gaps(candles: tuple[Candle, ...]) -> tuple[tuple[datetime, datetime], ...]:
+    if not candles:
+        return ()
+    interval = timedelta(seconds=_CANDLE_SECONDS[candles[0].timeframe])
     return tuple(
-        (before.timestamp + _MINUTE, after.timestamp - _MINUTE)
+        (before.timestamp + interval, after.timestamp - interval)
         for before, after in zip(candles, candles[1:], strict=False)
-        if after.timestamp - before.timestamp > _MINUTE
+        if after.timestamp - before.timestamp > interval
     )
 
 
@@ -199,6 +221,68 @@ class MarketService(Service):
         self._inventory_lock = asyncio.Lock()
         self._refresh_task: asyncio.Task[None] | None = None
         self._refresh_stopped = False
+
+    async def operation_surface(self) -> OperationSurface:
+        """Return account aliases and dynamic configuration in one scoped snapshot."""
+        scope, _ = self._scope()
+        accounts = await AccountService(self._config, context=self._context).list()
+        assets = await self._inventory()
+        if self._scope()[0] != scope:
+            raise TransportError("Operation surface belongs to an obsolete context.")
+        counters: dict[AccountEnvironment, int] = {}
+        projected_accounts: list[AccountSurface] = []
+        for account in accounts:
+            counters[account.environment] = counters.get(account.environment, 0) + 1
+            projected_accounts.append(
+                AccountSurface(
+                    alias=f"account-{account.environment.value.lower()}-{counters[account.environment]}",
+                    environment=account.environment,
+                    execution_selectable=account.environment == AccountEnvironment.TEST,
+                    selected=account == self._context.account,
+                )
+            )
+        projected_assets: list[AssetSurface] = []
+        for asset in assets:
+            modes: list[ModeSurface] = []
+            for name, mode in asset.modes.items():
+                active = asset.market_status == "OPEN" and mode.status == "ACTIVE"
+                modes.append(
+                    ModeSurface(
+                        mode=name,
+                        status=mode.status,  # type: ignore[arg-type]
+                        timeframes=tuple(
+                            TimeframeSurface(
+                                timeframe=frame,
+                                query_supported=active
+                                and name == "OPTION"
+                                and frame in _CANDLE_SECONDS,
+                                stream_supported=active
+                                and name == "OPTION"
+                                and frame in _CANDLE_SECONDS,
+                                execution_supported=active and name == "OPTION" and frame == "M1",
+                            )
+                            for frame in mode.timeframes
+                        ),
+                    )
+                )
+            projected_assets.append(
+                AssetSurface(
+                    symbol=asset.symbol,
+                    market_status=asset.market_status,  # type: ignore[arg-type]
+                    modes=tuple(modes),
+                )
+            )
+        now = self._context.clock.utcnow()
+        return OperationSurface(
+            generation=scope[0],
+            observed_at=now,
+            expires_at=now
+            + timedelta(seconds=max(0, self._expires_at - self._context.clock.monotonic())),
+            sources=("/users/listAccounts", "/orders/availableSymbols"),
+            accounts=tuple(projected_accounts),
+            assets=tuple(projected_assets),
+            orders_ready=self._context.readiness.orders_ready,
+        )
 
     def _scope(self) -> tuple[_Scope, dict[str, str]]:
         context = self._context
@@ -341,26 +425,39 @@ class MarketService(Service):
             or configuration is None
             or configuration.status != "ACTIVE"
         ):
-            return ()
+            raise UnsupportedMarketError("The requested asset mode is not active.")
         return configuration.timeframes
 
     async def get_candles(
-        self, symbol: str, timeframe: str, *, start: datetime, end: datetime, limit: int = 500
+        self,
+        symbol: str,
+        timeframe: str,
+        *,
+        start: datetime,
+        end: datetime,
+        limit: int = 500,
+        mode: str = "OPTION",
     ) -> tuple[Candle, ...]:
+        if not isinstance(timeframe, str) or timeframe not in _CANDLE_SECONDS or mode != "OPTION":
+            raise UnsupportedMarketError("The requested candle mode/timeframe is not verified.")
         error: TransportError | None = None
         start_ms = end_ms = 0
         try:
             symbol = _text(symbol)
-            if timeframe != "M1" or type(limit) is not int or not 1 <= limit <= 500:
+            if type(limit) is not int or not 1 <= limit <= 500:
                 raise ValueError("Unsupported candle request")
             start_ms, end_ms = _epoch_milliseconds(start), _epoch_milliseconds(end)
             if start_ms >= end_ms:
                 raise ValueError("Invalid candle range")
         except (ValueError, TypeError, OverflowError, AttributeError):
-            error = TransportError("Invalid M1 candle request parameters.")
+            error = TransportError("Invalid candle request parameters.")
         if error is not None:
             raise error
         scope, headers = self._scope()
+        if timeframe != "M1" and timeframe not in await self.get_timeframes(symbol, mode=mode):
+            raise UnsupportedMarketError("The requested timeframe is not active for this asset.")
+        if self._scope()[0] != scope:
+            raise TransportError("Market context changed during timeframe validation.")
         try:
             document = await self._context.http.request(
                 "GET",
@@ -368,7 +465,7 @@ class MarketService(Service):
                 headers=headers,
                 params={
                     "symbol": symbol,
-                    "candleTimeFrame": "M1",
+                    "candleTimeFrame": timeframe,
                     "from": str(start_ms),
                     "to": str(end_ms),
                     "limit": str(limit),
@@ -384,10 +481,15 @@ class MarketService(Service):
         candles: tuple[Candle, ...] = ()
         try:
             candles = _parse_candles(
-                document, symbol=symbol, start_ms=start_ms, end_ms=end_ms, limit=limit
+                document,
+                symbol=symbol,
+                start_ms=start_ms,
+                end_ms=end_ms,
+                limit=limit,
+                timeframe=timeframe,
             )
         except (ValueError, TypeError, InvalidOperation, ValidationError, OverflowError):
-            error = TransportError("Invalid M1 candle response envelope or values.")
+            error = TransportError("Invalid candle response envelope or values.")
         if error is not None:
             raise error
         gaps = _candle_gaps(candles)
@@ -395,23 +497,27 @@ class MarketService(Service):
             raise CandleGapError(candles, gaps)
         return candles
 
-    def stream_candles(self, symbol: str, timeframe: str) -> AsyncIterator[Candle]:
-        if (
-            not isinstance(symbol, str)
-            or re.fullmatch(r"[A-Za-z0-9_-]+", symbol) is None
-            or timeframe != "M1"
-        ):
-            raise TransportError("Invalid M1 candle stream parameters.")
-        return self._stream_candles(symbol)
+    def stream_candles(
+        self, symbol: str, timeframe: str, *, mode: str = "OPTION"
+    ) -> AsyncIterator[Candle]:
+        if not isinstance(timeframe, str) or timeframe not in _CANDLE_SECONDS or mode != "OPTION":
+            raise UnsupportedMarketError("The requested candle mode/timeframe is not verified.")
+        if not isinstance(symbol, str) or re.fullmatch(r"[A-Za-z0-9_-]+", symbol) is None:
+            raise TransportError("Invalid candle stream parameters.")
+        return self._stream_candles(symbol, timeframe)
 
-    async def _stream_candles(self, symbol: str) -> AsyncIterator[Candle]:
+    async def _stream_candles(self, symbol: str, timeframe: str) -> AsyncIterator[Candle]:
         scope, _ = self._scope()
-        events = self._context.realtime.listen_market(f"/topic/graph:{symbol}:M1")
+        if timeframe != "M1" and timeframe not in await self.get_timeframes(symbol):
+            raise UnsupportedMarketError("The requested timeframe is not active for this asset.")
+        if self._scope()[0] != scope:
+            raise TransportError("Market context changed during timeframe validation.")
+        events = self._context.realtime.listen_market(f"/topic/graph:{symbol}:{timeframe}")
         previous: Candle | None = None
         try:
             async for event in events:
                 if self._scope()[0] != scope or event.generation != scope[0]:
-                    raise TransportError("Market context changed; M1 stream has a gap.")
+                    raise TransportError("Market context changed; candle stream has a gap.")
                 error: TransportError | None = None
                 candle: Candle | None = None
                 try:
@@ -423,7 +529,7 @@ class MarketService(Service):
                         continue
                     if (
                         data.get("symbol", symbol) != symbol
-                        or data.get("candleTimeFrame", "M1") != "M1"
+                        or data.get("candleTimeFrame", timeframe) != timeframe
                     ):
                         raise ValueError("Mismatched graph context")
                     payload = data.get("payload")
@@ -431,7 +537,12 @@ class MarketService(Service):
                     if type(timestamp) is not int:
                         raise ValueError("Invalid graph timestamp")
                     candle = _parse_candles(
-                        [payload], symbol=symbol, start_ms=timestamp, end_ms=timestamp, limit=1
+                        [payload],
+                        symbol=symbol,
+                        start_ms=timestamp,
+                        end_ms=timestamp,
+                        limit=1,
+                        timeframe=timeframe,
                     )[0]
                 except (
                     ValueError,
@@ -441,7 +552,7 @@ class MarketService(Service):
                     OverflowError,
                     RecursionError,
                 ):
-                    error = TransportError("Invalid M1 trade envelope or candle values.")
+                    error = TransportError("Invalid trade envelope or candle values.")
                 if error is not None:
                     raise error
                 assert candle is not None
@@ -449,7 +560,9 @@ class MarketService(Service):
                     if candle == previous:
                         continue
                     if candle.timestamp < previous.timestamp:
-                        raise TransportError("Out-of-order M1 stream; continuity is unverified.")
+                        raise TransportError(
+                            "Out-of-order candle stream; continuity is unverified."
+                        )
                     gaps = _candle_gaps((previous, candle))
                     if gaps:
                         raise CandleGapError((previous, candle), gaps)

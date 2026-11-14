@@ -88,6 +88,28 @@ e autorização, sem refazer login ou inventário completo por entrada quando v�
 - **THEN** a entrada termina sem envio com motivo tipado
 - **AND** não é transferida para outra vela nem reproduzida após reinício
 
+### Requirement: Serialized bounded submission transactions
+
+The SDK SHALL serializar preparo e publicação até o aceite autoritativo por
+cliente, mantendo filas limitadas, prazo e alvo originais de cada chamada.
+Liquidações SHALL poder continuar concorrentes após os aceites.
+
+#### Scenario: Independent concurrent calls
+- **WHEN** chamadas independentes entram juntas na fila
+- **THEN** a próxima publicação aguarda o aceite autoritativo da anterior
+- **AND** revalida prontidão, prazo e cotação antes de publicar
+- **AND** prazo vencido ou cancelamento na fila preserva NOT_SENT sem nova vela
+
+#### Scenario: Earlier queued dispatch becomes ambiguous
+- **WHEN** uma publicação fica UNKNOWN ou sua agenda aceita não é verificável
+- **THEN** chamadas já enfileiradas terminam NOT_SENT sem publicação
+- **AND** identidades antigas não são reenviadas; sinais independentes posteriores conservam a política existente
+
+#### Scenario: Journal fails while another call is admitted
+- **WHEN** uma leitura ou gravação de journal falha, inclusive no cancelamento
+- **THEN** o cliente bloqueia novas publicações, inclusive das chamadas já admitidas
+- **AND** recuperação automática não reabre execução nesse cliente
+
 ### Requirement: Stable signal identity and durable attempts
 
 The SDK SHALL registrar identidade da tentativa, clientOrderID, alvo, contexto
@@ -170,3 +192,30 @@ autoritativa; ausência na busca SHALL NOT provar que nada foi enviado.
 - **WHEN** acabam os limites da busca ou registros legados não permitem correlação inequívoca
 - **THEN** a tentativa permanece desconhecida com motivo explícito e sua republicação bloqueada
 - **AND** após classificação da lacuna, sinais com identidades independentes podem prosseguir
+
+### Requirement: Expanded execution requires a native contract
+
+The SDK SHALL liberar execução além de OPTION/M1 somente quando o ativo,
+modalidade, timeframe, payload, autorização e reconciliação tiverem evidência
+nativa própria no ambiente TEST.
+
+#### Scenario: M5 or M15 is configured but not homologated
+- **WHEN** o inventário mostra M5 ou M15 disponíveis para OPTION
+- **THEN** consultas de candles podem usar o timeframe observado
+- **AND** `place` continua recusando o timeframe até a homologação do payload e agenda
+
+#### Scenario: Retraction lacks an active native contract
+- **WHEN** RETRACTION_DURATION ou RETRACTION_ENDTIME aparece INACTIVE ou sem payload confirmado
+- **THEN** a modalidade permanece consultável como descoberta
+- **AND** nenhuma ordem é publicada para ela
+
+### Requirement: Existing execution safety applies to every expansion
+
+The SDK SHALL reutilizar conta TEST, journal durável, deadline, identidade
+estável, reconciliação exata e proibição de retry para qualquer novo modo ou
+timeframe liberado posteriormente.
+
+#### Scenario: New mode has an ambiguous dispatch
+- **WHEN** uma publicação homologada para novo modo perde confirmação após DISPATCHING
+- **THEN** a tentativa fica UNKNOWN e bloqueia sua própria identidade
+- **AND** uma nova vela ou identidade não é escolhida automaticamente

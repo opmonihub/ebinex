@@ -3,7 +3,7 @@
 Biblioteca Python assíncrona para sessão supervisionada e operações na Ebinex TEST.
 
 **Estado atual:** autenticação, validação de conta TEST, inventário, saldo, candles
-históricos M1, histórico de ordens e conexão SockJS/STOMP têm implementação nativa.
+históricos M1/M5/M15, histórico de ordens e conexão SockJS/STOMP têm implementação nativa.
 `connect()` restaura ou autentica, consulta o inventário e sincroniza o canal de
 consultas em tempo real. `is_connected` indica STOMP estabelecido; a prontidão é
 exposta separadamente por `readiness`.
@@ -74,10 +74,16 @@ sempre encerre com `disconnect()`.
 
 `get_timeframes` retorna os tempos de operação disponíveis por ativo e
 modalidade. Eles não devem ser confundidos com todas as resoluções de visualização
-do gráfico. [Candles M1](docs/market-candles.md) podem ser esparsos: `CandleGapError`
+do gráfico. [Candles OPTION M1/M5/M15](docs/market-candles.md) podem ser esparsos: `CandleGapError`
 expõe os dados reais e os intervalos ausentes. O
 [histórico](docs/protocol/coverage.md) usa filtros e buscas limitadas; ausência numa
 consulta não prova que uma tentativa nunca foi enviada.
+
+`market.operation_surface()` reúne contas por aliases, ativos, modalidades e
+timeframes em um snapshot imutável com geração e validade. [Descoberta e execução](docs/protocol/operation-surface.md)
+são distintas: REAL é visível para inspeção, retrações inativas permanecem
+documentadas e ordens continuam restritas a TEST/OPTION/M1. M5/M15 exigem
+configuração nativa ativa para consulta e stream.
 
 ## Catálogo investigado do protocolo
 
@@ -104,8 +110,14 @@ são projeções documentais, sem equivaler a frames brutos para validar parsers
 O [procedimento de coleta](docs/protocol/capture-workflow.md) exige autorização
 específica e confirmação TEST para novas ações demo. Nenhuma mutação integra os
 testes padrão. [Fixtures de parser](tests/fixtures/parsers/README.md) são sintéticas
-e separadas das projeções documentais. A mudança OpenSpec permanece aberta nos
-marcos ainda sem evidência.
+e separadas das projeções documentais. As changes concluídas ficam no
+[arquivo OpenSpec](openspec/changes/archive/); contratos sem evidência continuam
+explicitamente fora do suporte, mesmo após o arquivamento.
+
+O [diagnóstico de carga M1](docs/m1-reliability-debug-2026-11-14.md) registra
+50 tentativas TEST, as correções de concorrência e os limites dessa evidência.
+As [ferramentas mantidas](tools/README.md) incluem validação offline e diagnósticos
+manuais com opt-in; não integram o runtime distribuído no wheel.
 
 ## Configuração e credenciais
 

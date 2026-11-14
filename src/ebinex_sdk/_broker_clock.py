@@ -1,4 +1,4 @@
-"""Pure broker-time estimation and fixed, monotonic M1 deadlines.
+"""Pure broker-time estimation and fixed, monotonic OPTION deadlines.
 
 Samples must come from an authoritative source validated by the caller. This
 module neither fetches time nor interprets a local timestamp as broker evidence.
@@ -147,8 +147,14 @@ class BrokerClock:
             self.invalidate()
             raise BrokerClockUnavailableError() from None
 
-    def deadline(self, timing: OrderTiming | None = None) -> EntryDeadline:
-        """Fix a single next-M1 target and local dispatch deadline at signal receipt."""
+    def deadline(
+        self, timing: OrderTiming | None = None, *, timeframe: str = "M1"
+    ) -> EntryDeadline:
+        """Fix one server-aligned target; supporting a clock frame never authorizes orders."""
+        intervals = {"M1": 60, "M5": 300, "M15": 900}
+        if timeframe not in intervals:
+            raise OrderDeadlineError("Unsupported OPTION deadline timeframe.")
+        interval = intervals[timeframe]
         observation = self._observation()
         if observation is None:
             raise BrokerClockUnavailableError()
@@ -156,13 +162,21 @@ class BrokerClock:
         try:
             broker_now = sample.server_time + timedelta(seconds=current - sample.monotonic_at)
             uncertainty = timedelta(seconds=sample.uncertainty)
-            earliest = (broker_now - uncertainty).replace(second=0, microsecond=0)
-            latest = (broker_now + uncertainty).replace(second=0, microsecond=0)
+
+            def floor(value: datetime) -> datetime:
+                return value.replace(
+                    minute=(value.minute // (interval // 60)) * (interval // 60),
+                    second=0,
+                    microsecond=0,
+                )
+
+            earliest = floor(broker_now - uncertainty)
+            latest = floor(broker_now + uncertainty)
             if earliest != latest:
-                raise OrderDeadlineError("Clock uncertainty makes the next M1 candle ambiguous.")
-            target = broker_now.replace(second=0, microsecond=0) + timedelta(minutes=1)
+                raise OrderDeadlineError("Clock uncertainty makes the next candle ambiguous.")
+            target = floor(broker_now) + timedelta(seconds=interval)
             if timing is not None and timing.entry_at != target:
-                raise OrderDeadlineError("Signal target must be the next M1 candle at receipt.")
+                raise OrderDeadlineError("Signal target must be the next candle at receipt.")
             closing = target - timedelta(seconds=self.config.entry_cutoff)
             if timing is not None and timing.valid_until is not None:
                 closing = min(closing, timing.valid_until)

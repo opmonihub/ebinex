@@ -26,6 +26,8 @@ referências; ela não reproduz tráfego nem inicia ordens.
 | [ui-constraints.json](ui-constraints.json) | Textos decimais recusados com valor anterior mantido e cinco ciclos de bloqueio/liberação M1. Nenhum SEND decimal ou dentro da janela bloqueada; validação pelo servidor desconhecida. |
 | [connection-lifecycle.json](connection-lifecycle.json) | Fechamento limpo após liquidação, CONNECT/CONNECTED, inscrições TEST, probe vazio de `order-ready` e retorno a HEALTHY. Heartbeat negociado e resume-ready não comprovados. |
 | [connection-context.json](connection-context.json) | Observações de UI: seleção TEST, geração local e contraste entre iframe vazio no Paseo e gráfico funcional no Chrome. |
+| [native-operation-surface-projection.json](native-operation-surface-projection.json) | Contagens nativas de ambientes, modalidades e timeframes; estruturas de parâmetros/filtros sem interpretação. Zero ordens. |
+| [native-option-timeframe-market-projection.json](native-option-timeframe-market-projection.json) | Histórico e stream nativos M5/M15 em CRXUSDT, com amostra de transporte e validação pública separadas. Sem payload de execução. |
 
 Cada arquivo tem cenário, `source_ids`, data com fuso, precisão temporal,
 transformações e um objeto `projection`. As fontes correspondentes estão em
@@ -82,6 +84,13 @@ O procedimento de coleta e seus limites estão em
 [capture-workflow.md](../../../docs/protocol/capture-workflow.md).
 
 ## Evidências da sessão contínua
+
+`browser-option-m5-order-projection.json` e
+`browser-option-m15-order-projection.json` são projeções documentais separadas
+das duas ordens TEST autorizadas. Preservam origem no navegador e tipos, com
+IDs substituídos e prova redigida. Não demonstram envio Python sem prova.
+Os testes de parser/diagnóstico usam exclusivamente dados sintéticos e ficam
+em `tests/unit/test_expanded_order_contracts.py` e `test_expanded_order_probe.py`.
 
 - `assets-continuous-session.json`: nova fotografia observada dos 37 ativos; seis
   elegíveis OPTION/M1, sem allowlist permanente.

@@ -30,7 +30,7 @@ tests/
   fixtures/          Evidências documentais e fixtures sintéticas separadas
 examples/            Inspeção offline e consultas TEST com opt-in explícito
 docs/protocol/       Catálogo, schema, cobertura e procedimento de coleta
-tools/               Modelos e verificação offline do catálogo, fora do runtime
+tools/               Validação offline e diagnósticos manuais, fora do runtime
 ```
 
 O cliente reúne `auth`, `accounts`, `market` e `orders`. Os serviços recebem a
@@ -59,19 +59,31 @@ não sustentam prontidão temporal.
 
 O inventário tem cache por sessão/conta/geração e refresh em segundo plano;
 consultas aquecidas não fazem login nem recarregam todo o inventário por chamada.
-Candles M1 preservam lacunas explícitas e o histórico usa filtros/paginação
+Candles OPTION M1/M5/M15 preservam lacunas explícitas e o histórico usa filtros/paginação
 limitados. Estratégias, escolha de sinais e preenchimento de dados ausentes não
 pertencem a essas camadas.
 
-O stream M1 compartilha inscrições de mercado com receipts e filas independentes
+O stream OPTION M1/M5/M15 compartilha inscrições de mercado com receipts e filas independentes
 por consumidor, sem ocupar a fila de ordens. Atualizações distintas da vela atual
 são emitidas; duplicatas exatas são suprimidas. Lacunas, regressão de timestamp,
 overflow e desconexão encerram o iterador explicitamente. Não há replay ou
 preenchimento automático; o consumidor decide como reiniciar.
 
+`market.operation_surface()` projeta contas por aliases e configurações dinâmicas
+com geração e TTL, distinguindo descoberta, suporte de consulta/stream e suporte
+de execução. M5/M15 foram verificados nativamente para leitura em CRXUSDT e exigem
+configuração ativa por ativo. REAL continua somente inspecionável. A troca TEST
+revalida o journal de destino antes de alterar conta/geração e recusa journals
+anteriores com tentativas ainda não resolvidas. A execução permanece M1.
+
 `orders.place(request, timing=...)` delega a um coordenador de execução no serviço.
 Ele fixa uma única vela, limita a espera por prontidão e revalida prazo, sessão,
 conta, geração, elegibilidade, saldo e preço antes da publicação supervisionada.
+O coordenador serializa o preparo e a publicação até o aceite autoritativo,
+preservando chamadas assíncronas e acompanhamento concorrente de liquidações.
+A fila conserva deadlines; ambiguidade invalida entradas já enfileiradas e falha
+de journal bloqueia esse cliente. Esses controles também são revalidados sob o
+lock do transporte antes dos bytes.
 O journal protegido registra identidade e intenção canônica, depois DISPATCHING
 com confirmação de persistência antes de bytes. A mesma identidade não produz
 segundo envio; ambiguidade é preservada e reconciliada por IDs, sem retry

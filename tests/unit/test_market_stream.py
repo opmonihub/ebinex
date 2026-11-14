@@ -330,7 +330,7 @@ async def test_slow_stream_reports_local_overflow_without_losing_order_readiness
 
 
 @pytest.mark.parametrize(
-    "symbol,timeframe", [("BTCUSDX:injected", "M1"), ("BTCUSDX", "M5"), ("", "M1")]
+    "symbol,timeframe", [("BTCUSDX:injected", "M1"), ("BTCUSDX", "H1"), ("", "M1")]
 )
 async def test_stream_validates_before_subscribing(symbol: str, timeframe: str) -> None:
     market, supervisor, transport = await setup()

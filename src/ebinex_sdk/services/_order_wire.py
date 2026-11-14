@@ -1,4 +1,4 @@
-"""Pure allowlisted native TEST OPTION/M1 wire construction and event projection."""
+"""Native TEST OPTION event projection; publication remains verified M1 only."""
 
 import json
 import math
@@ -9,12 +9,34 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from ebinex_sdk.exceptions import OrderError, TransportError
+from ebinex_sdk.exceptions import (
+    OrderError,
+    OrderScheduleMismatchError,
+    OrderScheduleUnverifiedError,
+    TransportError,
+)
 from ebinex_sdk.models import Direction, Order, OrderRequest
 from ebinex_sdk.services._history import HISTORY_STATUSES
 
 _EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
 _SYMBOL = re.compile(r"[A-Z0-9_-]+\Z")
+OPTION_DURATION = {"M1": 60, "M5": 300, "M15": 900}
+
+
+def validate_option_schedule(order: Order, *, entry_at: datetime, timeframe: str) -> Order:
+    """Fail closed while retaining the broker identity of an actually accepted order."""
+    if order.accepted_entry_at is None or order.accepted_duration is None:
+        raise OrderScheduleUnverifiedError(order)
+    if (
+        timeframe not in OPTION_DURATION
+        or order.request is None
+        or order.request.mode != "OPTION"
+        or order.request.timeframe != timeframe
+        or order.accepted_entry_at != entry_at
+        or order.accepted_duration != OPTION_DURATION[timeframe]
+    ):
+        raise OrderScheduleMismatchError(order)
+    return order
 
 
 def _identity(value: object) -> str:
@@ -121,7 +143,7 @@ def _parse(document: dict[str, Any], account_id: str) -> Order:
         document.get("accountId") != account_id
         or document.get("environment", "TEST") != "TEST"
         or document.get("binaryOrderType") != "OPTION"
-        or document.get("candleTimeFrame") != "M1"
+        or document.get("candleTimeFrame") not in OPTION_DURATION
         or document.get("status") not in HISTORY_STATUSES
         or document.get("direction") not in ("BULL", "BEAR")
     ):
@@ -149,7 +171,7 @@ def _parse(document: dict[str, Any], account_id: str) -> Order:
             symbol=symbol,
             direction=Direction.CALL if document["direction"] == "BULL" else Direction.PUT,
             investment=_amount(document.get("invest")),
-            timeframe="M1",
+            timeframe=document["candleTimeFrame"],
             mode="OPTION",
         ),
         profit=_amount(document["profit"]) if document.get("profit") is not None else None,

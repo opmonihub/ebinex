@@ -44,6 +44,56 @@ def assert_no_exception_chain(error: BaseException) -> None:
     assert "synthetic-private" not in repr(error)
 
 
+def test_storage_diagnostic_keeps_only_native_code_and_fixed_reason() -> None:
+    store_module = importlib.import_module("ebinex_sdk.storage._store")
+
+    def fail() -> None:
+        raise OSError(13, "synthetic-private-message", "synthetic-private-path")
+
+    with pytest.raises(StorageError) as caught:
+        store_module.ProtectedStore._safe(fail)
+    assert_no_exception_chain(caught.value)
+    assert caught.value.reason == "io"
+    assert caught.value.native_code == 13
+    assert caught.value.native_code_domain == "errno"
+
+
+def test_storage_diagnostic_classifies_permission_failure_without_free_text() -> None:
+    store_module = importlib.import_module("ebinex_sdk.storage._store")
+
+    def fail() -> None:
+        raise StorageError("Cannot verify private storage permissions")
+
+    with pytest.raises(StorageError) as caught:
+        store_module.ProtectedStore._safe(fail)
+    assert caught.value.reason == "permission"
+    assert caught.value.native_code is None
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows replacement error codes")
+def test_windows_replacement_preserves_native_code_without_private_paths(monkeypatch: Any) -> None:
+    from types import SimpleNamespace
+
+    store_module = importlib.import_module("ebinex_sdk.storage._store")
+
+    def replacement(*args: Any) -> int:
+        return 0
+
+    monkeypatch.setattr(
+        store_module.ctypes, "WinDLL", lambda *a, **k: SimpleNamespace(MoveFileExW=replacement)
+    )
+    monkeypatch.setattr(store_module.ctypes, "get_last_error", lambda: 32)
+    with pytest.raises(StorageError) as caught:
+        store_module.ProtectedStore._safe(
+            lambda: store_module._replace_durable(
+                Path("synthetic-private-source"), Path("synthetic-private-target")
+            )
+        )
+    assert_no_exception_chain(caught.value)
+    assert caught.value.native_code == 32
+    assert caught.value.native_code_domain == "win32"
+
+
 @pytest.mark.asyncio
 async def test_missing_key_error_does_not_retain_private_filesystem_context(tmp_path: Path) -> None:
     store = storage().ProtectedStore(

@@ -2,9 +2,11 @@
 
 ## Escopo e estrutura
 
-O `ebinex-sdk` é uma biblioteca Python 3.11+ assíncrona, ainda em scaffold. Login,
-consultas, streaming e ordens não estão implementados; métodos pendentes levantam
-`FeatureNotImplementedError`. Nunca apresente respostas simuladas como integração real.
+O `ebinex-sdk` é uma biblioteca Python 3.11+ assíncrona com autenticação,
+consultas, streaming e execução nativa TEST/OPTION/M1. A execução exige opt-in,
+prontidão, deadline e journal protegido; REAL não é suportado. Métodos fora do
+recorte implementado levantam `FeatureNotImplementedError`. Nunca apresente
+respostas simuladas como integração real.
 
 - `src/ebinex_sdk/`: cliente público, configuração, exceções e modelos.
 - `services/`, `transports/` e `protocols/`, dentro do pacote: regras de domínio,
@@ -13,6 +15,7 @@ consultas, streaming e ordens não estão implementados; métodos pendentes leva
   `tests/fixtures/`: respostas sanitizadas.
 - `examples/`: exemplos executáveis; `docs/`: arquitetura e roadmap; `openspec/`:
   configuração e artefatos de especificação.
+- `tools/`: validação offline e diagnósticos manuais mantidos, separados do runtime.
 
 Leia `docs/architecture.md` antes de alterar responsabilidades entre camadas.
 O núcleo atual não depende de navegador, interface gráfica ou servidor HTTP.
@@ -54,13 +57,13 @@ durante verificações automáticas.
 
 Não leia nem exponha `.env`, senhas, cookies, tokens ou dados pessoais em logs,
 fixtures ou commits. Use `SecretStr` e exemplos fictícios em `.env.example`.
-O SDK não carrega `.env` automaticamente nem persiste sessões atualmente.
-Autenticação automática e sessões protegidas exigem implementação e validação;
+O SDK não carrega `.env` automaticamente. Persistência de sessão é opt-in,
+protegida e validada no servidor antes da restauração;
 não contorne CAPTCHA ou 2FA. Não repita automaticamente ordens de resultado ambíguo.
 
 ## Commits e pull requests
 
-Esta pasta ainda não possui histórico Git. Ao versionar, use mensagens descritivas,
+Use mensagens de commit descritivas,
 como `docs: documentar configuração`. PRs devem explicar objetivo, mudanças,
 validação executada, limitações e alterações de contrato; vincule issues quando
 existirem. Atualize exemplos e documentação afetados.

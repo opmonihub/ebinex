@@ -9,6 +9,7 @@ TEST não demonstra funcionamento em Python nem suporte REAL. Nenhum contrato
 - [Manifesto JSON](catalog.json) e [JSON Schema gerado](catalog.schema.json).
 - [Cobertura de todas as operações públicas](coverage.md), incluindo lacunas.
 - [Coleta autorizada e sanitização](capture-workflow.md).
+- [Probe de contagens da superfície de operação](operation-surface.md).
 - [Evidências documentais](../../tests/fixtures/protocol/README.md).
 - [Design e limites da investigação](../../openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md).
 

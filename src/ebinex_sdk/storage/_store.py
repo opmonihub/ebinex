@@ -53,7 +53,7 @@ def _replace_durable(source: Path, destination: Path) -> None:
         kernel.MoveFileExW.argtypes = [ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint32]
         kernel.MoveFileExW.restype = ctypes.c_int
         if not kernel.MoveFileExW(str(source), str(destination), 0x1 | 0x8):
-            raise OSError("Storage replacement failed")
+            raise ctypes.WinError(ctypes.get_last_error())
     else:
         os.replace(source, destination)
         _sync_directory(destination.parent)
@@ -113,13 +113,41 @@ class ProtectedStore:
         try:
             return operation()
         except StorageBusyError:
-            error = StorageBusyError("Protected storage already has an owner")
+            error = StorageBusyError("Protected storage already has an owner", reason="ownership")
         except StorageError as caught:
             # Clone typed failures too: inner cleanup or native lock failures
             # must not smuggle a private exception through an existing context.
-            error = StorageError(str(caught))
-        except (OSError, ValueError, ValidationError, InvalidTag, OverflowError):
-            error = StorageError("Protected storage operation failed")
+            reason = {
+                "Cannot verify private storage permissions": "permission",
+                "Cannot create private storage permissions": "permission",
+                "Storage permissions are not private": "permission",
+                "Unsupported storage permission rule": "permission",
+                "Storage links are not supported": "permission",
+                "Protected storage size limit exceeded": "size_limit",
+                "Invalid protected storage envelope": "integrity",
+                "Unsupported protected storage version": "schema",
+                "Invalid protected journal schema": "schema",
+            }.get(str(caught), caught.reason)
+            error = StorageError(
+                str(caught),
+                reason=reason,
+                native_code=caught.native_code,
+                native_code_domain=caught.native_code_domain,
+            )
+        except OSError as caught:
+            winerror = getattr(caught, "winerror", None)
+            code = winerror if type(winerror) is int else caught.errno
+            domain = "win32" if type(winerror) is int else "errno"
+            error = StorageError(
+                "Protected storage operation failed",
+                reason="io",
+                native_code=code if type(code) is int and 0 <= code <= 65535 else None,
+                native_code_domain=domain,
+            )
+        except InvalidTag:
+            error = StorageError("Protected storage operation failed", reason="integrity")
+        except (ValueError, ValidationError, OverflowError):
+            error = StorageError("Protected storage operation failed", reason="schema")
         raise error
 
     async def open(self) -> None:

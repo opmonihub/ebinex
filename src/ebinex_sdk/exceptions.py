@@ -26,6 +26,10 @@ class TransportError(EbinexError):
     """Falha de transporte HTTP ou WebSocket."""
 
 
+class UnsupportedMarketError(TransportError):
+    """A modalidade ou timeframe não possui contrato de mercado ativo e verificado."""
+
+
 class OrderError(EbinexError):
     """Falha no ciclo de vida de uma ordem."""
 
@@ -44,6 +48,19 @@ class OrderConflictError(OrderError):
 
 class StorageError(EbinexError):
     """O armazenamento protegido não está disponível ou não é confiável."""
+
+    def __init__(
+        self,
+        message: str = "Protected storage operation failed",
+        *,
+        reason: str = "unclassified",
+        native_code: int | None = None,
+        native_code_domain: str | None = None,
+    ) -> None:
+        self.reason = reason
+        self.native_code = native_code
+        self.native_code_domain = native_code_domain
+        super().__init__(message)
 
 
 class StorageBusyError(StorageError):

@@ -155,7 +155,7 @@ async def test_over_limit_is_rejected_instead_of_silently_truncated() -> None:
 @pytest.mark.parametrize(
     "changes",
     [
-        {"timeframe": "M5"},
+        {"timeframe": "H1"},
         {"symbol": ""},
         {"start": START.replace(tzinfo=None)},
         {"end": START},

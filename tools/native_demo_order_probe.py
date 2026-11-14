@@ -1,4 +1,4 @@
-"""Experimental one-order TEST wire diagnostic; public orders.place remains blocked."""
+"""Experimental one-order TEST wire diagnostic; never enables public order contracts."""
 
 import argparse
 import asyncio
@@ -12,6 +12,7 @@ import stat
 import warnings
 from collections.abc import AsyncGenerator, Callable
 from contextlib import suppress
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -30,12 +31,14 @@ from ebinex_sdk import (
     ProtectedStorageConfig,
 )
 from ebinex_sdk._realtime import ReceivedEvent
-from ebinex_sdk.models.enums import Direction
+from ebinex_sdk.models.enums import AccountEnvironment, Direction
 from ebinex_sdk.models.readiness import ConnectionState
 from ebinex_sdk.protocols.sockjs import encode_messages
 from ebinex_sdk.protocols.stomp import StompFrame, encode_frame
 from ebinex_sdk.services._accounts import authentication_headers
 from ebinex_sdk.services._history import HISTORY_STATUSES, TERMINAL_STATUSES
+from ebinex_sdk.services._order_wire import OPTION_DURATION
+from ebinex_sdk.services.market import MarketService
 from ebinex_sdk.storage import JournalEntry, ProtectedStore, StorageBinding
 from ebinex_sdk.transports.websocket import WebSocketTransport
 
@@ -46,6 +49,101 @@ DESTINATIONS = ("/user/topic/execute", "/user/topic/TEST")
 
 class ProbeBlocked(Exception):
     """A local diagnostic safeguard failed; never includes private context."""
+
+
+@dataclass(frozen=True)
+class ProbeScope:
+    """One immutable TEST diagnostic, never an SDK execution authorization."""
+
+    environment: str = "TEST"
+    symbol: str = SYMBOL
+    mode: str = "OPTION"
+    timeframe: str = "M1"
+    investment: Decimal = Decimal(1)
+    max_orders: int = 1
+
+    def __post_init__(self) -> None:
+        if (
+            self.environment != "TEST"
+            or self.mode != "OPTION"
+            or (self.symbol, self.timeframe)
+            not in {(SYMBOL, "M1"), ("CRXUSDT", "M5"), ("CRXUSDT", "M15")}
+            or not isinstance(self.investment, Decimal)
+            or not self.investment.is_finite()
+            or self.investment != 1
+            or type(self.max_orders) is not int
+            or self.max_orders != 1
+        ):
+            raise ProbeBlocked("diagnostic_scope_refused")
+
+
+def build_diagnostic_payload(
+    scope: ProbeScope,
+    *,
+    account_id: str,
+    client_order_id: str,
+    entry_at: datetime,
+    price: Decimal,
+    asset: str,
+) -> dict[str, Any]:
+    """Observed browser frame contract, with unverified proof omission explicit in CLI."""
+    scope.__post_init__()
+    seconds = OPTION_DURATION[scope.timeframe]
+    if (
+        entry_at.tzinfo is None
+        or entry_at.utcoffset() is None
+        or entry_at.astimezone(UTC).minute % (seconds // 60)
+        or entry_at.second
+        or entry_at.microsecond
+        or not account_id.strip()
+        or not client_order_id.strip()
+        or not price.is_finite()
+        or price <= 0
+        or not math.isfinite(float(price))
+        or Decimal(str(float(price))) != price
+        or asset != "USDT"
+    ):
+        raise ProbeBlocked("diagnostic_payload_refused")
+    end = entry_at.astimezone(UTC) + timedelta(seconds=seconds)
+    return {
+        "binaryOrderType": "OPTION",
+        "accountId": account_id,
+        "candleTimeFrame": scope.timeframe,
+        "symbol": scope.symbol,
+        "direction": "BULL",
+        "invest": "1",
+        "asset": asset,
+        "candleEndTime": int(end.timestamp() * 1000),
+        "price": float(price),
+        "clientOrderId": client_order_id,
+    }
+
+
+def validate_eligibility(market: MarketService, scope: ProbeScope, now: float) -> None:
+    current = next((item for item in market._cache or () if item.symbol == scope.symbol), None)
+    mode = current.modes.get("OPTION") if current is not None else None
+    if (
+        market._cache_scope != market._scope()[0]
+        or now >= market._expires_at
+        or current is None
+        or current.market_status != "OPEN"
+        or mode is None
+        or mode.status != "ACTIVE"
+        or scope.timeframe not in mode.timeframes
+    ):
+        raise ProbeBlocked("asset_eligibility_changed")
+
+
+def _latch_schedule(
+    report: dict[str, object],
+    entry: JournalEntry,
+    start: datetime | None,
+    duration: int | None,
+) -> None:
+    report["target_mismatch"] = bool(report.get("target_mismatch")) or bool(
+        (start is not None and start != entry.intended_entry_at)
+        or (duration is not None and duration != OPTION_DURATION[entry.request.timeframe])
+    )
 
 
 async def _durable_unknown(
@@ -123,10 +221,10 @@ def correlate(body: str, entry: JournalEntry, binding: StorageBinding) -> dict[s
         required = {
             "clientOrderId": entry.client_order_id,
             "accountId": binding.account_id,
-            "symbol": SYMBOL,
+            "symbol": entry.request.symbol,
             "direction": "BULL",
             "binaryOrderType": "OPTION",
-            "candleTimeFrame": "M1",
+            "candleTimeFrame": entry.request.timeframe,
         }
         if any(document.get(key) != value for key, value in required.items()):
             return None
@@ -221,7 +319,8 @@ async def _observe_attempt(
     report: dict[str, object],
 ) -> None:
     clock = client._context.clock
-    finish = clock.monotonic() + 140
+    duration = OPTION_DURATION[entry.request.timeframe]
+    finish = clock.monotonic() + duration * 2 + 20
     current = entry
     terminal_status: str | None = None
     next_history = clock.monotonic()
@@ -235,6 +334,16 @@ async def _observe_attempt(
         except TimeoutError:
             pass
         if match is not None:
+            observed_start = _timestamp(match.get("candleStartTime"))
+            observed_end = _timestamp(match.get("candleEndTime"))
+            observed_duration = None
+            if observed_start is not None and observed_end is not None:
+                observed_duration = int((observed_end - observed_start).total_seconds())
+            _latch_schedule(report, entry, observed_start, observed_duration)
+            if observed_end is not None and observed_end != entry.intended_entry_at + timedelta(
+                seconds=duration
+            ):
+                report["target_mismatch"] = True
             # If the server reports a real order with a different schedule, preserve it.
             if current.broker_order_id is not None and match["id"] != current.broker_order_id:
                 raise ProbeBlocked("conflicting_broker_identity")
@@ -245,7 +354,7 @@ async def _observe_attempt(
         if match is not None:
             accepted = _timestamp(match.get("candleStartTime"))
             ended = _timestamp(match.get("candleEndTime"))
-            expected_end = entry.intended_entry_at + timedelta(minutes=1)
+            expected_end = entry.intended_entry_at + timedelta(seconds=duration)
             timing_confirmed = accepted == entry.intended_entry_at and ended == expected_end
             terminal = match["status"] in TERMINAL_STATUSES
             report.update(
@@ -253,7 +362,8 @@ async def _observe_attempt(
                 exact_client_id_match=True,
                 status=match["status"],
                 timing_confirmed=timing_confirmed,
-                target_mismatch=bool(
+                target_mismatch=bool(report.get("target_mismatch"))
+                or bool(
                     (accepted and accepted != entry.intended_entry_at)
                     or (ended and ended != expected_end)
                 ),
@@ -263,7 +373,7 @@ async def _observe_attempt(
                     "state": "TERMINAL" if terminal else "ACCEPTED",
                     "broker_order_id": match["id"],
                     "accepted_entry_at": accepted,
-                    "accepted_duration": 60 if timing_confirmed else None,
+                    "accepted_duration": duration if timing_confirmed else None,
                 }
             )
             await store.write_journal(binding, current)
@@ -276,7 +386,8 @@ async def _observe_attempt(
         next_history = clock.monotonic() + 5
         result = await client.orders.reconcile(
             client_order_id=entry.client_order_id,
-            symbols=(SYMBOL,),
+            symbols=(entry.request.symbol,),
+            timeframes=(entry.request.timeframe,),
             page_size=100,
             max_pages=3,
             timeout=5,
@@ -289,6 +400,7 @@ async def _observe_attempt(
                 raise ProbeBlocked("conflicting_history_identity")
             if order.request != entry.request:
                 raise ProbeBlocked("conflicting_history_intent")
+            _latch_schedule(report, entry, order.accepted_entry_at, order.accepted_duration)
             if terminal_status is not None:
                 if order.status not in TERMINAL_STATUSES:
                     report["history_terminal_pending"] = True
@@ -301,7 +413,7 @@ async def _observe_attempt(
                 history_match=True,
                 status=order.status,
                 timing_confirmed=order.accepted_entry_at == entry.intended_entry_at
-                and order.accepted_duration == 60,
+                and order.accepted_duration == duration,
             )
             terminal = order.status in TERMINAL_STATUSES
             current = current.model_copy(
@@ -315,7 +427,9 @@ async def _observe_attempt(
             await store.write_journal(binding, current)
             if terminal:
                 report["terminal_observed"] = True
-                report["native_test_confirmed"] = bool(report.get("timing_confirmed"))
+                report["native_test_confirmed"] = bool(report.get("timing_confirmed")) and not bool(
+                    report.get("target_mismatch")
+                )
                 return
     report["observation_exhausted"] = True
 
@@ -324,7 +438,9 @@ async def run(
     credentials: Credentials,
     settings: ProtectedStorageConfig,
     report: dict[str, object],
+    scope: ProbeScope = ProbeScope(),
 ) -> None:
+    scope.__post_init__()
     store = ProtectedStore(settings)
     client = EbinexClient(credentials, ClientConfig())
     tasks: list[asyncio.Task[None]] = []
@@ -345,6 +461,8 @@ async def run(
         account, session, principal = context.account, context.session, context.principal_id
         if account is None or session is None or principal is None:
             raise ProbeBlocked("identity_unconfirmed")
+        if account.environment != AccountEnvironment.TEST:
+            raise ProbeBlocked("test_account_required")
         binding = StorageBinding(identity=principal, account_id=account.id)
         if previous is not None and previous.binding != binding:
             raise ProbeBlocked("persisted_scope_mismatch")
@@ -358,13 +476,13 @@ async def run(
         if transport is None:
             raise ProbeBlocked("transport_missing")
         report["phase"] = "asset_eligibility"
-        asset = await client.market.get_asset(SYMBOL)
+        asset = await client.market.get_asset(scope.symbol)
         mode = asset.modes.get("OPTION")
         if (
             asset.market_status != "OPEN"
             or mode is None
             or mode.status != "ACTIVE"
-            or "M1" not in mode.timeframes
+            or scope.timeframe not in mode.timeframes
         ):
             raise ProbeBlocked("asset_ineligible")
         report["phase"] = "balance_confirmation"
@@ -395,18 +513,19 @@ async def run(
             ):
                 await asyncio.sleep(0)
         report["phase"] = "fresh_public_market_quote"
-        quote = cast(AsyncGenerator[Candle, None], client.market.stream_candles(SYMBOL, "M1"))
+        quote = cast(AsyncGenerator[Candle, None], client.market.stream_candles(scope.symbol, "M1"))
         async with asyncio.timeout(10):
             candle = await anext(quote)
         quote_received = context.clock.monotonic()
         report["phase"] = "fresh_broker_clock"
         await supervisor._clock_probe()
-        deadline = supervisor.broker_clock.deadline()
+        deadline = supervisor.broker_clock.deadline(timeframe=scope.timeframe)
         price = float(candle.close)
         if not math.isfinite(price) or price <= 0:
             raise ProbeBlocked("invalid_current_price")
 
         def preflight() -> None:
+            validate_eligibility(client.market, scope, context.clock.monotonic())
             snapshot = client.readiness
             if not all(
                 (
@@ -438,24 +557,23 @@ async def run(
 
         preflight()
         client_id = str(uuid4())
-        end = deadline.entry_at + timedelta(minutes=1)
-        payload: dict[str, Any] = {
-            "binaryOrderType": "OPTION",
-            "accountId": account.id,
-            "candleTimeFrame": "M1",
-            "symbol": SYMBOL,
-            "direction": "BULL",
-            "invest": "1",
-            "asset": currency,
-            "candleEndTime": int(end.timestamp() * 1000),
-            "price": price,
-            "clientOrderId": client_id,
-        }
+        end = deadline.entry_at + timedelta(seconds=OPTION_DURATION[scope.timeframe])
+        payload = build_diagnostic_payload(
+            scope,
+            account_id=account.id,
+            client_order_id=client_id,
+            entry_at=deadline.entry_at,
+            price=candle.close,
+            asset=currency,
+        )
         request = OrderRequest(
-            symbol=SYMBOL, direction=Direction.CALL, investment=Decimal(1), timeframe="M1"
+            symbol=scope.symbol,
+            direction=Direction.CALL,
+            investment=scope.investment,
+            timeframe=scope.timeframe,
         )
         entry = JournalEntry(
-            signal_id=SIGNAL,
+            signal_id=SIGNAL + ":" + scope.timeframe,
             client_order_id=client_id,
             state="INTENDED",
             generation=generation,
@@ -503,6 +621,8 @@ def main() -> None:
     parser.add_argument("--allow-unverified-order-contract", action="store_true")
     parser.add_argument("--environment", required=True)
     parser.add_argument("--symbol", required=True)
+    parser.add_argument("--timeframe", default="M1")
+    parser.add_argument("--mode", default="OPTION")
     parser.add_argument("--investment", required=True)
     parser.add_argument("--max-orders", required=True)
     parser.add_argument("--data-directory", required=True, type=Path)
@@ -515,12 +635,15 @@ def main() -> None:
             args.live_demo_order,
             args.allow_unverified_order_contract,
             args.environment == "TEST",
-            args.symbol == SYMBOL,
             args.investment == "1",
             args.max_orders == "1",
         )
     ):
-        parser.error("requires explicit diagnostic opt-ins and TEST/BTCUSDX/1/max-orders=1")
+        parser.error("requires explicit diagnostic opt-ins and TEST/1/max-orders=1")
+    try:
+        scope = ProbeScope(symbol=args.symbol, timeframe=args.timeframe, mode=args.mode)
+    except ProbeBlocked:
+        parser.error("requires BTCUSDX OPTION M1 or CRXUSDT OPTION M5/M15")
     try:
         validate_report_path(args.report, args.data_directory, args.key_file)
     except Exception:
@@ -529,7 +652,10 @@ def main() -> None:
         "kind": "experimental-single-demo-order-contract",
         "at": datetime.now(UTC).isoformat(),
         "environment": "TEST",
-        "symbol": SYMBOL,
+        "symbol": scope.symbol,
+        "mode": scope.mode,
+        "timeframe": scope.timeframe,
+        "investment": 1,
         "max_orders": 1,
         "proof_omitted": True,
         "public_orders_place_used": False,
@@ -553,7 +679,7 @@ def main() -> None:
                     email=getpass.getpass("Email (hidden): "),
                     password=SecretStr(getpass.getpass("Password (hidden): ")),
                 )
-            asyncio.run(run(credentials, settings, report))
+            asyncio.run(run(credentials, settings, report, scope))
         except KeyboardInterrupt:
             report["interrupted"] = True
         except Exception as error:

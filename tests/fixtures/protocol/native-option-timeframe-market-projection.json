@@ -1,0 +1,280 @@
+{
+  "scenario": "Native TEST OPTION M5/M15 history and graph evidence; zero orders.",
+  "source_ids": [
+    "capture-native-option-timeframe-market"
+  ],
+  "collected_at": "2026-11-14T13:36:27.927553+00:00",
+  "collected_at_precision": "millisecond",
+  "provenance": "observed-traffic",
+  "transformations": [
+    "Only public OHLCV fields, timeframe, symbol, counts and lifecycle confirmations retained.",
+    "Native transport projection and public API verification are separate samples.",
+    "Numeric values normalized to strings; no original JSON token-type fidelity is claimed.",
+    "No account identifiers, credentials, private headers, orders or execution payloads retained."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "transport_probe": {
+      "kind": "native-TEST-option-timeframe-market",
+      "at": "2026-11-14T13:31:47.167030+00:00",
+      "environment": "TEST",
+      "orders_sent": 0,
+      "used_public_candle_api": false,
+      "observations": [
+        {
+          "symbol": "CRXUSDT",
+          "mode": "OPTION",
+          "timeframe": "M5",
+          "configured_active": true,
+          "history": {
+            "path": "/dataProvider/aggregatedTrades",
+            "shape": {
+              "type": "array",
+              "count": 3,
+              "truncated": false,
+              "item_shapes": [
+                {
+                  "type": "object",
+                  "field_count": 10,
+                  "truncated": false,
+                  "field_value_shapes": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ]
+            },
+            "samples": [
+              {
+                "t": "1794662400000",
+                "o": "105.8158",
+                "h": "105.9178",
+                "l": "105.7201",
+                "c": "105.8572",
+                "v": "100.7386499999998"
+              },
+              {
+                "t": "1794662700000",
+                "o": "105.8572",
+                "h": "106.0287",
+                "l": "105.7605",
+                "c": "105.8862",
+                "v": "167.99024999999935"
+              },
+              {
+                "t": "1794663000000",
+                "o": "105.8862",
+                "h": "105.9052",
+                "l": "105.8375",
+                "c": "105.8704",
+                "v": "71.05901000000001"
+              }
+            ]
+          },
+          "stream": {
+            "destination": "/topic/graph:CRXUSDT:M5",
+            "event": "trade",
+            "sample": {
+              "t": "1794663000000",
+              "o": "105.8862",
+              "h": "105.9052",
+              "l": "105.8375",
+              "c": "105.8696",
+              "v": "71.20381000000002"
+            },
+            "generation_matched": true,
+            "subscribe_receipt": true,
+            "unsubscribe_receipt": true
+          }
+        },
+        {
+          "symbol": "CRXUSDT",
+          "mode": "OPTION",
+          "timeframe": "M15",
+          "configured_active": true,
+          "history": {
+            "path": "/dataProvider/aggregatedTrades",
+            "shape": {
+              "type": "array",
+              "count": 3,
+              "truncated": false,
+              "item_shapes": [
+                {
+                  "type": "object",
+                  "field_count": 10,
+                  "truncated": false,
+                  "field_value_shapes": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ]
+            },
+            "samples": [
+              {
+                "t": "1794661200000",
+                "o": "105.7771",
+                "h": "106.0026",
+                "l": "105.7771",
+                "c": "105.8311",
+                "v": "360.0138700000014"
+              },
+              {
+                "t": "1794662100000",
+                "o": "105.8311",
+                "h": "106.0287",
+                "l": "105.7201",
+                "c": "105.8862",
+                "v": "382.50477999999896"
+              },
+              {
+                "t": "1794663000000",
+                "o": "105.8862",
+                "h": "105.9052",
+                "l": "105.8375",
+                "c": "105.8696",
+                "v": "71.20381000000002"
+              }
+            ]
+          },
+          "stream": {
+            "destination": "/topic/graph:CRXUSDT:M15",
+            "event": "trade",
+            "sample": {
+              "t": "1794663000000",
+              "o": "105.8862",
+              "h": "105.9052",
+              "l": "105.8375",
+              "c": "105.8696",
+              "v": "71.23031000000002"
+            },
+            "generation_matched": true,
+            "subscribe_receipt": true,
+            "unsubscribe_receipt": true
+          }
+        }
+      ],
+      "test_account_confirmed": true,
+      "orders_ready": false
+    },
+    "public_api_probe": {
+      "kind": "native-TEST-option-timeframe-public-api",
+      "at": "2026-11-14T13:36:27.927553+00:00",
+      "environment": "TEST",
+      "orders_sent": 0,
+      "observations": [
+        {
+          "symbol": "CRXUSDT",
+          "mode": "OPTION",
+          "timeframe": "M5",
+          "history": {
+            "public_api_validated": true,
+            "samples": [
+              {
+                "t": "1794662700000",
+                "o": "105.8572",
+                "h": "106.0287",
+                "l": "105.7605",
+                "c": "105.8862",
+                "v": "167.99024999999935"
+              },
+              {
+                "t": "1794663000000",
+                "o": "105.8862",
+                "h": "105.9052",
+                "l": "105.8314",
+                "c": "105.8744",
+                "v": "157.14588999999958"
+              },
+              {
+                "t": "1794663300000",
+                "o": "105.8744",
+                "h": "105.8776",
+                "l": "105.7602",
+                "c": "105.7941",
+                "v": "52.597579999999944"
+              }
+            ]
+          },
+          "stream": {
+            "public_api_validated": true,
+            "sample": {
+              "t": "1794663300000",
+              "o": "105.8744",
+              "h": "105.8776",
+              "l": "105.7602",
+              "c": "105.7935",
+              "v": "52.61867999999994"
+            },
+            "generation_unchanged": true,
+            "listeners_released": true,
+            "subscriptions_released": true
+          }
+        },
+        {
+          "symbol": "CRXUSDT",
+          "mode": "OPTION",
+          "timeframe": "M15",
+          "history": {
+            "public_api_validated": true,
+            "samples": [
+              {
+                "t": "1794661200000",
+                "o": "105.7771",
+                "h": "106.0026",
+                "l": "105.7771",
+                "c": "105.8311",
+                "v": "360.0138700000014"
+              },
+              {
+                "t": "1794662100000",
+                "o": "105.8311",
+                "h": "106.0287",
+                "l": "105.7201",
+                "c": "105.8862",
+                "v": "382.50477999999896"
+              },
+              {
+                "t": "1794663000000",
+                "o": "105.8862",
+                "h": "105.9052",
+                "l": "105.7602",
+                "c": "105.7935",
+                "v": "209.76456999999954"
+              }
+            ]
+          },
+          "stream": {
+            "public_api_validated": true,
+            "sample": {
+              "t": "1794663000000",
+              "o": "105.8862",
+              "h": "105.9052",
+              "l": "105.7602",
+              "c": "105.7935",
+              "v": "209.76470999999952"
+            },
+            "generation_unchanged": true,
+            "listeners_released": true,
+            "subscriptions_released": true
+          }
+        }
+      ],
+      "orders_ready": false
+    }
+  }
+}

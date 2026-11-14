@@ -81,6 +81,13 @@ Cancelamentos repetidos preservam essa espera e a exclusão de operações conco
 Não compartilhe um objeto entre
 event loops.
 
+`StorageError` expõe `reason`, `native_code` e `native_code_domain` para
+diagnóstico. O store classifica I/O, integridade, schema e permissões quando
+possível; o código numérico pode ter domínio `win32` ou `errno`. Ausência de
+código ou categoria não identifica causa. Logs devem permitir somente categorias
+fixas e códigos numéricos, sem mensagens, caminhos ou contexto de exceções.
+Esses dados não autorizam retry de ordens nem relaxamento de permissões.
+
 ## Uso explícito
 
 Exemplo com caminhos fictícios; a chave já deve ter sido provisionada:
