@@ -3,7 +3,7 @@
 Este procedimento documenta como reproduzir uma investigação autorizada. Os
 comandos de validação do [catálogo](README.md) são offline. Eles não iniciam
 navegador, login, observador nem ordem. A entrega atual reutiliza exclusivamente
-a investigação já descrita no [design](../../openspec/changes/catalog-ebinex-protocol/design.md),
+a investigação já descrita no [design](../../openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md),
 de 2026-11-13 em `America/Sao_Paulo`; a aplicação do catálogo não repetiu ações demo.
 
 ## Preparação e ferramentas
@@ -147,3 +147,28 @@ Executar o [verificador e a comparação do schema](README.md#validação-offlin
 sem rede/credenciais. A revisão de sanitização humana complementa as verificações
 automáticas; ela não converte projeção documental em captura bruta ou prova de
 suporte do SDK.
+
+## Coleta durante apply de sessão contínua
+
+Em 2026-11-14, agent-browser 0.37.1 abriu navegador temporário sem exportar sessão.
+Login normal iniciou em REAL; somente após seleção observável TEST foram feitas
+consultas e duas operações explicitamente limitadas a 1 por ativo BTCUSDX/ETHUSDX
+em OPTION/M1. As duas terminaram LOSE. Não houve envio REAL, manipulação de UI,
+extração de prova nem tentativa de forçar resultado. Após ambas terminais, o
+socket observado foi fechado limpo e recuperou inscrições/ordem-ready.
+
+Wrappers passivos guardaram somente campos permitidos, aliases e nomes de headers
+em buffers limitados. Não houve HAR autenticado, screenshot pessoal ou bundle
+salvo. Observadores/timers/listeners foram removidos e o navegador temporário
+fechado. O payload de interactionProof foi reduzido ? presença do campo.
+
+Consultas Python separadas usaram credenciais explícitas, com tokens somente em
+memória. Relatórios registram login, principal verificado, conta TEST, saldo por
+tipo, inventário, STOMP/receipts e histórico/mercado sem valores privados.
+Rejeições de desafio não foram provocadas; testes sintéticos classificam 2FA e
+CAPTCHA como intervenção, sem comprovar todos os códigos do servidor.
+
+A fonte pública ativa monta prova com eventos/estado do navegador. Nenhum
+mecanismo suportado de aquisição nativa foi identificado. As tarefas dependentes
+de prova e publicação/homologação de ordens ficam pendentes; não fabricar
+telemetria, reutilizar prova ou introduzir navegador no runtime para encerr?-las.

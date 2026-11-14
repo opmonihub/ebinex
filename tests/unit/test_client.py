@@ -3,10 +3,17 @@ from decimal import Decimal
 import pytest
 
 
-async def test_unimplemented_login_does_not_report_successful_connection() -> None:
+async def test_failed_login_does_not_report_successful_connection(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     from ebinex_sdk import Credentials, EbinexClient, FeatureNotImplementedError
 
     client = EbinexClient(Credentials(email="demo@example.com", password="password-for-test"))
+
+    async def unavailable_login(credentials: Credentials) -> None:
+        raise FeatureNotImplementedError("auth.login")
+
+    monkeypatch.setattr(client.auth, "login", unavailable_login)
     with pytest.raises(FeatureNotImplementedError) as caught:
         await client.connect()
 
@@ -16,8 +23,8 @@ async def test_unimplemented_login_does_not_report_successful_connection() -> No
     await client.disconnect()
 
 
-async def test_unimplemented_order_does_not_produce_a_fake_broker_id() -> None:
-    from ebinex_sdk import Direction, EbinexClient, FeatureNotImplementedError, OrderRequest
+async def test_order_without_explicit_opt_in_fails_before_connecting() -> None:
+    from ebinex_sdk import Direction, EbinexClient, OrderError, OrderRequest
 
     client = EbinexClient()
     request = OrderRequest(
@@ -27,8 +34,7 @@ async def test_unimplemented_order_does_not_produce_a_fake_broker_id() -> None:
         timeframe="M1",
     )
 
-    with pytest.raises(FeatureNotImplementedError) as caught:
+    with pytest.raises(OrderError):
         await client.orders.place(request)
 
-    assert caught.value.feature == "orders.place"
     assert not client.is_connected

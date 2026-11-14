@@ -10,7 +10,7 @@ TEST não demonstra funcionamento em Python nem suporte REAL. Nenhum contrato
 - [Cobertura de todas as operações públicas](coverage.md), incluindo lacunas.
 - [Coleta autorizada e sanitização](capture-workflow.md).
 - [Evidências documentais](../../tests/fixtures/protocol/README.md).
-- [Design e limites da investigação](../../openspec/changes/catalog-ebinex-protocol/design.md).
+- [Design e limites da investigação](../../openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md).
 
 ## Como ler a evidência
 
@@ -23,7 +23,7 @@ indica que a âncora à meia-noite não representa um instante observado. A cole
 ocorreu em 2026-11-13 no fuso `-03:00`; timestamps UTC em 2026-11-14 podem fazer
 parte da mesma sessão.
 
-`browser-demo`, `browser-read-only`, `source-only` e `offline` delimitam o cenário da fonte.
+`browser-demo`, `browser-read-only`, `native-read-only`, `source-only` e `offline` delimitam o cenário da fonte.
 Uma referência em bundle não comprova que o caminho está ativo no servidor.
 Tráfego observado comprova apenas o cenário exercitado. `python_validation`
 registra separadamente a validação pelo Python; `validation_status` descreve
@@ -203,7 +203,40 @@ complementa a validação offline do catálogo.
 
 ## Próximas mudanças
 
-A [cobertura](coverage.md) não é uma lista de funcionalidades implementadas.
-Autenticação nativa, transportes, streams e ordens exigem implementação e validação
-próprias, seguindo o [roadmap](../roadmap.md). A entrega deste catálogo não inicia
-novas ações demo nem arquiva automaticamente a mudança OpenSpec.
+A [cobertura](coverage.md) distingue implementação, evidência nativa e lacunas.
+Consultas TEST, stream M1 e homologacao publica limitada estao implementados; REAL, retracoes e demais lacunas permanecem no roadmap. A atualizacao nao arquiva automaticamente a mudança OpenSpec.
+
+## Atualização contínua de 2026-11-14
+
+A fotografia nova preserva os 37 símbolos e seis elegíveis OPTION/M1. Payout,
+doji e elegibilidade são temporais. O [resumo do design](../../tests/fixtures/protocol/continuous-session-design-summary.json)
+permanece evidência indireta onde as projeções originais não estavam disponíveis.
+O catálogo separa `open_questions.scopes` e `sdk_coverage.scoped_gaps` para
+TEST/OPTION/M1, M5/M15, retrações e REAL, sem retirar as seis dimensões anteriores.
+
+Duas operações adicionais de UI, de 1 cada em BTCUSDX e ETHUSDX, foram aceitas
+PENDING, abertas na mesma vela e liquidadas LOSE. Só depois ocorreu fechamento
+limpo e reconexão. São [projeções documentais](../../tests/fixtures/protocol/apply-demo-reconnect.json),
+sem prova extraída, frames brutos, ordens Python ou garantia de retry.
+
+Marcos nativos são independentes: autenticação/identidade/TEST, autorização de
+ordem e reconciliação. O primeiro tem consultas pontuais; autorização permanece
+bloqueada. Providers injetáveis, provas de navegador e coleta UI não encerram
+homologação de ordens. Os [codecs](framing.md) usam fixtures sintéticas próprias.
+
+A [consulta de histórico e candles](native-history-market-report.json) confirmou
+filtros explícitos e páginas de dois registros. Candles limit=2 vieram esparsos
+em BTCUSDX e ETHUSDX; não generalizar a amostra anterior CRXUSDT nem preencher
+lacunas silenciosamente. Disponibilidade contínua por 60 minutos, renovação
+natural e cenário Linux continuam etapas separadas.
+
+O [probe nativo da fachada](native-sdk-session-report.json) confirmou conexão
+em 1299 ms, recuperação em 1206 ms e restart protegido sem credenciais em
+1198 ms, além de histórico e candles via serviços finais. Esses tempos são
+amostras pontuais, sem promessa de latência. Foram observados seis segundos
+após recuperação; não equivalem a homologação contínua de 60 minutos.
+
+O [diagnóstico comparativo](comparative-diagnosis.md) registra a inspeção dos
+projetos públicos ebinexpy/bexa e a comparação de acesso público em Brave,
+HTTPX e urllib. Código histórico, testes falsos e presença de uma suíte demo
+não equivalem a homologação atual de ordens.

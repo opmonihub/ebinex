@@ -1,0 +1,72 @@
+{
+  "kind": "native-sdk-read-only",
+  "at": "2026-11-14T04:52:29.046883+00:00",
+  "environment": "TEST",
+  "order_count": 0,
+  "stages": {
+    "login": {
+      "ok": true,
+      "elapsed_ms": 983
+    },
+    "accounts": {
+      "ok": true,
+      "environments": [
+        "REAL",
+        "TEST"
+      ],
+      "selected_test": true
+    },
+    "balance": {
+      "ok": true,
+      "amount_type": "Decimal",
+      "currency": "USD"
+    },
+    "identity": {
+      "ok": true,
+      "response_fields": [
+        "id",
+        "publicId",
+        "email",
+        "status",
+        "name",
+        "lastName",
+        "phonePrefix",
+        "phone",
+        "whatsapp",
+        "telegram",
+        "cpf",
+        "documentType",
+        "documentValue",
+        "nationality",
+        "birthDate",
+        "createdAt",
+        "lastLogin",
+        "testUser",
+        "userFlags",
+        "favorites",
+        "allowSharingMyInformations",
+        "socialProvider",
+        "socialProviderId",
+        "emailVerifiedByProvider",
+        "using2fa",
+        "verified",
+        "hasConfirmedDeposit"
+      ],
+      "shape": "object"
+    },
+    "inventory": {
+      "ok": true,
+      "count": 37,
+      "eligible_option_m1": [
+        "IDXUSDT",
+        "BTCUSDX",
+        "MEMXUSDT",
+        "ETHUSDX",
+        "CRXUSDT",
+        "SOLUSDX"
+      ]
+    }
+  },
+  "is_connected": false,
+  "orders_ready": false
+}

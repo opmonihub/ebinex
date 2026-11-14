@@ -771,6 +771,22 @@
         "blocks_readiness": {
           "title": "Blocks Readiness",
           "type": "boolean"
+        },
+        "scopes": {
+          "default": [],
+          "items": {
+            "enum": [
+              "TEST/OPTION/M1",
+              "TEST/OPTION/M5",
+              "TEST/OPTION/M15",
+              "TEST/RETRACTION_DURATION",
+              "TEST/RETRACTION_ENDTIME",
+              "REAL"
+            ],
+            "type": "string"
+          },
+          "title": "Scopes",
+          "type": "array"
         }
       },
       "required": [
@@ -991,6 +1007,24 @@
           },
           "title": "Dimensions",
           "type": "array"
+        },
+        "scoped_gaps": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "TEST/OPTION/M1",
+              "TEST/OPTION/M5",
+              "TEST/OPTION/M15",
+              "TEST/RETRACTION_DURATION",
+              "TEST/RETRACTION_ENDTIME",
+              "REAL"
+            ]
+          },
+          "title": "Scoped Gaps",
+          "type": "object"
         }
       },
       "required": [
@@ -1075,6 +1109,8 @@
           "enum": [
             "browser-demo",
             "browser-read-only",
+            "native-read-only",
+            "native-demo",
             "source-only",
             "offline"
           ],

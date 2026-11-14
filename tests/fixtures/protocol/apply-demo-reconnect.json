@@ -1,0 +1,255 @@
+{
+  "scenario": "Duas ordens TEST/M1 normais e reconexão limpa posterior via agent-browser 0.37.1.",
+  "source_ids": [
+    "capture-apply-demo-reconnect"
+  ],
+  "collected_at": "2026-11-14T04:48:17.623Z",
+  "collected_at_precision": "millisecond",
+  "provenance": "observed-traffic",
+  "transformations": [
+    "Buffer limitado e allowlist em memória antes da persistência.",
+    "Conta e correlações por aliases; headers somente nomes; provas nunca extraídas.",
+    "Resumo de aceitação preservado separadamente dos eventos retidos; não ? raw parser."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "negotiation": [
+      {
+        "at": "2026-11-14T04:54:27.515Z",
+        "code": 1000,
+        "kind": "clean-close-request"
+      },
+      {
+        "at": "2026-11-14T04:54:30.637Z",
+        "cookie_needed": true,
+        "kind": "sockjs-info",
+        "method": "GET",
+        "origin": "https://ws.ebinex.com",
+        "path": "/ws/info",
+        "queryNames": [
+          "authorization",
+          "t"
+        ],
+        "responseFields": [
+          "entropy",
+          "origins",
+          "cookie_needed",
+          "websocket"
+        ],
+        "status": 200,
+        "websocket": true
+      },
+      {
+        "at": "2026-11-14T04:55:21.120Z",
+        "kind": "observed-socket-url",
+        "origin": "wss://ws.ebinex.com",
+        "path": "/ws/{server}/{session}/websocket",
+        "queryNames": [
+          "authorization"
+        ],
+        "serverSegmentThreeDigits": true,
+        "sessionSegmentLength": 8
+      }
+    ],
+    "orders": [
+      {
+        "at": "2026-11-14T04:49:00.585Z",
+        "body": {
+          "data": {
+            "event": "single_user_order",
+            "payload": {
+              "accountId": "account-apply-test",
+              "binaryOrderType": "OPTION",
+              "candleEndTime": 1794631800000,
+              "candleTimeFrame": "M1",
+              "clientOrderId": "order-apply-11",
+              "createdAt": 1794631725605,
+              "createdAtBrokerTime": 1794631725605,
+              "direction": "BULL",
+              "environment": "TEST",
+              "id": "order-apply-12",
+              "invest": 1,
+              "price": 1902.93,
+              "profit": 0,
+              "status": "OPEN",
+              "symbol": "ETHUSDX"
+            }
+          }
+        },
+        "command": "MESSAGE",
+        "destination": "/user/topic/TEST",
+        "direction": "in",
+        "headerNames": [
+          "subscription",
+          "message-id",
+          "destination",
+          "expires",
+          "redelivered",
+          "priority",
+          "persistent",
+          "timestamp",
+          "content-type",
+          "content-length"
+        ]
+      },
+      {
+        "at": "2026-11-14T04:49:00.682Z",
+        "body": {
+          "data": {
+            "event": "single_user_order",
+            "payload": {
+              "accountId": "account-apply-test",
+              "binaryOrderType": "OPTION",
+              "candleEndTime": 1794631800000,
+              "candleTimeFrame": "M1",
+              "clientOrderId": "order-apply-6",
+              "createdAt": 1794631697695,
+              "createdAtBrokerTime": 1794631697695,
+              "direction": "BULL",
+              "environment": "TEST",
+              "id": "order-apply-7",
+              "invest": 1,
+              "price": 67212.86,
+              "profit": 0,
+              "status": "OPEN",
+              "symbol": "BTCUSDX"
+            }
+          }
+        },
+        "command": "MESSAGE",
+        "destination": "/user/topic/TEST",
+        "direction": "in",
+        "headerNames": [
+          "subscription",
+          "message-id",
+          "destination",
+          "expires",
+          "redelivered",
+          "priority",
+          "persistent",
+          "timestamp",
+          "content-type",
+          "content-length"
+        ]
+      },
+      {
+        "at": "2026-11-14T04:50:00.413Z",
+        "body": {
+          "data": {
+            "event": "single_user_order",
+            "payload": {
+              "accountId": "account-apply-test",
+              "binaryOrderType": "OPTION",
+              "candleEndTime": 1794631800000,
+              "candleTimeFrame": "M1",
+              "clientOrderId": "order-apply-11",
+              "createdAt": 1794631725605,
+              "createdAtBrokerTime": 1794631725605,
+              "direction": "BULL",
+              "environment": "TEST",
+              "id": "order-apply-12",
+              "invest": 1,
+              "price": 1902.93,
+              "profit": 0,
+              "status": "LOSE",
+              "symbol": "ETHUSDX"
+            }
+          }
+        },
+        "command": "MESSAGE",
+        "destination": "/user/topic/TEST",
+        "direction": "in",
+        "headerNames": [
+          "subscription",
+          "message-id",
+          "destination",
+          "expires",
+          "redelivered",
+          "priority",
+          "persistent",
+          "timestamp",
+          "content-type",
+          "content-length"
+        ]
+      },
+      {
+        "at": "2026-11-14T04:50:00.503Z",
+        "body": {
+          "data": {
+            "event": "single_user_order",
+            "payload": {
+              "accountId": "account-apply-test",
+              "binaryOrderType": "OPTION",
+              "candleEndTime": 1794631800000,
+              "candleTimeFrame": "M1",
+              "clientOrderId": "order-apply-6",
+              "createdAt": 1794631697695,
+              "createdAtBrokerTime": 1794631697695,
+              "direction": "BULL",
+              "environment": "TEST",
+              "id": "order-apply-7",
+              "invest": 1,
+              "price": 67212.86,
+              "profit": 0,
+              "status": "LOSE",
+              "symbol": "BTCUSDX"
+            }
+          }
+        },
+        "command": "MESSAGE",
+        "destination": "/user/topic/TEST",
+        "direction": "in",
+        "headerNames": [
+          "subscription",
+          "message-id",
+          "destination",
+          "expires",
+          "redelivered",
+          "priority",
+          "persistent",
+          "timestamp",
+          "content-type",
+          "content-length"
+        ]
+      }
+    ],
+    "stomp": [],
+    "acceptance_summary": {
+      "evidence_label": "observed documentary summary; raw frames not retained",
+      "orders": [
+        {
+          "symbol": "BTCUSDX",
+          "client_alias": "order-apply-6",
+          "order_alias": "order-apply-7",
+          "sent_at": "2026-11-14T04:48:17.623Z",
+          "accepted_at": "2026-11-14T04:48:17.735Z",
+          "createdAtBrokerTime": "2026-11-14T04:48:17.695+00:00",
+          "status": "PENDING"
+        },
+        {
+          "symbol": "ETHUSDX",
+          "client_alias": "order-apply-11",
+          "order_alias": "order-apply-12",
+          "sent_at": "2026-11-14T04:48:45.535Z",
+          "accepted_at": "2026-11-14T04:48:45.636Z",
+          "createdAtBrokerTime": "2026-11-14T04:48:45.605+00:00",
+          "status": "PENDING"
+        }
+      ],
+      "shared_candle_start": "2026-11-14T04:49:00Z",
+      "shared_candle_end": "2026-11-14T04:50:00Z",
+      "investment_each": "1",
+      "environment": "TEST",
+      "mode": "OPTION",
+      "timeframe": "M1",
+      "interactionProof": "<present>"
+    },
+    "limits": [
+      "Two manual UI orders only, both BULL/LOSE. No Python orders.",
+      "Aliases preserve equality, never original identifiers.",
+      "Server nonce was absent from order-ready response; resume-ready source-only in browser collection.",
+      "No forced loss, amount boundary or ambiguous dispatch experiment.",
+      "Close was requested only after both orders were terminal."
+    ]
+  }
+}

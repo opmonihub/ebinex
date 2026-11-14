@@ -1,0 +1,247 @@
+{
+  "scenario": "Consulta nativa Python, sem ordem; relatório sanitizado por etapa.",
+  "source_ids": [
+    "capture-native-history-market-report"
+  ],
+  "collected_at": "2026-11-14T05:01:38.904646+00:00",
+  "collected_at_precision": "millisecond",
+  "provenance": "observed-traffic",
+  "transformations": [
+    "Somente status, nomes de campos, tempos públicos e valores de mercado.",
+    "Credenciais, tokens, conta, saldo privado, IDs e dados pessoais não persistidos.",
+    "Teste real pontual não comprova lifecycle de 60 minutos, Linux ou envio nativo."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "kind": "native-read-only-history-candles",
+    "at": "2026-11-14T05:01:38.904646+00:00",
+    "environment": "TEST",
+    "order_count": 0,
+    "history": [
+      {
+        "page": 0,
+        "params": {
+          "candleTimeFrames": "M1",
+          "symbols": "BTCUSDX,ETHUSDX",
+          "statuses": "PENDING,OPEN,CANCELED,REFUNDED,WIN,LOSE",
+          "page": "0",
+          "size": "2"
+        },
+        "shape": "array",
+        "count": 2,
+        "field_names": [
+          "id",
+          "clientOrderId",
+          "userEmail",
+          "accountId",
+          "environment",
+          "candleTimeFrame",
+          "candleStartTime",
+          "candleEndTime",
+          "symbol",
+          "direction",
+          "price",
+          "cop",
+          "ccp",
+          "settlementClaimId",
+          "settlementLeaseUntil",
+          "settlementLastAttemptAt",
+          "settlementPriceTime",
+          "asset",
+          "invest",
+          "feeRate",
+          "usedBonus",
+          "fees",
+          "refund",
+          "accept",
+          "profit",
+          "loss",
+          "platformLiquidity",
+          "status",
+          "referralId",
+          "referralComission",
+          "createdAt",
+          "createdAtBrokerTime",
+          "binaryOrderType",
+          "fingerprintOrderId",
+          "userIp",
+          "source",
+          "payoutComposition",
+          "influencerOrder"
+        ],
+        "rows": [
+          {
+            "symbol": "ETHUSDX",
+            "status": "LOSE",
+            "timeframe": "M1",
+            "environment": "TEST",
+            "createdAtBrokerTime": "2026-11-14T04:48:45.605+00:00",
+            "candleStartTime": "2026-11-14T04:49:00.000+00:00",
+            "candleEndTime": "2026-11-14T04:50:00.000+00:00",
+            "client_order_id_present": true
+          },
+          {
+            "symbol": "BTCUSDX",
+            "status": "LOSE",
+            "timeframe": "M1",
+            "environment": "TEST",
+            "createdAtBrokerTime": "2026-11-14T04:48:17.695+00:00",
+            "candleStartTime": "2026-11-14T04:49:00.000+00:00",
+            "candleEndTime": "2026-11-14T04:50:00.000+00:00",
+            "client_order_id_present": true
+          }
+        ]
+      },
+      {
+        "page": 1,
+        "params": {
+          "candleTimeFrames": "M1",
+          "symbols": "BTCUSDX,ETHUSDX",
+          "statuses": "PENDING,OPEN,CANCELED,REFUNDED,WIN,LOSE",
+          "page": "1",
+          "size": "2"
+        },
+        "shape": "array",
+        "count": 2,
+        "field_names": [
+          "id",
+          "clientOrderId",
+          "userEmail",
+          "accountId",
+          "environment",
+          "candleTimeFrame",
+          "candleStartTime",
+          "candleEndTime",
+          "symbol",
+          "direction",
+          "price",
+          "cop",
+          "ccp",
+          "settlementClaimId",
+          "settlementLeaseUntil",
+          "settlementLastAttemptAt",
+          "settlementPriceTime",
+          "asset",
+          "invest",
+          "feeRate",
+          "usedBonus",
+          "fees",
+          "refund",
+          "accept",
+          "profit",
+          "loss",
+          "platformLiquidity",
+          "status",
+          "referralId",
+          "referralComission",
+          "createdAt",
+          "createdAtBrokerTime",
+          "binaryOrderType",
+          "fingerprintOrderId",
+          "userIp",
+          "source",
+          "payoutComposition",
+          "influencerOrder"
+        ],
+        "rows": [
+          {
+            "symbol": "BTCUSDX",
+            "status": "WIN",
+            "timeframe": "M1",
+            "environment": "TEST",
+            "createdAtBrokerTime": "2026-11-14T03:27:12.517+00:00",
+            "candleStartTime": "2026-11-14T03:28:00.000+00:00",
+            "candleEndTime": "2026-11-14T03:29:00.000+00:00",
+            "client_order_id_present": true
+          },
+          {
+            "symbol": "BTCUSDX",
+            "status": "LOSE",
+            "timeframe": "M1",
+            "environment": "TEST",
+            "createdAtBrokerTime": "2026-11-14T03:25:03.668+00:00",
+            "candleStartTime": "2026-11-14T03:26:00.000+00:00",
+            "candleEndTime": "2026-11-14T03:27:00.000+00:00",
+            "client_order_id_present": true
+          }
+        ]
+      }
+    ],
+    "candles": [
+      {
+        "params": {
+          "symbol": "BTCUSDX",
+          "candleTimeFrame": "M1",
+          "from": "1794632220000",
+          "to": "1794632460000",
+          "limit": "2"
+        },
+        "shape": "array",
+        "count": 2,
+        "rows": [
+          {
+            "t": 1794632280000,
+            "o": "67174.69",
+            "h": "67183.25",
+            "l": "67066.05",
+            "c": "67066.05",
+            "n": null,
+            "v": "1.2164699999999995",
+            "f": null,
+            "u": null,
+            "vw": null
+          },
+          {
+            "t": 1794632460000,
+            "o": "67080.0",
+            "h": "67080.0",
+            "l": "67022.01",
+            "c": "67022.01",
+            "n": null,
+            "v": "1.1658100000000002",
+            "f": null,
+            "u": null,
+            "vw": null
+          }
+        ]
+      },
+      {
+        "params": {
+          "symbol": "ETHUSDX",
+          "candleTimeFrame": "M1",
+          "from": "1794632220000",
+          "to": "1794632460000",
+          "limit": "2"
+        },
+        "shape": "array",
+        "count": 2,
+        "rows": [
+          {
+            "t": 1794632280000,
+            "o": "1901.1",
+            "h": "1902.3",
+            "l": "1898.2",
+            "c": "1898.64",
+            "n": null,
+            "v": "25.46400000000001",
+            "f": null,
+            "u": null,
+            "vw": null
+          },
+          {
+            "t": 1794632460000,
+            "o": "1898.54",
+            "h": "1898.82",
+            "l": "1896.85",
+            "c": "1896.85",
+            "n": null,
+            "v": "4.377",
+            "f": null,
+            "u": null,
+            "vw": null
+          }
+        ]
+      }
+    ]
+  }
+}

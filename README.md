@@ -1,11 +1,19 @@
-# Ebinex SDK
+﻿# Ebinex SDK
 
-Scaffold de uma biblioteca Python assíncrona para a Ebinex.
+Biblioteca Python assíncrona para sessão supervisionada e operações na Ebinex TEST.
 
-**Estado atual:** o pacote, os contratos de domínio e a estrutura de desenvolvimento
-estão preparados. Login, consultas, streaming e envio de ordens ainda dependem de
-implementação e validação contra a corretora. Esses métodos levantam
-`FeatureNotImplementedError`; não retornam dados inventados nem executam operações.
+**Estado atual:** autenticação, validação de conta TEST, inventário, saldo, candles
+históricos M1, histórico de ordens e conexão SockJS/STOMP têm implementação nativa.
+`connect()` restaura ou autentica, consulta o inventário e sincroniza o canal de
+consultas em tempo real. `is_connected` indica STOMP estabelecido; a prontidão é
+exposta separadamente por `readiness`.
+
+Uma [ordem nativa TEST](docs/protocol/native-sdk-demo-order-report.json) foi
+aceita sem `interactionProof`, liquidada e conferida por identidade, histórico e
+agenda. A API pública foi homologada em duas ordens TEST independentes, com aceitação, liquidação e histórico exatos. O envio
+exige `enable_test_orders=True`, journal protegido e preflight de prontidão/prazo;
+não há prova de navegador fabricada ou reutilizada. Métodos fora do recorte
+continuam explícitos. Não há suporte REAL homologado ou garantia de disponibilidade.
 
 ## Desenvolvimento
 
@@ -30,75 +38,121 @@ Para instalar somente a biblioteca a partir desta pasta:
 py -m pip install .
 ```
 
-## Contrato público inicial
+## Consultas TEST
 
 ```python
-from decimal import Decimal
-
 from ebinex_sdk import (
     AccountEnvironment,
     ClientConfig,
     Credentials,
-    Direction,
     EbinexClient,
-    OrderRequest,
 )
+from pydantic import SecretStr
 
 client = EbinexClient(
-    credentials=Credentials(email="seu-email@example.com", password="sua-senha"),
+    credentials=Credentials(
+        email="demo@example.invalid",
+        password=SecretStr("exemplo-ficticio"),
+    ),
     config=ClientConfig(environment=AccountEnvironment.TEST),
 )
 
-request = OrderRequest(
-    symbol="IDXUSDT",
-    direction=Direction.CALL,
-    investment=Decimal("1.00"),
-    timeframe="M1",
-)
+# Dentro de uma função async; as chamadas abaixo fazem acesso real à rede.
+try:
+    await client.connect()
+    assets = await client.market.list_assets(mode="OPTION", timeframe="M1")
+    connected = client.is_connected
+    readiness = client.readiness
+finally:
+    await client.disconnect()
 ```
 
-Estes objetos podem ser usados hoje para configuração e validação. A sequência de
-integração planejada é `connect()`, `accounts.balance()`, `market.list_assets()`,
-`market.get_timeframes(symbol)`, `market.get_candles(...)`,
-`market.stream_candles(...)`, `orders.place(request)` e `orders.wait_result(id)`.
-**As chamadas de integração ainda não estão implementadas.**
+Os valores do exemplo são fictícios. Use credenciais fornecidas explicitamente
+pelo consumidor. Construir o cliente não abre recursos. Para consultas HTTP sem
+iniciar realtime, `await client.auth.authenticate(credentials)` também é possível;
+sempre encerre com `disconnect()`.
 
-`get_timeframes` representará os tempos de operação disponíveis por ativo e
+`get_timeframes` retorna os tempos de operação disponíveis por ativo e
 modalidade. Eles não devem ser confundidos com todas as resoluções de visualização
-do gráfico. `Direction.CALL/PUT` é um contrato do SDK; o mapeamento para o payload
-da corretora ainda será validado.
+do gráfico. [Candles M1](docs/market-candles.md) podem ser esparsos: `CandleGapError`
+expõe os dados reais e os intervalos ausentes. O
+[histórico](docs/protocol/coverage.md) usa filtros e buscas limitadas; ausência numa
+consulta não prova que uma tentativa nunca foi enviada.
 
 ## Catálogo investigado do protocolo
 
 O [catálogo HTTP/SockJS/STOMP](docs/protocol/README.md) reúne fontes públicas e
-projeções sanitizadas da investigação de 2026-11-13. A
+projeções sanitizadas e probes nativos documentados. A
 [matriz de cobertura](docs/protocol/coverage.md) relaciona cada operação atual do
-SDK a contratos ou lacunas, por ambiente e modalidade. Três ordens de navegador
-em TEST/OPTION/M1 sustentam apenas os cenários descritos; não validam ordens REAL
-nem integração por Python. O suporte nativo para `interactionProof`, a negociação
-completa e a reconciliação de envios ambíguos continuam pendentes.
+SDK a contratos ou lacunas, por ambiente e modalidade. Os relatórios de
+[consultas](docs/protocol/native-read-only-report.json),
+[histórico e candles](docs/protocol/native-history-market-report.json) e
+[realtime](docs/protocol/native-realtime-report.json) sustentam contratos individuais
+de autenticação, leitura e handshake. A
+[janela nativa de uma hora](docs/protocol/native-sdk-session-60min-report.json)
+foi concluída com 719 amostras READY, sem indisponibilidade amostrada.
+O [resultado da primeira ordem](docs/protocol/native-demo-order-result.md)
+distingue o diagnóstico de transporte da homologação da API pública.
+O [probe da fachada](docs/protocol/native-sdk-session-report.json) também validou
+conexão, consultas, reconexão e restart protegido em execução curta, sem ordens.
+Ordens observadas no navegador não validam publicação nativa por Python.
 
 O catálogo e seu schema têm [verificação offline](docs/protocol/README.md#validação-offline).
 Validade estrutural pode passar com contratos incompletos; a checagem de prontidão
-continua bloqueada para integração. As [evidências](tests/fixtures/protocol/README.md)
+de ordens é avaliada separadamente por contrato e etapa. As [evidências](tests/fixtures/protocol/README.md)
 são projeções documentais, sem equivaler a frames brutos para validar parsers.
 O [procedimento de coleta](docs/protocol/capture-workflow.md) exige autorização
 específica e confirmação TEST para novas ações demo. Nenhuma mutação integra os
-testes padrão. Esta entrega documental preserva o scaffold e não arquiva
-automaticamente a mudança OpenSpec.
+testes padrão. [Fixtures de parser](tests/fixtures/parsers/README.md) são sintéticas
+e separadas das projeções documentais. A mudança OpenSpec permanece aberta nos
+marcos ainda sem evidência.
 
 ## Configuração e credenciais
 
 `.env.example` contém apenas nomes de variáveis e valores ilustrativos. O SDK não
-carrega `.env` automaticamente; `read_market.py` carrega o `.env` da raiz
-explicitamente, preservando variáveis já definidas no processo.
-O exemplo `inspect_scaffold.py` é offline e não
-precisa de credenciais. O exemplo `read_market.py` mostra o contrato futuro e
-informa explicitamente quando encontra uma funcionalidade pendente.
+carrega `.env` automaticamente. `read_market.py` lê somente variáveis já presentes
+no processo e exige `--live-read-only` para acessar a rede. Sem essa opção, não
+abre conexões nem consulta credenciais. `inspect_scaffold.py` permanece offline.
+
+```powershell
+# Depois de fornecer EBINEX_EMAIL e EBINEX_PASSWORD por um canal explícito:
+uv run python examples/read_market.py --live-read-only
+```
+
+O exemplo restringe o ambiente a TEST, usa prazos de conexão/consulta e encerra
+recursos em `finally`, sem imprimir conta, credenciais, tokens ou payloads.
 
 Senhas e tokens usam `SecretStr`. `get_secret_value()` fornece o valor real para
-a futura camada de autenticação; não o use para logs. Dados pessoais não devem ser
-incluídos em fixtures ou relatórios de erro. O scaffold não persiste sessões.
+a camada de autenticação; não o use para logs. Dados pessoais não devem ser
+incluídos em fixtures ou relatórios de erro.
+
+A [persistência protegida](docs/protected-storage.md) de autenticação é opt-in por
+`AuthPersistenceConfig`. Ela usa chave externa, criptografia autenticada, permissões
+privadas e proprietário exclusivo. `OrderJournalConfig` é separado: armazenar
+token não habilita ordens. [Restauração](docs/session-restoration.md) exige validação
+de identidade e TEST no servidor; invalidar autenticação preserva tentativas.
+
+## Envio TEST com prazo e journal
+
+`orders.place(request, *, timing=None)` usa uma única próxima vela M1 e retorna
+a aceitação autoritativa; `orders.wait_result()` acompanha a liquidação. Para
+sinais externos, forneça `OrderTiming` com identidade estável e alvo alinhado a
+M1. Repetir uma identidade com intenção diferente é conflito. Timeout ou
+cancelamento depois do marco de dispatch pode deixar resultado UNKNOWN e nunca
+autoriza repetir a operação com outra identidade.
+
+O investimento deve ser inteiro positivo. O preflight consulta preço de mercado
+recente, elegibilidade, saldo, conta e prazo; o campo `price` fornecido pelo
+consumidor não substitui a cotação nativa. O cutoff mínimo de cinco segundos e
+os orçamentos de transporte/relógio são políticas locais, sem garantia do horário
+de recepção pelo servidor. O SDK confere a agenda aceita e preserva a ordem real
+se houver divergência ou horário ausente.
+
+O [contrato de wire e autorização](docs/order-wire.md) documenta o opt-in, o
+`asset=USDT` confirmado e sua diferença para o rótulo USD do saldo. O
+[harness público](tools/native_order_homologation.py) é manual, exige limites
+explícitos e nunca é executado pela suíte padrão. A comprovação nativa desse
+harness será registrada separadamente do diagnóstico inicial.
 
 Erros de validação ocultam os valores de entrada na representação textual.
 Para produzir detalhes estruturados para logs, use
@@ -115,7 +169,11 @@ src/ebinex_sdk/
 ├── models/
 ├── services/
 ├── transports/
-└── protocols/
+├── protocols/
+├── storage/
+├── _context.py
+├── _realtime.py
+└── _broker_clock.py
 tests/
 ├── unit/
 ├── integration/
@@ -124,6 +182,7 @@ examples/
 docs/
 ```
 
-Veja [arquitetura](docs/architecture.md) e [cobertura planejada](docs/roadmap.md).
+Veja [arquitetura](docs/architecture.md), [contratos de sessão](docs/session-contracts.md)
+e [roadmap](docs/roadmap.md).
 Os contratos públicos desta versão de desenvolvimento podem mudar durante a
 implementação da integração.

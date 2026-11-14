@@ -1,0 +1,142 @@
+{
+  "kind": "public-repository-static-diagnostic-review",
+  "collected_at": "2026-11-14T10:50:10Z",
+  "documentary_only": true,
+  "external_code_executed": false,
+  "external_dependencies_installed": false,
+  "ebinex_authentication_performed": false,
+  "orders_sent": 0,
+  "repositories": [
+    {
+      "name": "felipygs/bexa",
+      "commit": "743a748eb7700b47485bd0c47d4ef714bebd22eb",
+      "committed_at": "2026-07-13T12:26:49Z",
+      "url": "https://github.com/felipygs/bexa/commit/743a748eb7700b47485bd0c47d4ef714bebd22eb",
+      "archive_sha256": "1a9d83469d5b997f7c56cc78070579e24ef17df28ada9dc0aecd81850acf8ce2",
+      "source_files_scanned": 30,
+      "dependency": "ebinexpy>=0.1.2,<0.2"
+    },
+    {
+      "name": "felipygs/ebinexpy",
+      "commit": "37359bdb7085ca66bd996b6f2c88ce4238a01676",
+      "committed_at": "2026-07-11T18:32:02Z",
+      "url": "https://github.com/felipygs/ebinexpy/commit/37359bdb7085ca66bd996b6f2c88ce4238a01676",
+      "refs_at_collection": ["main", "v0.1.2"],
+      "archive_sha256": "03bf9efe74ab9d8766461e96b5e40ea0d415345bb3c5470dce6f43af26ba7f59",
+      "source_files_scanned": 39
+    }
+  ],
+  "published_package": {
+    "metadata_url": "https://pypi.org/pypi/ebinexpy/0.1.2/json",
+    "version": "0.1.2",
+    "filename": "ebinexpy-0.1.2-py3-none-any.whl",
+    "uploaded_at": "2026-07-11T18:33:28.332575Z",
+    "sha256_verified": "50ee04f404e6ac749c5ae30c230704dfccea9901a4f4bbb71965c48aa4f07d0e",
+    "read_as_zip_only": true,
+    "byte_identical_to_commit_files": [
+      "src/ebinexpy/auth/service.py",
+      "src/ebinexpy/orders/wire.py",
+      "src/ebinexpy/orders/service.py",
+      "src/ebinexpy/transport/supervisor.py",
+      "src/ebinexpy/transport/websocket.py",
+      "src/ebinexpy/client.py"
+    ]
+  },
+  "historical_research_manifest": {
+    "repository": "felipygs/ebinexpy",
+    "ref": "v0.1.1",
+    "commit": "bcf85145a6ee62403f15a61d470b3792f5690d9b",
+    "committed_at": "2026-07-11T18:22:01Z",
+    "source": "https://github.com/felipygs/ebinexpy/blob/bcf85145a6ee62403f15a61d470b3792f5690d9b/package.json#L5-L10",
+    "declared_commands_not_executed": [
+      "node research/explore-traderoom.mjs",
+      "node research/capture-main-screens.mjs"
+    ],
+    "declared_browser_tool_version": "playwright 1.61.1",
+    "referenced_scripts_present_in_inspected_tag_tree": false,
+    "limitation": "The manifest does not disclose script internals or establish proof acquisition. Release 0.1.2 removed the Node manifests."
+  },
+  "findings": [
+    {
+      "id": "wrapper-delegates-protocol",
+      "classification": "source-code",
+      "summary": "bexa constructs ebinexpy and delegates order publication to client.place_order.",
+      "sources": [
+        "https://github.com/felipygs/bexa/blob/743a748eb7700b47485bd0c47d4ef714bebd22eb/src/bexa/connection/factory.py#L13-L41",
+        "https://github.com/felipygs/bexa/blob/743a748eb7700b47485bd0c47d4ef714bebd22eb/src/bexa/execution/service.py#L38-L81"
+      ]
+    },
+    {
+      "id": "native-stomp-with-proof-omitted",
+      "classification": "source-code",
+      "summary": "Typed order path uses STOMP /user/topic/execute. Its payload builder omits interactionProof and client order identity. No proof acquisition, browser extraction, fabricated interaction telemetry or typed REST execution fallback was identified in the inspected path.",
+      "server_acceptance_verified": false,
+      "sources": [
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/src/ebinexpy/orders/wire.py#L84-L100",
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/src/ebinexpy/orders/service.py#L39-L89"
+      ]
+    },
+    {
+      "id": "ready-is-not-authorization",
+      "classification": "source-code",
+      "summary": "Dependency marks ready after connection and SUBSCRIBE publication without correlated subscription receipts or current order-ready/resume-ready probes.",
+      "sources": [
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/src/ebinexpy/transport/supervisor.py#L148-L161",
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/src/ebinexpy/transport/supervisor.py#L208-L223"
+      ]
+    },
+    {
+      "id": "candle-end-boundary-divergence",
+      "classification": "static-comparison-inference",
+      "summary": "Dependency calculates candleEndTime=floor(now/T)*T+T; local current-client catalog records floor(now/T)*T+2*T for OPTION scheduling. No live acceptance or rejection of the differing command was tested.",
+      "local_reference": "docs/protocol/catalog.json#order-scheduling",
+      "sources": [
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/src/ebinexpy/orders/service.py#L46-L50",
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/src/ebinexpy/orders/wire.py#L84-L100"
+      ]
+    },
+    {
+      "id": "diagnostic-surface-and-errors",
+      "classification": "source-code",
+      "summary": "bexa status performs connected profile/balance/assets reads and prints account information; CLI loads .env and logs unexpected exceptions. Dependency HTTP errors expose stage/status after redaction, not an authorization diagnostic contract. None of these commands were run.",
+      "sources": [
+        "https://github.com/felipygs/bexa/blob/743a748eb7700b47485bd0c47d4ef714bebd22eb/src/bexa/cli.py#L31-L63",
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/src/ebinexpy/transport/http.py#L39-L52",
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/src/ebinexpy/core/logging.py#L23-L49"
+      ]
+    },
+    {
+      "id": "tests-not-live-proof",
+      "classification": "test-source-only",
+      "summary": "Unit send double directly calls confirmation handler. Gated live DEMO test exists, but its presence and checked task do not establish present server acceptance. External tests were not run.",
+      "sources": [
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/tests/unit/orders/test_orders.py#L110-L119",
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/tests/integration/demo/test_live_demo.py#L122-L169",
+        "https://github.com/felipygs/ebinexpy/blob/37359bdb7085ca66bd996b6f2c88ce4238a01676/openspec/changes/define-ebinexpy-core-library/tasks.md#L111"
+      ]
+    }
+  ],
+  "scan_terms_absent_in_selected_source_files": [
+    "interactionProof",
+    "clientOrderID",
+    "order-ready",
+    "resume-ready",
+    "clickTrusted",
+    "playwright",
+    "selenium"
+  ],
+  "methodology": [
+    "Read GitHub commit/tree/raw sources and codeload archives as data only.",
+    "Exclude env files, private session/store/cookie/token material, private logs and authentication fixtures.",
+    "Redact credential-shaped literals before displaying source excerpts.",
+    "Do not install, import or execute inspected code or external tests.",
+    "Compare the PyPI wheel digest and selected source bytes with the pinned repository commit."
+  ],
+  "limitations": [
+    "No current broker execution acceptance was observed in this review.",
+    "A dependency version range cannot establish the exact environment used by another operator.",
+    "Textual absence claims cover only selected source modules and the inspected typed execution path.",
+    "No repository code was used to bypass CAPTCHA, 2FA or interaction authorization.",
+    "The current SDK order-publication authorization milestone remains unresolved."
+  ]
+}

@@ -1,0 +1,1327 @@
+{
+  "scenario": "Inventário TEST observado passivamente via XHR no navegador temporário agent-browser 0.37.1.",
+  "source_ids": [
+    "capture-assets-continuous"
+  ],
+  "collected_at": "2026-11-14T04:22:11.645Z",
+  "collected_at_precision": "millisecond",
+  "provenance": "observed-traffic",
+  "transformations": [
+    "Projeção documental somente; não ? frame bruto nem fixture de parser.",
+    "Valores privados e URLs autenticadas não retidos; somente campos permitidos, tipos ou aliases.",
+    "Campos e tempos ausentes não reconstruídos."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "assets": [
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 96,
+            "status": "ACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "BTCUSDT"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "ACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "BTCUSDX"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 96,
+            "status": "ACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "MEMXUSDT"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "ACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "ETHUSDX"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "ETHUSDT"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 87,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 87,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 87,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "IDXUSD"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "EURUSD"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "XAUUSD"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "ACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "CRXUSDT"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "ACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "SOLUSDX"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "SOLUSDT"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "XRPUSDX"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "XRPUSDT"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "USDCAD"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "AUDUSD"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "EURJPY"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "GBPJPY"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "EURGBP"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "EURCHF"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "CADJPY"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "AUDJPY"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "EURAUD"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "EURCAD"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "CHFJPY"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "GBPCHF"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "NZDJPY"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "AUDCAD"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "AUDNZD"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "DOGEUSDX"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "DOGEUSDT"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "ADAUSDT"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "ADAUSDX"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "BNBUSDT"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "BNBUSDX"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 83,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 80,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "CLOSED",
+        "symbol": "NZDUSD"
+      },
+      {
+        "configModes": {
+          "OPTION": {
+            "candleTimeFrames": [
+              "M15",
+              "M1",
+              "M5"
+            ],
+            "dojiResult": "REFUND",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_DURATION": {
+            "candleTimeFrames": [
+              "M1"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          },
+          "RETRACTION_ENDTIME": {
+            "candleTimeFrames": [
+              "M1",
+              "M5",
+              "M15"
+            ],
+            "dojiResult": "LOSS",
+            "payout": 90,
+            "status": "INACTIVE"
+          }
+        },
+        "marketStatus": "OPEN",
+        "symbol": "TRUMPUSDT"
+      }
+    ],
+    "at": "2026-11-14T04:22:11.645Z",
+    "status": 200
+  }
+}

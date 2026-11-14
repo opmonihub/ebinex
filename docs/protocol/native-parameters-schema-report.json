@@ -1,0 +1,17 @@
+{
+  "kind": "native-parameters-public-schema-projection",
+  "orders_sent": 0,
+  "journal_entries": 0,
+  "top_level_type": "list",
+  "record_schema_keys": [
+    "key",
+    "value"
+  ],
+  "default_coin_count": 1,
+  "default_coin_value_types": [
+    "str"
+  ],
+  "default_coin_public_values": [
+    "USDT"
+  ]
+}

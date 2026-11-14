@@ -14,5 +14,9 @@ dist/
 .env.*
 !.env.example
 .sessions/
+.journals/
+.storage-keys/
+*.ebs
+*.storage-key
 *.log
 .superpowers/

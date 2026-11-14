@@ -7,18 +7,18 @@ from ebinex_sdk.models.enums import AccountEnvironment
 
 
 class Account(SDKModel):
-    id: str
+    id: str = Field(repr=False)
     environment: AccountEnvironment
-    label: str | None = None
+    label: str | None = Field(default=None, repr=False)
 
 
 class Balance(SDKModel):
-    account_id: str
+    account_id: str = Field(repr=False)
     amount: Decimal
     currency: str
 
 
 class Profile(SDKModel):
-    id: str
-    display_name: str | None = None
+    id: str = Field(repr=False)
+    display_name: str | None = Field(default=None, repr=False)
     email: str | None = Field(default=None, repr=False)

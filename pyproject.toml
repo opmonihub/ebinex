@@ -9,6 +9,7 @@ description = "Biblioteca Python assíncrona para integração com a Ebinex."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "cryptography>=46,<48",
     "httpx>=0.28,<1",
     "pydantic>=2.10,<3",
     "websockets>=15,<18",

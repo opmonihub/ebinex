@@ -13,11 +13,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 OPERATIONS = (
-    "client.__init__ client.is_connected client.connect client.disconnect "
-    "client.__aenter__ client.__aexit__ auth.login auth.logout accounts.list "
+    "client.__init__ client.is_connected client.readiness client.connect client.disconnect "
+    "client.__aenter__ client.__aexit__ auth.login auth.restore auth.authenticate "
+    "auth.invalidate_local auth.logout accounts.list "
     "accounts.select accounts.balance accounts.profile market.list_assets market.get_asset "
     "market.get_timeframes market.get_candles market.stream_candles market.stream_ticker "
-    "market.stream_order_book orders.place orders.get orders.wait_result orders.history"
+    "market.stream_order_book orders.place orders.get orders.wait_result orders.history "
+    "orders.reconcile orders.diagnostics"
 ).split()
 MODES = ("OPTION", "RETRACTION_DURATION", "RETRACTION_ENDTIME")
 

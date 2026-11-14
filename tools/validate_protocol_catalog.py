@@ -10,11 +10,17 @@ import argparse
 import ast
 import json
 import re
+import sys
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
 from urllib.parse import unquote, urlsplit
+
+# Support the documented direct script invocation as well as ``python -m tools...``.
+# Importing this module as a library leaves the caller's import path untouched.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pydantic import JsonValue, ValidationError
 
@@ -278,7 +284,9 @@ def _schema_meaningful(value: JsonValue) -> bool:
     return any(key in value for key in ("allOf", "anyOf", "oneOf", "not"))
 
 
-_OBSERVATION_SCOPES = frozenset({"browser-demo", "browser-read-only"})
+_OBSERVATION_SCOPES = frozenset(
+    {"browser-demo", "browser-read-only", "native-read-only", "native-demo"}
+)
 
 
 def _observed_sources(entry: Entry, sources: dict[str, Source], *, wire_only: bool) -> list[Source]:
@@ -315,7 +323,7 @@ def _scope_matches(entry: Entry, evidence: list[Source], *, require_modes: bool)
             source
             for source in evidence
             if environment in source.environments
-            and not (environment == "REAL" and source.scope == "browser-demo")
+            and not (environment == "REAL" and source.scope in {"browser-demo", "native-demo"})
         ]
         if not matching:
             return False
@@ -483,7 +491,7 @@ def _semantic(
             and source.scope not in _OBSERVATION_SCOPES
         ):
             issues.append(Issue(f"catalog.sources[{index}].scope", "provenance-mismatch"))
-        if source.scope == "browser-demo" and "REAL" in source.environments:
+        if source.scope in {"browser-demo", "native-demo"} and "REAL" in source.environments:
             issues.append(
                 Issue(f"catalog.sources[{index}].environments", "source-scope-inconsistent")
             )

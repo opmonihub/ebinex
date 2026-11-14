@@ -16,7 +16,7 @@ def main() -> None:
     print(f"Ambiente: {client.config.environment.value}")
     print(f"Conectado: {client.is_connected}")
     print(f"Contrato de ordem válido: {request.symbol} / {request.timeframe}")
-    print("Scaffold offline: integração com a Ebinex ainda não implementada.")
+    print("Inspeção offline: nenhuma conexão aberta ou ordem enviada.")
 
 
 if __name__ == "__main__":

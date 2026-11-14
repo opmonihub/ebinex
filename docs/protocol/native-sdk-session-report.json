@@ -1,0 +1,56 @@
+{
+  "kind": "native-sdk-query-lifecycle",
+  "at": "2026-11-14T05:22:06.723464+00:00",
+  "environment": "TEST",
+  "order_count": 0,
+  "stages": {
+    "connect": {
+      "ok": true,
+      "elapsed_ms": 1299,
+      "test_account_confirmed": true,
+      "clock_ready": true,
+      "orders_ready": false
+    },
+    "history": {
+      "ok": true,
+      "count": 10,
+      "sample_statuses": [
+        "LOSE",
+        "WIN"
+      ],
+      "raw_empty": true,
+      "bounded_sample_only": true
+    },
+    "candles": {
+      "BTCUSDX": {
+        "count": 2,
+        "gap_detected": false
+      },
+      "ETHUSDX": {
+        "count": 2,
+        "gap_detected": false
+      }
+    },
+    "reconnect": {
+      "ok": true,
+      "elapsed_ms": 1206,
+      "generation_advanced": true,
+      "orders_ready": false
+    },
+    "heartbeat_window": {
+      "observed_seconds": 6,
+      "connected_after": true,
+      "heartbeat_ready": true
+    },
+    "protected_restart": {
+      "ok": true,
+      "elapsed_ms": 1198,
+      "same_test_account": true,
+      "credentials_supplied": false,
+      "orders_ready": false
+    }
+  },
+  "continuous_60_minutes": false,
+  "natural_renewal_observed": false,
+  "temporary_storage_removed_after_run": true
+}

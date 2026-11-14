@@ -1,0 +1,118 @@
+{
+  "kind": "native-public-read-only-access-diagnostic",
+  "at": "2026-11-14T10:52:03.546263+00:00",
+  "httpx_version": "0.28.1",
+  "authenticated": false,
+  "orders_sent": 0,
+  "method": "Default clients, identical public URLs, no explicit credentials or browser state.",
+  "results": [
+    {
+      "client": "httpx",
+      "trust_env": true,
+      "responses": [
+        {
+          "url": "https://app.ebinex.com/assets/index-CSzZS2o4.js",
+          "status": 200,
+          "content_type": "application/javascript; charset=UTF-8",
+          "public_bytes": 2665670,
+          "sha256": "4cf1311e6d4074ab55181a7c179c0d6d991dc4a600b5eac9f3e44f1d354ab1f8"
+        },
+        {
+          "url": "https://app.ebinex.com/assets/TraderoomPage-DDq1Srcy.js",
+          "status": 200,
+          "content_type": "application/javascript; charset=UTF-8",
+          "public_bytes": 483956,
+          "sha256": "51ee9d6680b318ed99951ee97946326c46f7c471b5525f1aea76330c52321a46"
+        },
+        {
+          "url": "https://api.ebinex.com/v3/api-docs",
+          "status": 404,
+          "content_type": "application/json",
+          "error_code": "NoResourceFoundException"
+        },
+        {
+          "url": "https://api.ebinex.com/swagger-ui/index.html",
+          "status": 404,
+          "content_type": "application/json",
+          "error_code": "NoResourceFoundException"
+        },
+        {
+          "url": "https://api.ebinex.com/swagger-ui.html",
+          "status": 404,
+          "content_type": "application/json",
+          "error_code": "NoResourceFoundException"
+        }
+      ]
+    },
+    {
+      "client": "httpx",
+      "trust_env": false,
+      "responses": [
+        {
+          "url": "https://app.ebinex.com/assets/index-CSzZS2o4.js",
+          "status": 200,
+          "content_type": "application/javascript; charset=UTF-8",
+          "public_bytes": 2665670,
+          "sha256": "4cf1311e6d4074ab55181a7c179c0d6d991dc4a600b5eac9f3e44f1d354ab1f8"
+        },
+        {
+          "url": "https://app.ebinex.com/assets/TraderoomPage-DDq1Srcy.js",
+          "status": 200,
+          "content_type": "application/javascript; charset=UTF-8",
+          "public_bytes": 483956,
+          "sha256": "51ee9d6680b318ed99951ee97946326c46f7c471b5525f1aea76330c52321a46"
+        },
+        {
+          "url": "https://api.ebinex.com/v3/api-docs",
+          "status": 404,
+          "content_type": "application/json",
+          "error_code": "NoResourceFoundException"
+        },
+        {
+          "url": "https://api.ebinex.com/swagger-ui/index.html",
+          "status": 404,
+          "content_type": "application/json",
+          "error_code": "NoResourceFoundException"
+        },
+        {
+          "url": "https://api.ebinex.com/swagger-ui.html",
+          "status": 404,
+          "content_type": "application/json",
+          "error_code": "NoResourceFoundException"
+        }
+      ]
+    },
+    {
+      "client": "urllib-default",
+      "responses": [
+        {
+          "url": "https://app.ebinex.com/assets/index-CSzZS2o4.js",
+          "status": 403,
+          "content_type": "text/plain; charset=UTF-8"
+        },
+        {
+          "url": "https://api.ebinex.com/v3/api-docs",
+          "status": 403,
+          "content_type": "text/plain; charset=UTF-8"
+        }
+      ]
+    }
+  ],
+  "brave_observation": {
+    "date": "2026-11-14",
+    "browser": "Brave",
+    "headed": true,
+    "authenticated": false,
+    "public_bundles_status": 200,
+    "bundle_hashes_match_httpx": true,
+    "checked_documentation_paths_status": 404,
+    "checked_documentation_error_code": "NoResourceFoundException",
+    "method": "Same-origin public fetch with credentials omitted; API origin opened in separate tab."
+  },
+  "limits": [
+    "403 is client/access-path dependent in this observation; exact cause was not isolated.",
+    "This is not an authentication or order authorization test.",
+    "404 applies only to the three checked documentation paths.",
+    "The SDK already uses HTTPX; no SDK transport replacement follows from this result."
+  ]
+}

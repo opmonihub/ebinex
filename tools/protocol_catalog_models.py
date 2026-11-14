@@ -40,6 +40,14 @@ Provenance = Literal[
 Mode = Literal["OPTION", "RETRACTION_DURATION", "RETRACTION_ENDTIME"]
 AccountScope = Literal["public", "TEST", "REAL", "TEST-and-REAL", "unknown"]
 TimePrecision = Literal["day", "second", "millisecond"]
+InvestigationScope = Literal[
+    "TEST/OPTION/M1",
+    "TEST/OPTION/M5",
+    "TEST/OPTION/M15",
+    "TEST/RETRACTION_DURATION",
+    "TEST/RETRACTION_ENDTIME",
+    "REAL",
+]
 
 
 class FrozenModel(BaseModel):
@@ -55,7 +63,14 @@ class Source(FrozenModel):
     client_version: Text | None
     content_hash: Text | None
     kind: Provenance
-    scope: Literal["browser-demo", "browser-read-only", "source-only", "offline"]
+    scope: Literal[
+        "browser-demo",
+        "browser-read-only",
+        "native-read-only",
+        "native-demo",
+        "source-only",
+        "offline",
+    ]
     fixture_path: Text | None
     environments: tuple[Literal["TEST", "REAL"], ...] = ()
     modes: tuple[Mode, ...] = ()
@@ -147,6 +162,7 @@ class SdkCoverage(FrozenModel):
     contract_ids: tuple[Identifier, ...]
     gap: Text | None
     dimensions: tuple[CoverageDimension, ...]
+    scoped_gaps: dict[InvestigationScope, Text] = Field(default_factory=dict)
 
 
 class OpenQuestion(FrozenModel):
@@ -155,6 +171,7 @@ class OpenQuestion(FrozenModel):
     affected_ids: tuple[Identifier, ...]
     resolution_criterion: Text
     blocks_readiness: StrictBool
+    scopes: tuple[InvestigationScope, ...] = ()
 
 
 class AdjacentFeature(FrozenModel):

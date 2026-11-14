@@ -1,0 +1,47 @@
+{
+  "scenario": "Native read-only M1 graph subscription in two TEST symbols",
+  "collected_at": "2026-11-14T10:24:35.282725+00:00",
+  "provenance": "native-python-read-only",
+  "source": "docs/protocol/native-m1-stream-report.json",
+  "documentary_only": true,
+  "environment": "TEST",
+  "orders_sent": 0,
+  "transformations": [
+    "Projection from the sanitized native probe report, not a raw STOMP frame or parser fixture.",
+    "Only public destinations, event names, public OHLCV samples and receipt outcomes are retained.",
+    "Numeric samples retain the report's string representation; raw JSON token types are not reconstructed.",
+    "Credentials, account identifiers, subscription identities, receipt identities and private headers are omitted."
+  ],
+  "contract": {
+    "destination": "/topic/graph:{symbol}:M1",
+    "event_path": "data.event",
+    "event": "trade",
+    "payload_path": "data.payload",
+    "fields": ["t", "o", "h", "l", "c", "v"],
+    "timestamp_unit": "epoch milliseconds",
+    "semantics": "Updates to the current M1 OHLCV candle; no explicit final-candle flag was verified."
+  },
+  "observations": [
+    {
+      "symbol": "BTCUSDX",
+      "duration_seconds": 8,
+      "messages": 20,
+      "subscribe_receipt": true,
+      "unsubscribe_receipt": true,
+      "sample": {"t": "1794651840000", "o": "67309.49", "h": "67325.57", "l": "67309.48", "c": "67325.56", "v": "0.9267499999999999"}
+    },
+    {
+      "symbol": "ETHUSDX",
+      "duration_seconds": 8,
+      "messages": 4,
+      "subscribe_receipt": true,
+      "unsubscribe_receipt": true,
+      "sample": {"t": "1794651840000", "o": "1908.7", "h": "1909.33", "l": "1908.7", "c": "1908.9", "v": "6.836799999999999"}
+    }
+  ],
+  "limitations": [
+    "The probe used the native supervisor's subscription/listener transport path, not the public candle projection API.",
+    "No replay, complete-history, final-candle, long-running-stream or REAL support is established.",
+    "The account-channel candles_history projection is not consumed by the live M1 implementation."
+  ]
+}

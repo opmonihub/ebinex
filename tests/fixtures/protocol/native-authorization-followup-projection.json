@@ -1,0 +1,90 @@
+{
+  "scenario": "Supplementary indexed official-source research; not an execution API contract.",
+  "source_ids": [
+    "source-native-authorization-followup"
+  ],
+  "collected_at": "2026-11-14T00:00:00Z",
+  "collected_at_precision": "day",
+  "provenance": "inference",
+  "transformations": [
+    "Original research collection time retained inside projection; catalog day precision avoids inventing exact seconds.",
+    "Indexed official-domain editorial statements do not establish an order authorization contract.",
+    "No credentials, private browser state or proof values retained."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "scenario": "Pesquisa pública adicional sobre autorização nativa; menção oficial a API de dados encontrada, execução continua sem contrato suportado identificado.",
+    "collected_at": "2026-11-14T10:21:00Z",
+    "collected_at_precision": "minute",
+    "provenance": "official-domain content returned by web search index; current HTML bodies not retrieved",
+    "documentary_only": true,
+    "transformations": [
+      "Somente URLs públicas, paráfrases curtas, estados de aquisição e lacunas; sem conteúdo de sessão privada.",
+      "Datas relativas do índice não convertidas em datas exatas de publicação.",
+      "Ausência de resultados não interpretada como inexistência universal de integração.",
+      "Hashes históricos explicitamente separados de revalidação atual malsucedida."
+    ],
+    "sources": [
+      {
+        "local_source_id": "followup-official-data-api-mention",
+        "url": "https://blog.ebinex.com/drawdown-o-medo-secreto-que-destroi-carreiras-de-trading/",
+        "acquisition": "web search indexed primary-domain text",
+        "indexed_published_relative": "10 months ago",
+        "indexed_crawled_relative": "2 weeks ago",
+        "content_hash": null,
+        "observation": "Artigo menciona APIs para desenvolvedores no contexto de feeds, cálculo de drawdown e gestão de risco.",
+        "limitation": "Sem documentação técnica de autorização ou execução."
+      },
+      {
+        "local_source_id": "followup-official-platform-guide",
+        "url": "https://blog.ebinex.com/como-funciona-a-ebinex-guia-completo-da-plataforma/",
+        "acquisition": "web search indexed primary-domain text",
+        "indexed_published_relative": "last year",
+        "indexed_crawled_relative": "last month",
+        "content_hash": null,
+        "observation": "Guia publica restrições a automação para operar, simular atividade humana ou obter vantagem indevida.",
+        "limitation": "Conteúdo editorial; não define credenciamento nem exceção de integração TEST."
+      },
+      {
+        "local_source_id": "followup-official-automation-policy-corroboration",
+        "url": "https://blog.ebinex.com/golpe-do-gestor-de-banca-por-que-entregar-sua-conta-e-perigoso/",
+        "acquisition": "web search indexed primary-domain text",
+        "indexed_published_relative": "3 months ago",
+        "indexed_crawled_relative": "last month",
+        "content_hash": null,
+        "observation": "Artigo corrobora restrições a bots e simulação de atividade humana.",
+        "limitation": "Não é contrato de API."
+      }
+    ],
+    "public_code_revalidation": [
+      {
+        "url": "https://app.ebinex.com/assets/TraderoomPage-DDq1Srcy.js",
+        "historical_sha256_from_existing_catalog": "51ee9d6680b318ed99951ee97946326c46f7c471b5525f1aea76330c52321a46",
+        "historical_source_id": "source-native-proof",
+        "historical_collected_at": "2026-11-14T04:17:05.812Z",
+        "current_public_get_status": 403,
+        "current_hash": null,
+        "current_active_version_confirmed": false
+      },
+      {
+        "url": "https://app.ebinex.com/assets/index-CSzZS2o4.js",
+        "historical_sha256_from_existing_catalog": "4cf1311e6d4074ab55181a7c179c0d6d991dc4a600b5eac9f3e44f1d354ab1f8",
+        "current_public_get_status": 403,
+        "current_hash": null,
+        "current_active_version_confirmed": false
+      }
+    ],
+    "conclusion": {
+      "supported_native_order_authorization": "not identified in retrieved sources",
+      "concrete_new_lead": "Identify the product, documentation and scopes of the API mentioned in the official drawdown article.",
+      "binding": "not verified",
+      "validity": "not verified",
+      "single_use": "not verified",
+      "provider_implemented": false,
+      "orders_submitted": 0,
+      "browser_proof_extracted": false,
+      "third_party_contacted": false,
+      "viability": "BLOCKED for native order execution pending a supported authorization contract; not a universal nonexistence claim"
+    }
+  }
+}

@@ -1,80 +1,83 @@
 # Cobertura do catálogo e da API pública
 
-Esta matriz descreve evidência para uma implementação futura. O SDK continua um
-scaffold: login, consultas, streams e ordens levantam `FeatureNotImplementedError`.
-Uma observação no navegador TEST não valida uma integração Python nem o ambiente
-REAL. A fonte estruturada é [catalog.json](catalog.json), em `sdk_coverage`;
-o [verificador offline](README.md#validação-offline) compara essa cobertura com a
-API encontrada por AST em `client.py` e nos quatro serviços.
+TEST/OPTION/M1 possui consultas e runtime de ordens implementados. A sessao de
+consultas registrou 3600,030 s e 719 amostras READY. O stream publico M1 foi
+validado em BTC/ETH (dez e cinco candles em oito segundos por ativo), com limpeza.
+Uma execução pública limitada confirmou duas ordens, BTCUSDX e ETHUSDX, na mesma
+vela: ambas foram aceitas, liquidadas LOSE e confrontadas com histórico e IDs.
+Restart protegido entre dois processos distintos passou sem credenciais no filho.
 
-`Parcial` significa evidência limitada ao cenário indicado; `fonte` significa
-referência estática no cliente público. Nenhum contrato desta entrega está pronto
-para integração. Cada ID abaixo pode ser localizado no catálogo por seu campo `id`.
+A fonte estruturada é [catalog.json](catalog.json), em `sdk_coverage`.
+O verificador compara seus métodos com a API por AST. As seis dimensões
+ambiente/modalidade são preservadas; `scoped_gaps` separa TEST/OPTION/M1 de
+M5, M15, retrações e REAL. A validação estrutural não libera publicação.
 
-## Ciclo de vida
+## Ciclo de vida e autenticação
 
-| Operação atual | IDs ou lacuna explícita | Evidência TEST e comportamento atual | REAL / modalidade |
-| --- | --- | --- | --- |
-| `client.__init__` | `connection-lifecycle` | Construção local: configuração padrão TEST, quatro serviços e nenhuma sessão/transporte aberto. | Mesmo contrato local; não valida conexão em REAL. Modalidade não se aplica. |
-| `client.is_connected` | `connection-lifecycle` | Hoje verifica apenas `_session is not None`, inicialmente falso. Socket, STOMP, canal de ordens e gráfico são estados distintos na investigação. | Prontidão REAL desconhecida; modalidade não se aplica. |
-| `client.connect` | `http-auth-login`, `sockjs-negotiation`, `connection-lifecycle`, `stomp-order-ready-send`, `stomp-order-ready-message` | Login pela UI e reconexão TEST observados. Sem credenciais levanta `AuthenticationError`; com credenciais chama o login ainda pendente. Autenticação nativa e negociação completas são lacunas. | Nenhuma conexão Python validada em TEST ou REAL. Prontidão deve preceder cada operação, qualquer que seja o modo. |
-| `client.disconnect` | `connection-lifecycle` | Hoje apenas limpa `_session`; nenhum transporte é aberto pelo scaffold. Fechamento do socket de navegador foi observado após liquidação. Limpeza de tarefas/transporte Python pendente. | Sem evidência de encerramento REAL; modalidade não se aplica. |
-| `client.__aenter__` | `connection-lifecycle`, `http-auth-login` | Chama `connect`; em falha chama `disconnect` e propaga a exceção. Sessão operacional não implementada. | Mesmo contrato local em ambos os ambientes; modalidade não se aplica. |
-| `client.__aexit__` | `connection-lifecycle` | Chama `disconnect`. Cancelamento, descarte de inscrições e liberação de recursos do futuro transporte continuam pendentes. | Sem sessão operacional validada; modalidade não se aplica. |
+| Método | Implementação atual | Limite de validação |
+| --- | --- | --- |
+| `client.__init__` | Contexto e serviços compartilhados; nenhum I/O. | Factory opcional fornece um transporte novo a cada recuperação. |
+| `client.is_connected` | Negociação STOMP ativa. | Não significa autorização para ordens. |
+| `client.readiness` | Snapshot imutavel de requisitos e motivos. | Exige opt-in TEST/autorizacao/journal; proof_available permanece falso. |
+| `client.connect`, `client.__aenter__` | Restore/login → TEST → inventário → inscrições, resume e relógio. | Sessão de consulta observada por 3600,030 s; renovação natural não observada. |
+| `client.disconnect`, `client.__aexit__` | Cancela refresh/supervisor/consumidores; fecha sockets, HTTP e stores. | Cliente fechado exige nova instância; disco preservado. |
+| `auth.login` | POST `/auth/login`, valida principal e TEST via `/users/listAccounts`. | Login nativo observado; desafio não provocado. Não contorna CAPTCHA/2FA. |
+| `auth.restore` | Descriptografa e revalida `/users` e `/users/listAccounts`. | Restart nativo protegido validado; renovação natural pendente. |
+| `auth.authenticate` | Restore; credenciais explícitas permitem login após revogação/expiração. | Chave incorreta/corrupção falham fechado. |
+| `auth.invalidate_local` | Remove autenticação local/persistida, preserva journal. | Não revoga remotamente. |
+| `auth.logout` | `FeatureNotImplementedError`. | Nenhum endpoint remoto verificado. |
 
-## Serviços atuais
+## Consultas e mercado
 
-| Operação | IDs ou lacuna explícita | TEST | REAL / limite de modo |
-| --- | --- | --- | --- |
-| `auth.login` | `http-auth-login` | Login/rejeição pela UI; wire de autenticação não foi retido. Expiração, erros, desafios e Python pendentes. | Sem contrato validado em REAL; independente de modalidade. |
-| `auth.logout` | `gap-auth-logout`, `connection-lifecycle` | Limpeza no cliente; revogação remota não comprovada. Não inventar `/auth/logout`. | Lacuna em ambos; independente de modalidade. |
-| `accounts.list` | `http-accounts-list` | Consulta 200 no contexto TEST; resposta contém tipos de ambiente, sem IDs/valores privados. | Presença do enum REAL não valida consultas no seu contexto. Sem modalidade. |
-| `accounts.select` | `context-account-selection`, `connection-lifecycle` | Troca explícita REAL → TEST, geração local 0 → 1 e restauração de inscrições observadas. Nome `x-account-session-generation` nas SUBSCRIBE de conta/notificações/execute; valor no wire não retido. Seleção usa contexto/header `accountId`, sem endpoint dedicado comprovado. | Validação de geração pelo servidor, isolamento e respostas atrasadas não exercitados; sem modalidade. |
-| `accounts.balance` | `http-accounts-list`, `http-balance`, `stomp-account-subscribe`, `stomp-account-message` | Estruturas de `defaultCoinBalance` e `user_balance` observadas; necessidade da rota auxiliar de saldo ainda é fonte. | Valores privados removidos; saldo REAL e reconciliação não validados. Sem modalidade. |
-| `accounts.profile` | `http-profile` | Rota vista no cliente/DevTools; dados pessoais excluídos das evidências. | Shape completo e consulta REAL pendentes; sem modalidade. |
-| `market.list_assets` | `http-assets` | Lista de 37 entradas e regra OPEN + modo ACTIVE; nove elegíveis OPTION no instante da coleta. | Não atesta elegibilidade REAL. Ver matriz de modos abaixo. |
-| `market.get_asset` | `http-assets` | Derivação futura da lista, preservando o símbolo do protocolo; não há lookup individual comprovado. | Mesmos limites da listagem. Este método atual não recebe `mode`. |
-| `market.get_timeframes` | `http-assets` | `configModes[mode].candleTimeFrames`; M1/M5/M15 nas configurações examinadas. | Lista configurada não comprova execução por modo, timeframe ou ambiente. |
-| `market.get_candles` | `http-candles` | BTCUSDX/M5, parâmetros temporais em milissegundos; bordas, limites e paginação incompletos. | Sem consulta REAL validada. Resolução do gráfico não equivale à modalidade de ordem. |
-| `market.stream_candles` | `stomp-graph-subscribe`, `stomp-graph-unsubscribe`, `stomp-graph-message`, `stomp-account-subscribe`, `stomp-account-message` | `trade` no gráfico; `candles_history` no canal `/user/topic/TEST`. Contextos IDXUSDT/M1 e BTCUSDX/M1/M5; troca e descarte de inscrições observados. | Continuidade, perdas e dados REAL não validados. Sem inferir suporte de ordens. |
-| `market.stream_ticker` | `stomp-account-subscribe`, `stomp-account-message` | `ticker` observado em `/user/topic/TEST`; ritmo, semântica completa e tratamento de falhas parciais. | Sem stream REAL validado; independente de modo de execução. |
-| `market.stream_order_book` | `stomp-book-subscribe`, `stomp-book-unsubscribe`, `stomp-book-message` | `book_orders`/`book_order` no canal de livro; o destino do evento genérico `book` não foi retido. Snapshot/delta e correlação completos pendentes. Evento do livro não confirma ordem própria. | Sem stream REAL validado; o destino de livro parametriza ambiente/símbolo/timeframe. |
-| `orders.place` | `stomp-execute-send`, `stomp-execute-message`, `stomp-order-ready-send`, `stomp-order-ready-message`, `ui-investment`, `ui-entry-window`, `order-scheduling` | Três ordens de navegador TEST/OPTION/M1, BTCUSDX/IDXUSDT, BULL/BEAR. Prova suportada sem navegador, validações do servidor e resultado ambíguo bloqueiam integração. | Zero ordens REAL. Retrações sem execução observada. `Direction.CALL/PUT` ainda precisa de mapeamento explícito. |
-| `orders.get` | `gap-order-lookup`, `http-orders-history` | Histórico pode ajudar a reconciliar; não comprova lookup completo por ID. Não inventar `GET /orders/{id}`. | Lacuna nos dois ambientes e em todas as modalidades. |
-| `orders.wait_result` | `stomp-account-subscribe`, `stomp-account-message`, `stomp-execute-message`, `order-scheduling` | PENDING → OPEN → WIN/LOSE em três ordens; demais terminais, doji e perda de conexão durante envio pendentes. | REAL e retrações sem evidência operacional; M5/M15 não exercitados em ordens. |
-| `orders.history` | `http-orders-history`, `http-history-filters` | Array, filtros e registros legados sem `clientOrderId`; paginação completa pendente. Filtros auxiliares são fonte. | Histórico REAL não validado; não generalizar estrutura de execução por modo. |
+| Método | Implementação atual | Limites |
+| --- | --- | --- |
+| `accounts.list`, `accounts.select` | Contas regulares, seleção TEST, geração e exclusão durante tentativa. | REAL recusado; SPOT excluído. |
+| `accounts.balance` | `defaultCoinBalance` da conta selecionada, Decimal, moeda USD observada no cliente. | Valor privado excluído dos relatórios. |
+| `accounts.profile` | `FeatureNotImplementedError`. | Shape público não homologado. |
+| `market.list_assets` | Lista completa com `mode=None`; elegibilidade OPEN + modo ACTIVE quando filtrado. | 37 entradas, seis elegíveis na nova coleta; fotografia não é allowlist. |
+| `market.get_asset`, `market.get_timeframes` | Símbolo exato, configuração por modo, TTL monotônico e refresh. | Configuração desconhecida falha fechado; execução permanece M1. |
+| `market.get_candles` | GET `/dataProvider/aggregatedTrades`, M1, OHLCV Decimal/UTC, range/limit. | BTCUSDX/ETHUSDX consultados nativamente; resposta esparsa preservada. `CandleGapError` contém candles/lacunas reais. |
+| `market.stream_candles` | M1, filas proprias, receipts, lacunas explicitas; API publica nativa validada BTC/ETH. | Perda encerra iterador; consumidor reinicia explicitamente. |
+| `market.stream_ticker`, `market.stream_order_book` | `FeatureNotImplementedError`. | Fora do recorte. |
 
-## Ambientes e modalidades
+Caches válidos não repetem login nem inventário por consulta. Uma geração nova
+invalida o contexto anterior. HTTP 401 retira autenticação/prontidão e invalida
+o token persistido apenas se a resposta pertence à sessão ativa.
 
-Esta tabela se aplica à elegibilidade e às operações de ordens da matriz acima.
-Conta, perfil, autenticação e ciclo de vida não têm modalidade própria. Candles e
-gráfico têm resolução; sua coleta não comprova execução na modalidade homônima.
+## Ordens e reconciliação
 
-| Ambiente | Modo | Ativos/tempos | Envio, resultado e histórico | Prontidão nativa |
-| --- | --- | --- | --- | --- |
-| TEST | `OPTION` | `http-assets`: OPEN + configuração presente + ACTIVE. BTCUSDX ativo; BTCUSDT OPEN sem modalidade ativa. M1/M5/M15 configurados. | Três ordens M1; BULL/BEAR e WIN/LOSE; duas linhas IDXUSDT localizadas no histórico por horário/símbolo/direção. | Bloqueada por prova suportada, autenticação/transporte e reconciliação ambígua. |
-| TEST | `RETRACTION_DURATION` | Configuração examinada inativa; ausência de configuração nunca implica elegibilidade. | Nenhuma execução; payload, janela, erro, doji e liquidação desconhecidos. | Bloqueada. |
-| TEST | `RETRACTION_ENDTIME` | Configuração examinada inativa; ausência de configuração nunca implica elegibilidade. | Nenhuma execução; payload, janela, erro, doji e liquidação desconhecidos. | Bloqueada. |
-| REAL | `OPTION` | Nenhuma equivalência operacional com a fotografia TEST demonstrada. | Nenhuma ordem enviada ou resultado validado em REAL. | Bloqueada. |
-| REAL | `RETRACTION_DURATION` | Elegibilidade REAL não demonstrada. | Nenhuma execução observada. | Bloqueada. |
-| REAL | `RETRACTION_ENDTIME` | Elegibilidade REAL não demonstrada. | Nenhuma execução observada. | Bloqueada. |
+| Método | Implementação atual | Limites |
+| --- | --- | --- |
+| `orders.place` | TEST/OPTION/M1 com opt-in, alvo fixo, deadline, preflight e journal duravel antes dos bytes. | Contrato TEST observado sem interactionProof; duas ordens publicas confirmadas na mesma vela. |
+| `orders.history` | GET `/orders`, símbolos explícitos, filtros, budgets/páginas limitados, deduplicação e projeção segura. | Serviço nativo consultou dez registros com `raw` vazio; amostra limitada. |
+| `orders.get` | Busca exata de ID em histórico limitado; ausência levanta inconclusivo. | Nenhum endpoint inventado `/orders/{id}`; parcialidade não prova ausência. |
+| `orders.wait_result` | Eventos e historico exatos, com estado terminal protegido no journal. | Timeout ou ausencia nao permitem retry. |
+| `orders.reconcile` | CONFIRMED/INCONCLUSIVE por IDs exatos; recuperacao sem reenvio. | REJECTED reservado a evidencia autoritativa. |
 
-Na fotografia, BTCUSDX tinha `dojiResult=REFUND` em OPTION e `LOSS` nas retrações
-inativas. Nenhum doji foi provocado/observado. `invest` inteiro saiu como string
-e voltou como número; a UI recusou texto decimal. Isso mantém a escolha de
-`Decimal` no SDK e deixa a validação fracionária pelo servidor em aberto.
+As três ordens da coleta anterior e as duas novas operações pela UI são
+evidência de navegador TEST/OPTION/M1. As novas foram BULL em BTCUSDX e ETHUSDX,
+1 unidade cada, na mesma vela, e terminaram LOSE. Não comprovam publicação
+Python nem homologação da etapa 11.3. Nenhuma ordem REAL foi enviada.
 
-## Escopo adjacente
+A investigacao de prova identificou telemetria da UI sem aquisicao nativa.
+A posterior [ordem nativa](native-demo-order-result.md), sem prova, foi aceita,
+confirmada por IDs e historico e terminou LOSE na vela pretendida. A autorizacao
+usa sessao/conta TEST e opt-in; sem telemetria fabricada ou suporte oficial.
+Veja [execucao](../order-execution.md) para UNKNOWN, cancelamento e deduplicacao.
 
-Favoritos, parâmetros, relógio, filtros e composição de candles auxiliam a
-investigação, sem criar métodos públicos adicionais. `POST /orders` e
-`POST /orders/{orderId}/cancel` são referências REST alternativas; o caminho
-ativo observado foi SEND STOMP, e não existe `orders.cancel` na API atual.
-Rotas de navegação como `/login`, `/profile` e `/orders_center_trade` pertencem
-à UI. OAuth, cadastro/recuperação de senha, notificações, gamificação,
-championship, copy trading, cupons, depósitos, saques e exchange spot ficam
-classificados no catálogo fora da cobertura operacional desta entrega.
+## Escopos preservados
 
-Veja [proveniência e validação](README.md) e o
-[procedimento de coleta](capture-workflow.md). A conclusão do catálogo não
-implementa estes métodos nem arquiva automaticamente a mudança OpenSpec.
+| Escopo | Situação |
+| --- | --- |
+| TEST/OPTION/M1 | Consultas, execucao e homologacao publica TEST/OPTION/M1 confirmadas; demais escopos permanecem fora. |
+| TEST/OPTION/M5, M15 | Configuração observada; execução fora do recorte. |
+| TEST/RETRACTION_DURATION, RETRACTION_ENDTIME | Sem execução/envelope nativo homologado. |
+| REAL | Sem homologação; runtime recusa seleção/envio. |
+
+Doji, rejeicao autoritativa e renovacao natural nao foram provocados.
+Recuperacao ambigua e crashes recebem testes offline, sem permitir retry.
+A [validacao Linux](../linux-validation.md) distingue baseline de snapshot final;
+nao corresponde a implantacao VPS. Fontes adicionais:
+[stream publico](native-m1-public-api-report.json),
+[uma hora de consultas](native-sdk-session-60min-report.json) e
+[restart entre processos](native-sdk-process-restart-report.json).

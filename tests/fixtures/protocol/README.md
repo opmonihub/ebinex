@@ -1,14 +1,18 @@
 # Evidências documentais do protocolo
 
+A [projeção do ciclo nativo de consultas](native-sdk-session-report-projection.json)
+registra connect, histórico/candles, recuperação e restart protegido. É uma
+execução curta, sem ordens, sem renovação natural e sem homologação Linux.
+
 Estas projeções sanitizadas registram a investigação de 2026-11-13 em
 `America/Sao_Paulo` (`UTC-03:00`). Horários de rede em UTC caem em 2026-11-14
-para a mesma sessão local. O SDK permanece scaffold, sem login, streaming ou
-envio de ordens implementados.
+para a mesma sessão local. Probes nativos de consultas foram acrescentados em
+2026-11-14; publicação de ordens pelo SDK permanece bloqueada.
 
 Os JSONs têm `documentary_only: true`. Eles preservam nomes de campos, tipos,
 relações de correlação e horários selecionados, com sua proveniência. Não são
-frames brutos, respostas completas nem provas de funcionamento de parsers ou
-de um cliente Python. Sua validação offline confere a documentação e as
+frames brutos nem respostas completas para testes de parser. Cada fonte distingue
+observação de navegador, probe Python e inferência. A validação offline confere documentação e
 referências; ela não reproduz tráfego nem inicia ordens.
 
 | Arquivo | Conteúdo e limites |
@@ -76,3 +80,21 @@ uv run python -m tools.validate_protocol_catalog --check-schema
 
 O procedimento de coleta e seus limites estão em
 [capture-workflow.md](../../../docs/protocol/capture-workflow.md).
+
+## Evidências da sessão contínua
+
+- `assets-continuous-session.json`: nova fotografia observada dos 37 ativos; seis
+  elegíveis OPTION/M1, sem allowlist permanente.
+- `continuous-session-design-summary.json`: resumo indireto do design; horários
+  individuais e frames novos não foram reconstruídos.
+- `native-proof-investigation.json`: fonte pública ativa e conclusão de aquisição
+  nativa bloqueada, sem material de prova.
+- `native-auth-probe.json`: spike Python anterior ? implementação do serviço.
+- `native-*-report-projection.json`: consultas reais pontuais por etapa; somente
+  estruturas, tempos, dados públicos e classificações seguras.
+- `apply-demo-reconnect.json`: duas novas operações normais TEST, PENDING/OPEN/LOSE,
+  em ativos diferentes na mesma vela e reconexão limpa posterior.
+
+Nenhuma dessas projeções ? fixture de parser. Os codecs usam exclusivamente
+[fixtures sintéticas separadas](../parsers/README.md). O runtime est? em implementação
+parcial; ordens Python e modo VPS continuam sem homologação completa.

@@ -1,0 +1,66 @@
+{
+  "scenario": "Observações recentes relatadas no design; evidência indireta sem reconstrução de tráfego.",
+  "source_ids": [
+    "design-continuous-summary"
+  ],
+  "collected_at": "2026-11-14T00:00:00-03:00",
+  "collected_at_precision": "day",
+  "provenance": "inference",
+  "transformations": [
+    "Projeção documental somente; não ? frame bruto nem fixture de parser.",
+    "Valores privados e URLs autenticadas não retidos; somente campos permitidos, tipos ou aliases.",
+    "Campos e tempos ausentes não reconstruídos."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "evidence_label": "documentary summary reported in approved design; original projections not available in this checkout",
+    "inventory": {
+      "count": 37,
+      "eligible_option_m1": [
+        "IDXUSDT",
+        "BTCUSDX",
+        "MEMXUSDT",
+        "ETHUSDX",
+        "CRXUSDT",
+        "SOLUSDX"
+      ],
+      "temporal_snapshot_only": true
+    },
+    "candles": {
+      "symbol": "CRXUSDT",
+      "timeframe": "M1",
+      "ordering": "ascending in sample",
+      "endpoints": "inclusive in sample",
+      "limit": 2,
+      "limit_behavior": "first records in sample",
+      "maximum_limit": "unknown"
+    },
+    "history": {
+      "explicit_filters_required": true,
+      "page_size_observed": 2,
+      "overlap_observed": false,
+      "snapshot_consistency": "unknown"
+    },
+    "connection": {
+      "stomp_version": "1.2",
+      "heartbeat_reported": "5000,5000",
+      "recovery_to_order_ready_seconds_approx": 3.7,
+      "sample_count": 1,
+      "resume_ready": "reported observed, raw nonce and receipt not retained",
+      "native_python_evidence": false
+    },
+    "user_operations": {
+      "count": 4,
+      "environment": "TEST",
+      "timeframe": "M1",
+      "clientOrderID_present": true,
+      "two_distinct_assets_same_candle": true,
+      "original_send_envelope_retained": false
+    },
+    "limits": [
+      "Reported by design; exact per-sample timestamps not retained.",
+      "No new order sent during apply collection.",
+      "No inference of server fractional-amount/window validation or fixed payout/doji."
+    ]
+  }
+}

@@ -5,7 +5,7 @@
       "locator": "https://app.ebinex.com/assets/index-CSzZS2o4.js",
       "collected_at": "2026-11-13T00:00:00-03:00",
       "collected_at_precision": "day",
-      "collection_method": "Leitura programática browser_evaluate; referências resumidas em openspec/changes/catalog-ebinex-protocol/design.md seções 3–6.1; precisão de data apenas.",
+      "collection_method": "Leitura programática browser_evaluate; referências resumidas em openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md seções 3–6.1; precisão de data apenas.",
       "client_version": "index-CSzZS2o4.js",
       "content_hash": "4cf1311e6d4074ab55181a7c179c0d6d991dc4a600b5eac9f3e44f1d354ab1f8",
       "kind": "public-client",
@@ -19,7 +19,7 @@
       "locator": "https://app.ebinex.com/assets/TraderoomProviders-Dg8YOCP8.js",
       "collected_at": "2026-11-13T00:00:00-03:00",
       "collected_at_precision": "day",
-      "collection_method": "Leitura programática browser_evaluate; provider da sala resumido em openspec/changes/catalog-ebinex-protocol/design.md seções 5–6.",
+      "collection_method": "Leitura programática browser_evaluate; provider da sala resumido em openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md seções 5–6.",
       "client_version": "TraderoomProviders-Dg8YOCP8.js",
       "content_hash": "811558b3f1d8107e37347f2e65fb9929821e846d5f7bcb71073ac12852ddd5c7",
       "kind": "public-client",
@@ -33,7 +33,7 @@
       "locator": "https://app.ebinex.com/assets/TraderoomPage-DDq1Srcy.js",
       "collected_at": "2026-11-13T00:00:00-03:00",
       "collected_at_precision": "day",
-      "collection_method": "Leitura programática de fonte pública; openspec/changes/catalog-ebinex-protocol/design.md seções 3 e 6.1; hash e hora exata não retidos.",
+      "collection_method": "Leitura programática de fonte pública; openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md seções 3 e 6.1; hash e hora exata não retidos.",
       "client_version": "TraderoomPage-DDq1Srcy.js",
       "content_hash": null,
       "kind": "public-client",
@@ -47,7 +47,7 @@
       "locator": "https://app.ebinex.com/assets/orderOrchestrator-CQ85QlzK.js",
       "collected_at": "2026-11-13T00:00:00-03:00",
       "collected_at_precision": "day",
-      "collection_method": "Leitura programática de fonte pública; openspec/changes/catalog-ebinex-protocol/design.md seções 5–6; hash e hora exata não retidos.",
+      "collection_method": "Leitura programática de fonte pública; openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md seções 5–6; hash e hora exata não retidos.",
       "client_version": "orderOrchestrator-CQ85QlzK.js",
       "content_hash": null,
       "kind": "public-client",
@@ -61,7 +61,7 @@
       "locator": "https://app.ebinex.com/assets/orderProcessingService-bMo3zcUp.js",
       "collected_at": "2026-11-13T00:00:00-03:00",
       "collected_at_precision": "day",
-      "collection_method": "Leitura programática de fonte pública; openspec/changes/catalog-ebinex-protocol/design.md seções 5–6; hash e hora exata não retidos.",
+      "collection_method": "Leitura programática de fonte pública; openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md seções 5–6; hash e hora exata não retidos.",
       "client_version": "orderProcessingService-bMo3zcUp.js",
       "content_hash": null,
       "kind": "public-client",
@@ -72,7 +72,7 @@
     },
     {
       "id": "capture-http",
-      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#3-catálogo-inicial-http",
+      "locator": "openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md#3-catálogo-inicial-http",
       "collected_at": "2026-11-13T00:00:00-03:00",
       "collected_at_precision": "day",
       "collection_method": "DevTools e observador HTTP temporário; inventário documental combinado de consultas da mesma data, não HAR. Data âncora normalizada, não hora exata; instantes preservados estão em cada linha.",
@@ -88,7 +88,7 @@
     },
     {
       "id": "capture-assets",
-      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#4-listagem-de-ativos-e-elegibilidade",
+      "locator": "openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md#4-listagem-de-ativos-e-elegibilidade",
       "collected_at": "2026-11-13T22:19:41.260-03:00",
       "collected_at_precision": "millisecond",
       "collection_method": "GET /orders/availableSymbols em TEST; somente contagem e projeção parcial retidas.",
@@ -108,7 +108,7 @@
     },
     {
       "id": "capture-realtime",
-      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#5-catálogo-inicial-sockjsstomp-e-eventos",
+      "locator": "openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md#5-catálogo-inicial-sockjsstomp-e-eventos",
       "collected_at": "2026-11-13T00:00:00-03:00",
       "collected_at_precision": "day",
       "collection_method": "Observador STOMP temporário no Chrome/agent-browser; nomes de headers e destinos normalizados. Referência combina amostras com instantes exatos e resumo das trocas cuja hora individual não foi retida; data âncora normalizada.",
@@ -126,7 +126,7 @@
     },
     {
       "id": "capture-demo-one",
-      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#6-comportamento-da-ordem-demo-e-recuperação",
+      "locator": "openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md#6-comportamento-da-ordem-demo-e-recuperação",
       "collected_at": "2026-11-14T01:24:26.515Z",
       "collected_at_precision": "millisecond",
       "collection_method": "Clique manual normal autorizado em TEST e observador STOMP; ordem BTCUSDX; histórico correlacionado por clientOrderId.",
@@ -144,7 +144,7 @@
     },
     {
       "id": "capture-reconnect",
-      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#6-comportamento-da-ordem-demo-e-recuperação",
+      "locator": "openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md#6-comportamento-da-ordem-demo-e-recuperação",
       "collected_at": "2026-11-14T01:28:00.947Z",
       "collected_at_precision": "millisecond",
       "collection_method": "Fechamento limpo somente do socket observado após liquidação; observador de CONNECT/CONNECTED e inscrições.",
@@ -162,7 +162,7 @@
     },
     {
       "id": "capture-boundary-orders",
-      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#61-valores-janela-de-entrada-e-agendamento-por-vela",
+      "locator": "openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md#61-valores-janela-de-entrada-e-agendamento-por-vela",
       "collected_at": "2026-11-14T01:49:52.801Z",
       "collected_at_precision": "millisecond",
       "collection_method": "Dois cliques normais autorizados em TEST; projeção STOMP e conferência de histórico; coleta encerrada e observadores removidos.",
@@ -180,7 +180,7 @@
     },
     {
       "id": "capture-ui",
-      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#61-valores-janela-de-entrada-e-agendamento-por-vela",
+      "locator": "openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md#61-valores-janela-de-entrada-e-agendamento-por-vela",
       "collected_at": "2026-11-14T01:49:23.895Z",
       "collected_at_precision": "millisecond",
       "collection_method": "Chrome/agent-browser; amostragem UI a cada 50ms e leitura estruturada do estado do site, com atualização do relógio próxima de 1s.",
@@ -198,7 +198,7 @@
     },
     {
       "id": "capture-context",
-      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#context",
+      "locator": "openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md#context",
       "collected_at": "2026-11-13T00:00:00-03:00",
       "collected_at_precision": "day",
       "collection_method": "Comparação do iframe Financial Chart no Paseo com Chrome; seleção explícita TEST e geração 0→1; instante exato não retido.",
@@ -214,7 +214,7 @@
     },
     {
       "id": "catalog-inference",
-      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#8-validação-e-prontidão",
+      "locator": "openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md#8-validação-e-prontidão",
       "collected_at": "2026-11-13T00:00:00-03:00",
       "collected_at_precision": "day",
       "collection_method": "Inferências limitadas e critérios de segurança derivados dos fatos documentados; data do levantamento, sem novo tráfego.",
@@ -228,7 +228,7 @@
     },
     {
       "id": "catalog-gaps",
-      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#open-questions",
+      "locator": "openspec/changes/archive/2026-11-14-catalog-ebinex-protocol/design.md#open-questions",
       "collected_at": "2026-11-13T00:00:00-03:00",
       "collected_at_precision": "day",
       "collection_method": "Registro das lacunas documentadas; data do levantamento, nenhuma captura adicional executada.",
@@ -239,6 +239,210 @@
       "fixture_path": null,
       "environments": [],
       "modes": []
+    },
+    {
+      "id": "capture-assets-continuous",
+      "locator": "https://api.ebinex.com/orders/availableSymbols",
+      "collected_at": "2026-11-14T04:22:11.645Z",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Wrapper XHR temporário; allowlist de campos públicos de inventário; seleção TEST confirmada por menuitemradio checked. Sem cópia de sessão.",
+      "client_version": "index-CSzZS2o4.js",
+      "content_hash": "4cf1311e6d4074ab55181a7c179c0d6d991dc4a600b5eac9f3e44f1d354ab1f8",
+      "kind": "observed-traffic",
+      "scope": "browser-read-only",
+      "fixture_path": "tests/fixtures/protocol/assets-continuous-session.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "design-continuous-summary",
+      "locator": "openspec/changes/implement-option-m1-continuous-session/design.md#context",
+      "collected_at": "2026-11-14T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Leitura do resumo documental do design; não é nova captura, e o hash identifica somente o bundle referenciado.",
+      "client_version": "index-CSzZS2o4.js",
+      "content_hash": "4cf1311e6d4074ab55181a7c179c0d6d991dc4a600b5eac9f3e44f1d354ab1f8",
+      "kind": "inference",
+      "scope": "offline",
+      "fixture_path": "tests/fixtures/protocol/continuous-session-design-summary.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "source-native-proof",
+      "locator": "https://app.ebinex.com/assets/TraderoomPage-DDq1Srcy.js",
+      "collected_at": "2026-11-14T04:17:05.812Z",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Fonte public lida no navegador, sem executar o collector nem extrair snapshot.",
+      "client_version": "TraderoomPage-DDq1Srcy.js",
+      "content_hash": "51ee9d6680b318ed99951ee97946326c46f7c471b5525f1aea76330c52321a46",
+      "kind": "public-client",
+      "scope": "source-only",
+      "fixture_path": "tests/fixtures/protocol/native-proof-investigation.json",
+      "environments": [],
+      "modes": []
+    },
+    {
+      "id": "capture-native-auth-probe",
+      "locator": "https://api.ebinex.com/auth/login",
+      "collected_at": "2026-11-14T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Spike Python/httpx autorizado; somente status e projeções de estrutura. Credenciais fornecidas pelo operador, sem ler .env nem estado do navegador.",
+      "client_version": null,
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "native-read-only",
+      "fixture_path": "tests/fixtures/protocol/native-auth-probe.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": []
+    },
+    {
+      "id": "capture-apply-demo-reconnect",
+      "locator": "https://app.ebinex.com/traderoom",
+      "collected_at": "2026-11-14T04:48:17.623Z",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Interação UI normal em TEST: até duas ordens de 1, BTCUSDX e ETHUSDX, conforme limite anunciado ao operador. Observadores temporários passivos em buffers limitados; coleta e reconexão limpa após terminais.",
+      "client_version": "index-CSzZS2o4.js",
+      "content_hash": "4cf1311e6d4074ab55181a7c179c0d6d991dc4a600b5eac9f3e44f1d354ab1f8",
+      "kind": "observed-traffic",
+      "scope": "browser-demo",
+      "fixture_path": "tests/fixtures/protocol/apply-demo-reconnect.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-native-read-only-report",
+      "locator": "docs/protocol/native-read-only-report.json",
+      "collected_at": "2026-11-14T04:52:29.046883+00:00",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Consulta Python opt-in de leitura; projection por allowlist antes de gravar, sem .env ou sessão extraída.",
+      "client_version": null,
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "native-read-only",
+      "fixture_path": "tests/fixtures/protocol/native-read-only-report-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-native-realtime-report",
+      "locator": "docs/protocol/native-realtime-report.json",
+      "collected_at": "2026-11-14T05:00:07.607942+00:00",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Consulta Python opt-in de leitura; projection por allowlist antes de gravar, sem .env ou sessão extraída.",
+      "client_version": null,
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "native-read-only",
+      "fixture_path": "tests/fixtures/protocol/native-realtime-report-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-native-history-market-report",
+      "locator": "docs/protocol/native-history-market-report.json",
+      "collected_at": "2026-11-14T05:01:38.904646+00:00",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Consulta Python opt-in de leitura; projection por allowlist antes de gravar, sem .env ou sessão extraída.",
+      "client_version": null,
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "native-read-only",
+      "fixture_path": "tests/fixtures/protocol/native-history-market-report-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-native-sdk-session",
+      "locator": "docs/protocol/native-sdk-session-report.json",
+      "collected_at": "2026-11-14T05:22:06.723464+00:00",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Manual opt-in Python query probe with hidden credential prompts, no .env or browser state, temporary protected storage removed.",
+      "client_version": "ebinex-sdk 0.1.0.dev0",
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "native-read-only",
+      "fixture_path": "tests/fixtures/protocol/native-sdk-session-report-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "source-native-authorization-followup",
+      "locator": "docs/protocol/native-authorization-followup.md",
+      "collected_at": "2026-11-14T00:00:00Z",
+      "collected_at_precision": "day",
+      "collection_method": "Public web-indexed official editorial research; direct HTML/bundle acquisition unavailable (403). Inference only, no execution contract.",
+      "client_version": null,
+      "content_hash": null,
+      "kind": "inference",
+      "scope": "source-only",
+      "fixture_path": "tests/fixtures/protocol/native-authorization-followup-projection.json",
+      "environments": [],
+      "modes": []
+    },
+    {
+      "id": "capture-native-m1-graph-contract",
+      "locator": "docs/protocol/native-m1-stream-report.json",
+      "collected_at": "2026-11-14T10:24:35.282725+00:00",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Manual opt-in native TEST query probe: graph subscription and unsubscribe with correlated receipts, bounded eight-second sample per symbol. No orders.",
+      "client_version": "ebinex-sdk 0.1.0.dev0",
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "native-read-only",
+      "fixture_path": "tests/fixtures/protocol/native-m1-graph-report-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": []
+    },
+    {
+      "id": "capture-native-demo-single-order",
+      "locator": "docs/protocol/native-sdk-demo-order-report.json",
+      "collected_at": "2026-11-14T11:26:25.037944+00:00",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Explicit bounded native TEST diagnostic: one BTCUSDX/BULL/OPTION/M1 investment 1, proof omitted, exact identity/history and accepted schedule confirmed. Public orders.place not used.",
+      "client_version": "ebinex-sdk 0.1.0.dev0",
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "native-demo",
+      "fixture_path": "tests/fixtures/protocol/native-demo-single-order-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
     }
   ],
   "http_contracts": [
@@ -265,6 +469,33 @@
             "capture-context"
           ],
           "validation_layer": "ui"
+        },
+        {
+          "topic": "continuous-session-update",
+          "statement": "Spike nativo Python recebeu 200 no login e listAccounts; validade/expiração/desafios e SDK completo não comprovados.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-auth-probe"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-read-only-report"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -355,6 +586,33 @@
             "capture-http"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "continuous-session-update",
+          "statement": "Spike nativo observou REAL, TEST e SPOT; somente consulta global. Not valida operações REAL.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-auth-probe"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-read-only-report"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -423,6 +681,15 @@
           "provenance": "observed-traffic",
           "source_ids": [
             "capture-http"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-read-only-report"
           ],
           "validation_layer": "wire"
         }
@@ -496,6 +763,33 @@
             "source-main"
           ],
           "validation_layer": "client"
+        },
+        {
+          "topic": "continuous-session-update",
+          "statement": "Nova fotografia TEST retém 37 symbols e configModes; seis eligible OPTION/M1, sem allowlist permanente.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets-continuous"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-read-only-report"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -638,6 +932,33 @@
             "catalog-gaps"
           ],
           "validation_layer": "unknown"
+        },
+        {
+          "topic": "continuous-session-update",
+          "statement": "Design relata CRXUSDT/M1 crescente, extremos inclusivos e limit=2 inicial; limites de amostra preservados, sem raw.",
+          "provenance": "inference",
+          "source_ids": [
+            "design-continuous-summary"
+          ],
+          "validation_layer": "inference"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-history-market-report"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -863,6 +1184,33 @@
             "capture-boundary-orders"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "continuous-session-update",
+          "statement": "Design relata filtros explícitos, páginas de dois sem sobreposição e quatro registros TEST/M1 com clientOrderID; não comprova envio nativo.",
+          "provenance": "inference",
+          "source_ids": [
+            "design-continuous-summary"
+          ],
+          "validation_layer": "inference"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-history-market-report"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -963,6 +1311,15 @@
             "source-main"
           ],
           "validation_layer": "client"
+        },
+        {
+          "topic": "continuous-session-update",
+          "statement": "Design relata necessidade de filtros; valores e esquema completo não retidos.",
+          "provenance": "inference",
+          "source_ids": [
+            "design-continuous-summary"
+          ],
+          "validation_layer": "inference"
         }
       ],
       "schemas": {
@@ -1281,6 +1638,15 @@
             "capture-realtime"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "native-m1-graph-query-probe",
+          "statement": "Native TEST graph subscription observed20 BTCUSDX and4 ETHUSDX trade updates over eightseconds each; SUBSCRIBE/UNSUBSCRIBE receipts confirmed. Public candle API validation remains separate.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-m1-graph-contract"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -1339,6 +1705,15 @@
             "capture-realtime"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "native-m1-graph-query-probe",
+          "statement": "Native TEST graph subscription observed20 BTCUSDX and4 ETHUSDX trade updates over eightseconds each; SUBSCRIBE/UNSUBSCRIBE receipts confirmed. Public candle API validation remains separate.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-m1-graph-contract"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -1389,6 +1764,15 @@
           "provenance": "observed-traffic",
           "source_ids": [
             "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-m1-graph-query-probe",
+          "statement": "Native TEST graph subscription observed20 BTCUSDX and4 ETHUSDX trade updates over eightseconds each; SUBSCRIBE/UNSUBSCRIBE receipts confirmed. Public candle API validation remains separate.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-m1-graph-contract"
           ],
           "validation_layer": "wire"
         }
@@ -1846,6 +2230,24 @@
             "capture-boundary-orders"
           ],
           "validation_layer": "wire"
+        },
+        {
+          "topic": "apply-browser-demo",
+          "statement": "Duas ordens distintas BTCUSDX/ETHUSDX TEST/OPTION/M1 de 1, PENDING → OPEN → LOSE na mesma vela; reconexão limpa após terminais. Not comprova autorização nativa.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-apply-demo-reconnect"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-demo-omitted-proof",
+          "statement": "One native TEST BTCUSDX/BULL/OPTION/M1 order without interactionProof was accepted and settled LOSE; exact client identity/history and 11:27-11:28 UTC schedule confirmed. Lower-level SDK transport only, not public orders.place; no universal/official/REAL claim.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-demo-single-order"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -1874,7 +2276,7 @@
           }
         },
         "errors": {
-          "description": "Unknown: formato, c?digos e sem?ntica de erro n?o foram retidos nesta evid?ncia documental; nenhum contrato de erro ? presumido."
+          "description": "Unknown: formato, códigos e semântica de erro não foram retidos nesta evidência documental; nenhum contrato de erro é presumido."
         }
       },
       "side_effects": "Publicação com efeito de ordem; aceitação e execução são fases distintas.",
@@ -1921,6 +2323,24 @@
           "provenance": "observed-traffic",
           "source_ids": [
             "capture-demo-one"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "apply-browser-demo",
+          "statement": "Duas ordens distintas BTCUSDX/ETHUSDX TEST/OPTION/M1 de 1, PENDING → OPEN → LOSE na mesma vela; reconexão limpa após terminais. Not comprova autorização nativa.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-apply-demo-reconnect"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-demo-omitted-proof",
+          "statement": "One native TEST BTCUSDX/BULL/OPTION/M1 order without interactionProof was accepted and settled LOSE; exact client identity/history and 11:27-11:28 UTC schedule confirmed. Lower-level SDK transport only, not public orders.place; no universal/official/REAL claim.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-demo-single-order"
           ],
           "validation_layer": "wire"
         }
@@ -2040,7 +2460,7 @@
       "schemas": {
         "body": {},
         "errors": {
-          "description": "Unknown: formato, c?digos e sem?ntica de erro n?o foram retidos nesta evid?ncia documental; nenhum contrato de erro ? presumido."
+          "description": "Unknown: formato, códigos e semântica de erro não foram retidos nesta evidência documental; nenhum contrato de erro é presumido."
         }
       },
       "side_effects": "Probe de prontidão; nenhuma ordem.",
@@ -2084,6 +2504,24 @@
           "provenance": "observed-traffic",
           "source_ids": [
             "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-realtime-report"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
           ],
           "validation_layer": "wire"
         }
@@ -2195,6 +2633,15 @@
             "source-provider"
           ],
           "validation_layer": "client"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-realtime-report"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -2202,7 +2649,7 @@
           "description": "Nonce/receipt referenciados; não capturados."
         },
         "errors": {
-          "description": "Unknown: formato, c?digos e sem?ntica de erro n?o foram retidos nesta evid?ncia documental; nenhum contrato de erro ? presumido."
+          "description": "Unknown: formato, códigos e semântica de erro não foram retidos nesta evidência documental; nenhum contrato de erro é presumido."
         }
       },
       "side_effects": "Probe de prontidão; nenhuma ordem.",
@@ -2249,6 +2696,24 @@
             "source-provider"
           ],
           "validation_layer": "client"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-realtime-report"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -2311,6 +2776,24 @@
             "catalog-gaps"
           ],
           "validation_layer": "unknown"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-realtime-report"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -2359,6 +2842,24 @@
           "provenance": "observed-traffic",
           "source_ids": [
             "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-realtime-report"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
           ],
           "validation_layer": "wire"
         }
@@ -2410,6 +2911,24 @@
           "provenance": "observed-traffic",
           "source_ids": [
             "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-apply-probe",
+          "statement": "Consulta nativa pontual documentada no relatório; não promove automaticamente todo o contrato a pronto nem comprova demais scenarios.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-realtime-report"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
           ],
           "validation_layer": "wire"
         }
@@ -2710,7 +3229,7 @@
           "description": "Unknown: no retained sample for generic book event."
         },
         "errors": {
-          "description": "Unknown: formato, c?digos e sem?ntica de erro n?o foram retidos nesta evid?ncia documental; nenhum contrato de erro ? presumido."
+          "description": "Unknown: formato, códigos e semântica de erro não foram retidos nesta evidência documental; nenhum contrato de erro é presumido."
         }
       },
       "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
@@ -3112,6 +3631,33 @@
             "catalog-gaps"
           ],
           "validation_layer": "unknown"
+        },
+        {
+          "topic": "continuous-session-update",
+          "statement": "Design relata heartbeat 5000/5000, resume-ready e recuperação aproximadamente 3,7s em um episódio no navegador; não é SLO Python.",
+          "provenance": "inference",
+          "source_ids": [
+            "design-continuous-summary"
+          ],
+          "validation_layer": "inference"
+        },
+        {
+          "topic": "apply-browser-demo",
+          "statement": "Duas ordens distintas BTCUSDX/ETHUSDX TEST/OPTION/M1 de 1, PENDING → OPEN → LOSE na mesma vela; reconexão limpa após terminais. Not comprova autorização nativa.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-apply-demo-reconnect"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-sdk-query-lifecycle",
+          "statement": "Public SDK query connect, bounded history/candles, clean recovery and protected restart succeeded in a short TEST probe. No orders or 60-minute homologation.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-sdk-session"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -3283,7 +3829,7 @@
     },
     {
       "id": "native-order-readiness",
-      "purpose": "Prontidão nativa de ordens bloqueada por prova suportada e reconciliação.",
+      "purpose": "Native TEST execution demonstrated for one proof-omitted order; public API integration and durable lifecycle still require verification.",
       "account_scope": "TEST",
       "modes": [
         "OPTION",
@@ -3318,6 +3864,33 @@
             "catalog-inference"
           ],
           "validation_layer": "inference"
+        },
+        {
+          "topic": "continuous-session-update",
+          "statement": "Fonte ativa monta interactionProof com telemetria do navegador e clickTrusted; mecanismo nativo suportado não identificado. Aquisição/publicação permanecem bloqueadas.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-native-proof"
+          ],
+          "validation_layer": "client"
+        },
+        {
+          "topic": "supported-native-authorization-followup",
+          "statement": "Official editorial mentions APIs for feeds/risk analytics but supplies no order authorization, binding, validity or single-use contract; execution gate remains blocked.",
+          "provenance": "inference",
+          "source_ids": [
+            "source-native-authorization-followup"
+          ],
+          "validation_layer": "inference"
+        },
+        {
+          "topic": "native-demo-omitted-proof",
+          "statement": "One native TEST BTCUSDX/BULL/OPTION/M1 order without interactionProof was accepted and settled LOSE; exact client identity/history and 11:27-11:28 UTC schedule confirmed. Lower-level SDK transport only, not public orders.place; no universal/official/REAL claim.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-demo-single-order"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -3351,10 +3924,10 @@
           "terminal settlement",
           "history reconciliation"
         ],
-        "required_supported_proof": "unresolved",
+        "required_supported_proof": "Native TEST diagnostic accepted with field omitted; explicit opt-in session/account contract replaces previous acquisition gate by user direction; official support remains unverified.",
         "automatic_retry": "forbidden for ambiguous order outcome",
         "broker_id": "assigned by broker, never guessed",
-        "python": "not implemented or validated",
+        "python": "One lower-level transport diagnostic confirmed; public orders.place implementation/homologation pending.",
         "sdk_direction_mapping": "Futura integração precisa mapear Direction.CALL/PUT explicitamente aos BULL/BEAR observados; nenhum mapeamento operacional implementado."
       }
     },
@@ -3547,6 +4120,24 @@
             "catalog-inference"
           ],
           "validation_layer": "inference"
+        },
+        {
+          "topic": "apply-browser-demo",
+          "statement": "Duas ordens distintas BTCUSDX/ETHUSDX TEST/OPTION/M1 de 1, PENDING → OPEN → LOSE na mesma vela; reconexão limpa após terminais. Not comprova autorização nativa.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-apply-demo-reconnect"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "native-demo-omitted-proof",
+          "statement": "One native TEST BTCUSDX/BULL/OPTION/M1 order without interactionProof was accepted and settled LOSE; exact client identity/history and 11:27-11:28 UTC schedule confirmed. Lower-level SDK transport only, not public orders.place; no universal/official/REAL claim.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-native-demo-single-order"
+          ],
+          "validation_layer": "wire"
         }
       ],
       "schemas": {
@@ -3928,13 +4519,13 @@
       "contract_ids": [
         "connection-lifecycle"
       ],
-      "gap": "Construtor local configura serviços; não abre transporte.",
+      "gap": "Local constructor, no I/O; query runtime now available.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "gap",
-          "gap": "Construtor local configura serviços; não abre transporte."
+          "gap": "Local constructor, no I/O; query runtime now available."
         },
         {
           "environment": "TEST",
@@ -3966,20 +4557,28 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Local constructor, no I/O; query runtime now available.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "client.is_connected",
       "contract_ids": [
         "connection-lifecycle"
       ],
-      "gap": "Flag local não comprova transporte/canal/dados prontos.",
+      "gap": "Active STOMP negotiation only, separate from order readiness.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Flag local não comprova transporte/canal/dados prontos."
+          "gap": "Active STOMP negotiation only, separate from order readiness."
         },
         {
           "environment": "TEST",
@@ -4011,7 +4610,15 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Active STOMP negotiation only, separate from order readiness.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "client.connect",
@@ -4023,13 +4630,13 @@
         "stomp-order-ready-send",
         "connection-lifecycle"
       ],
-      "gap": "Login e reconexão de navegador parciais; cliente Python não validado.",
+      "gap": "Native query connect/recovery and 3600.030 s / 719 READY samples confirmed; natural token renewal not observed.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Login e reconexão de navegador parciais; cliente Python não validado."
+          "gap": "Native query connect/recovery and 3600.030 s / 719 READY samples confirmed; natural token renewal not observed."
         },
         {
           "environment": "TEST",
@@ -4061,20 +4668,28 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Native query connect/recovery and 3600.030 s / 719 READY samples confirmed; natural token renewal not observed.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "client.disconnect",
       "contract_ids": [
         "connection-lifecycle"
       ],
-      "gap": "Fechamento limpo observado no navegador; cleanup completo de SDK futuro.",
+      "gap": "Owned realtime/HTTP/stores cleanup tested offline; native long-session cleanup pending.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Fechamento limpo observado no navegador; cleanup completo de SDK futuro."
+          "gap": "Owned realtime/HTTP/stores cleanup tested offline; native long-session cleanup pending."
         },
         {
           "environment": "TEST",
@@ -4106,20 +4721,28 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Owned realtime/HTTP/stores cleanup tested offline; native long-session cleanup pending.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "client.__aenter__",
       "contract_ids": [
         "connection-lifecycle"
       ],
-      "gap": "Ciclo local preservado; conexão real pendente.",
+      "gap": "Public query lifecycle uses connect; explicit TEST order opt-in and journal remain separate.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Ciclo local preservado; conexão real pendente."
+          "gap": "Public query lifecycle uses connect; explicit TEST order opt-in and journal remain separate."
         },
         {
           "environment": "TEST",
@@ -4151,20 +4774,28 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Public query lifecycle uses connect; explicit TEST order opt-in and journal remain separate.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "client.__aexit__",
       "contract_ids": [
         "connection-lifecycle"
       ],
-      "gap": "Ciclo local preservado; cleanup real pendente.",
+      "gap": "Calls cancellation-safe resource cleanup; does not delete persisted auth or journal.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Ciclo local preservado; cleanup real pendente."
+          "gap": "Calls cancellation-safe resource cleanup; does not delete persisted auth or journal."
         },
         {
           "environment": "TEST",
@@ -4196,20 +4827,28 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Calls cancellation-safe resource cleanup; does not delete persisted auth or journal.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "auth.login",
       "contract_ids": [
         "http-auth-login"
       ],
-      "gap": "Cliente Python, expiração e desafios pendentes.",
+      "gap": "Native login/account probe observed; challenge/error variants and natural expiry pending.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Cliente Python, expiração e desafios pendentes."
+          "gap": "Native login/account probe observed; challenge/error variants and natural expiry pending."
         },
         {
           "environment": "TEST",
@@ -4241,20 +4880,28 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Native login/account probe observed; challenge/error variants and natural expiry pending.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "auth.logout",
       "contract_ids": [
         "gap-auth-logout"
       ],
-      "gap": "Revogação remota desconhecida.",
+      "gap": "Remote logout remains unimplemented: no verified endpoint.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "gap",
-          "gap": "Revogação remota desconhecida."
+          "gap": "Remote logout remains unimplemented: no verified endpoint."
         },
         {
           "environment": "TEST",
@@ -4286,20 +4933,28 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Remote logout remains unimplemented: no verified endpoint.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "accounts.list",
       "contract_ids": [
         "http-accounts-list"
       ],
-      "gap": "Somente consulta em contexto TEST documentada; ambientes distintos no retorno.",
+      "gap": "Regular TEST accounts queried natively; REAL operational support excluded.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Somente consulta em contexto TEST documentada; ambientes distintos no retorno."
+          "gap": "Regular TEST accounts queried natively; REAL operational support excluded."
         },
         {
           "environment": "TEST",
@@ -4331,20 +4986,28 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Regular TEST accounts queried natively; REAL operational support excluded.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "accounts.select",
       "contract_ids": [
         "context-account-selection"
       ],
-      "gap": "Seleção local TEST e geração observadas; isolamento atrasado pendente.",
+      "gap": "TEST selection and generation/active-attempt guards tested offline; realtime resync required.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Seleção local TEST e geração observadas; isolamento atrasado pendente."
+          "gap": "TEST selection and generation/active-attempt guards tested offline; realtime resync required."
         },
         {
           "environment": "TEST",
@@ -4376,7 +5039,15 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "TEST selection and generation/active-attempt guards tested offline; realtime resync required.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "accounts.balance",
@@ -4384,13 +5055,13 @@
         "event-user-balance",
         "http-balance"
       ],
-      "gap": "Estrutura observada sem valores privados; necessidade HTTP pendente.",
+      "gap": "Native TEST balance queried; private amount excluded, USD follows observed client mapping.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Estrutura observada sem valores privados; necessidade HTTP pendente."
+          "gap": "Native TEST balance queried; private amount excluded, USD follows observed client mapping."
         },
         {
           "environment": "TEST",
@@ -4422,20 +5093,28 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Native TEST balance queried; private amount excluded, USD follows observed client mapping.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "accounts.profile",
       "contract_ids": [
         "http-profile"
       ],
-      "gap": "Dados pessoais removidos; esquema completo pendente.",
+      "gap": "Public profile projection remains unimplemented; private profile data excluded.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Dados pessoais removidos; esquema completo pendente."
+          "gap": "Public profile projection remains unimplemented; private profile data excluded."
         },
         {
           "environment": "TEST",
@@ -4467,7 +5146,15 @@
           "status": "not-applicable",
           "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Public profile projection remains unimplemented; private profile data excluded.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "market.list_assets",
@@ -4475,13 +5162,13 @@
         "http-assets",
         "asset-eligibility"
       ],
-      "gap": "Snapshot parcial do inventário e elegibilidade por modo.",
+      "gap": "Dynamic inventory and TTL refresh implemented; new native snapshot has 37 rows, six eligible.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Snapshot parcial do inventário e elegibilidade por modo."
+          "gap": "Dynamic inventory and TTL refresh implemented; new native snapshot has 37 rows, six eligible."
         },
         {
           "environment": "TEST",
@@ -4513,7 +5200,15 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Dynamic inventory and TTL refresh implemented; new native snapshot has 37 rows, six eligible.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "market.get_asset",
@@ -4521,13 +5216,13 @@
         "http-assets",
         "asset-eligibility"
       ],
-      "gap": "Símbolo de protocolo preservado; não presumir endpoint individual.",
+      "gap": "Exact-symbol lookup from inventory implemented; no separate endpoint invented.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Símbolo de protocolo preservado; não presumir endpoint individual."
+          "gap": "Exact-symbol lookup from inventory implemented; no separate endpoint invented."
         },
         {
           "environment": "TEST",
@@ -4559,7 +5254,15 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Exact-symbol lookup from inventory implemented; no separate endpoint invented.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "market.get_timeframes",
@@ -4567,13 +5270,13 @@
         "http-assets",
         "asset-eligibility"
       ],
-      "gap": "ConfigModes examinados M1/M5/M15; não confundir com resolução do gráfico.",
+      "gap": "Mode-specific inventory derivation implemented; configuration does not prove order support.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "ConfigModes examinados M1/M5/M15; não confundir com resolução do gráfico."
+          "gap": "Mode-specific inventory derivation implemented; configuration does not prove order support."
         },
         {
           "environment": "TEST",
@@ -4605,20 +5308,28 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Mode-specific inventory derivation implemented; configuration does not prove order support.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "market.get_candles",
       "contract_ids": [
         "http-candles"
       ],
-      "gap": "BTCUSDX/M5 observado; bordas/paginação pendentes.",
+      "gap": "M1 REST query implemented; native sparse BTCUSDX/ETHUSDX samples; stream pending.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "BTCUSDX/M5 observado; bordas/paginação pendentes."
+          "gap": "M1 REST query implemented; native sparse BTCUSDX/ETHUSDX samples; stream pending."
         },
         {
           "environment": "TEST",
@@ -4650,7 +5361,15 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "M1 REST query implemented; native sparse BTCUSDX/ETHUSDX samples; stream pending.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "market.stream_candles",
@@ -4660,13 +5379,13 @@
         "event-trade",
         "event-candles-history"
       ],
-      "gap": "Trocas de contexto observadas; perda/normalização e isolamento parcial.",
+      "gap": "Public M1 stream confirmed on BTCUSDX and ETHUSDX for eight seconds each, 10 and 5 candles, cleanup confirmed; long-running stream not measured.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Trocas de contexto observadas; perda/normalização e isolamento parcial."
+          "gap": "Public M1 stream confirmed on BTCUSDX and ETHUSDX for eight seconds each, 10 and 5 candles, cleanup confirmed; long-running stream not measured."
         },
         {
           "environment": "TEST",
@@ -4698,20 +5417,28 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Public M1 stream confirmed on BTCUSDX and ETHUSDX for eight seconds each, 10 and 5 candles, cleanup confirmed; long-running stream not measured.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "market.stream_ticker",
       "contract_ids": [
         "event-ticker"
       ],
-      "gap": "Evento observado; contrato exato e ritmo parciais.",
+      "gap": "Unimplemented and outside this change implementation scope.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Evento observado; contrato exato e ritmo parciais."
+          "gap": "Unimplemented and outside this change implementation scope."
         },
         {
           "environment": "TEST",
@@ -4743,7 +5470,15 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Unimplemented and outside this change implementation scope.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "market.stream_order_book",
@@ -4754,13 +5489,13 @@
         "event-book-orders",
         "event-book-order"
       ],
-      "gap": "Semântica snapshot/delta incompleta; não confirma execução própria.",
+      "gap": "Unimplemented and outside this change implementation scope.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Semântica snapshot/delta incompleta; não confirma execução própria."
+          "gap": "Unimplemented and outside this change implementation scope."
         },
         {
           "environment": "TEST",
@@ -4792,7 +5527,15 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Unimplemented and outside this change implementation scope.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "orders.place",
@@ -4805,13 +5548,13 @@
         "ui-entry-window",
         "order-scheduling"
       ],
-      "gap": "Três TEST/OPTION/M1 observadas; prova nativa e reconciliação bloqueiam integração.",
+      "gap": "TEST OPTION/M1 coordinator implemented with opt-in, durable dispatch, exact acceptance and fixed schedule; final public native homologation in progress.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Três TEST/OPTION/M1 observadas; prova nativa e reconciliação bloqueiam integração."
+          "gap": "TEST OPTION/M1 coordinator implemented with opt-in, durable dispatch, exact acceptance and fixed schedule; final public native homologation in progress."
         },
         {
           "environment": "TEST",
@@ -4843,7 +5586,15 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "TEST OPTION/M1 coordinator implemented with opt-in, durable dispatch, exact acceptance and fixed schedule; final public native homologation in progress.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "orders.get",
@@ -4851,13 +5602,13 @@
         "gap-order-lookup",
         "http-orders-history"
       ],
-      "gap": "Histórico correlacionado não comprova lookup individual.",
+      "gap": "Exact-ID lookup on bounded history; absence remains inconclusive, no invented endpoint.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "gap",
-          "gap": "Histórico correlacionado não comprova lookup individual."
+          "gap": "Exact-ID lookup on bounded history; absence remains inconclusive, no invented endpoint."
         },
         {
           "environment": "TEST",
@@ -4889,7 +5640,15 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Exact-ID lookup on bounded history; absence remains inconclusive, no invented endpoint.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "orders.wait_result",
@@ -4897,13 +5656,13 @@
         "event-single-user-order",
         "order-scheduling"
       ],
-      "gap": "PENDING/OPEN/WIN/LOSE M1 observados; demais resultados e perdas pendentes.",
+      "gap": "Exact events/history integrated with durable terminal snapshot; bounded polling and no terminal regression after cache eviction/restart.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "PENDING/OPEN/WIN/LOSE M1 observados; demais resultados e perdas pendentes."
+          "gap": "Exact events/history integrated with durable terminal snapshot; bounded polling and no terminal regression after cache eviction/restart."
         },
         {
           "environment": "TEST",
@@ -4935,7 +5694,15 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Exact events/history integrated with durable terminal snapshot; bounded polling and no terminal regression after cache eviction/restart.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     },
     {
       "method": "orders.history",
@@ -4943,13 +5710,13 @@
         "http-orders-history",
         "http-history-filters"
       ],
-      "gap": "Array/filtros parciais; paginação e legados pendentes.",
+      "gap": "Native service returned bounded TEST history with safe projection; complete account history not proven.",
       "dimensions": [
         {
           "environment": "TEST",
           "mode": "OPTION",
           "status": "partial",
-          "gap": "Array/filtros parciais; paginação e legados pendentes."
+          "gap": "Native service returned bounded TEST history with safe projection; complete account history not proven."
         },
         {
           "environment": "TEST",
@@ -4981,18 +5748,356 @@
           "status": "gap",
           "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
         }
-      ]
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Native service returned bounded TEST history with safe projection; complete account history not proven.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
+    },
+    {
+      "method": "client.readiness",
+      "contract_ids": [
+        "native-order-readiness",
+        "connection-lifecycle"
+      ],
+      "gap": "Immutable snapshot distinguishes native TEST authorization from proof_available; no fabricated proof. Orders require all execution prerequisites.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Immutable snapshot distinguishes native TEST authorization from proof_available; no fabricated proof. Orders require all execution prerequisites."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Immutable snapshot distinguishes native TEST authorization from proof_available; no fabricated proof. Orders require all execution prerequisites.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
+    },
+    {
+      "method": "auth.restore",
+      "contract_ids": [
+        "http-auth-login",
+        "http-accounts-list",
+        "http-profile",
+        "gap-auth-logout"
+      ],
+      "gap": "Native protected session restoration succeeded across distinct Python processes without child credentials; natural renewal not observed.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Native protected session restoration succeeded across distinct Python processes without child credentials; natural renewal not observed."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Native protected session restoration succeeded across distinct Python processes without child credentials; natural renewal not observed.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
+    },
+    {
+      "method": "auth.authenticate",
+      "contract_ids": [
+        "http-auth-login",
+        "http-accounts-list",
+        "http-profile",
+        "gap-auth-logout"
+      ],
+      "gap": "Native login and protected restore succeeded; real challenge and natural expiry variants pending.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Native login and protected restore succeeded; real challenge and natural expiry variants pending."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Native login and protected restore succeeded; real challenge and natural expiry variants pending.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
+    },
+    {
+      "method": "auth.invalidate_local",
+      "contract_ids": [
+        "http-auth-login",
+        "http-accounts-list",
+        "http-profile",
+        "gap-auth-logout"
+      ],
+      "gap": "Local auth invalidation preserves journal; no remote revocation claim.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Local auth invalidation preserves journal; no remote revocation claim."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Local auth invalidation preserves journal; no remote revocation claim.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
+    },
+    {
+      "method": "orders.reconcile",
+      "contract_ids": [
+        "gap-order-lookup",
+        "http-orders-history"
+      ],
+      "gap": "Exact IDs classify confirmed/inconclusive; journal recovery never republishes ambiguous attempts. Authoritative rejection remains unobserved.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Exact IDs classify confirmed/inconclusive; journal recovery never republishes ambiguous attempts. Authoritative rejection remains unobserved."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Exact IDs classify confirmed/inconclusive; journal recovery never republishes ambiguous attempts. Authoritative rejection remains unobserved.",
+        "TEST/OPTION/M5": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/OPTION/M15": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_DURATION": "Outside this change execution scope; no operational native support demonstrated.",
+        "TEST/RETRACTION_ENDTIME": "Outside this change execution scope; no operational native support demonstrated.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
+    },
+    {
+      "method": "orders.diagnostics",
+      "contract_ids": [
+        "native-order-readiness",
+        "connection-lifecycle"
+      ],
+      "gap": "Immutable counters and latest elapsed milliseconds only, without private identities; no percentile claim.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Immutable counters and latest elapsed milliseconds only, without private identities; no percentile claim."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ],
+      "scoped_gaps": {
+        "TEST/OPTION/M1": "Immutable counters and latest elapsed milliseconds only, without private identities; no percentile claim.",
+        "REAL": "Outside this change execution scope; no operational native support demonstrated."
+      }
     }
   ],
   "open_questions": [
     {
       "id": "q-native-auth",
-      "question": "Login independente do navegador, expiração, erros e desafios 2FA/CAPTCHA não foram validados.",
+      "question": "Native SDK login and TEST account/balance queries observed; natural expiry, protected restart and real challenges pending.",
       "affected_ids": [
         "http-auth-login"
       ],
       "resolution_criterion": "Fluxo nativo suportado documentado e leitura autorizada de sucesso/erros, sem extrair segredos nem contornar desafios.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-http-errors",
@@ -5012,7 +6117,15 @@
         "http-balance"
       ],
       "resolution_criterion": "Captura sanitizada de fluxos autorizados de leitura e documentação das respostas/erros; não provocar bloqueios por repetição.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-account-isolation",
@@ -5043,17 +6156,33 @@
         "market-context-switches"
       ],
       "resolution_criterion": "Evidenciar correlação/isolamento, limpeza e rejeição de geração anterior em cenários autorizados de leitura.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-asset-inventory",
-      "question": "A resposta teve 37 ativos, mas somente nove elegíveis e BTCUSDT foram preservados individualmente.",
+      "question": "Nova fotografia TEST retém os 37 ativos; turnover, atualização e semântica de configurações desconhecidas ainda exigem validação nativa.",
       "affected_ids": [
         "http-assets",
         "asset-eligibility"
       ],
       "resolution_criterion": "Nova consulta de leitura sanitizada pode completar os demais27 e todos os configModes sem inferir os símbolos ausentes.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-candle-bounds",
@@ -5062,21 +6191,37 @@
         "http-candles"
       ],
       "resolution_criterion": "Consultas autorizadas de leitura com intervalos sobrepostos e limites documentam unidades, bordas e paginação.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-history-pagination",
-      "question": "Histórico completo, filtros e paginação não foram comprovados; clientOrderId pode faltar em legados.",
+      "question": "Two native pages observed with explicit filters; complete history and partial-result absence cannot be proven.",
       "affected_ids": [
         "http-orders-history",
         "http-history-filters"
       ],
       "resolution_criterion": "Comparar páginas/filtros por conta e versões de registros em consultas de leitura sanitizadas.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-order-lookup",
-      "question": "Consulta individual de ordem e reconciliação por ID/clientOrderId não têm contrato comprovado.",
+      "question": "Bounded exact-ID history lookup implemented offline; coverage of legacy/partial native history remains limited.",
       "affected_ids": [
         "http-orders-history",
         "http-order-composition",
@@ -5084,7 +6229,10 @@
         "native-order-readiness"
       ],
       "resolution_criterion": "Identificar mecanismo remoto suportado por evidência de leitura; não inventar GET /orders/{id}.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1"
+      ]
     },
     {
       "id": "q-logout",
@@ -5093,21 +6241,37 @@
         "gap-auth-logout"
       ],
       "resolution_criterion": "Identificar eventual contrato suportado e seus efeitos em fluxo autorizado; não presumir endpoint de logout.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-balance-query",
-      "question": "Necessidade e esquema de /bank/balanceComplete para accounts.balance não foram confirmados.",
+      "question": "Native TEST defaultCoinBalance used by accounts.balance; auxiliary /bank/balanceComplete remains unverified.",
       "affected_ids": [
         "http-balance",
         "event-user-balance"
       ],
       "resolution_criterion": "Evidenciar resposta sanitizada por conta e relação com user_balance, sem persistir valores privados.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-sockjs",
-      "question": "/info, transporte negociado, fallbacks e parâmetros SockJS não foram retidos.",
+      "question": "Native /ws/info and WebSocket/STOMP handshake observed without cookies; fallback transports and long sessions unverified.",
       "affected_ids": [
         "stomp-graph-subscribe",
         "stomp-graph-message",
@@ -5131,11 +6295,19 @@
         "connection-lifecycle"
       ],
       "resolution_criterion": "Coleta somente de leitura registra caminhos parametrizados e nomes de parâmetros; credenciais, IDs originais e URLs autenticados removidos.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-heartbeat",
-      "question": "Valores negociados de heart-beat não foram retidos; constantes públicas 1s e 5s pertencem a clientes distintos.",
+      "question": "Native CONNECTED negotiated 5000/5000; silent-loss/clock behavior tested offline, 60-minute native observation pending.",
       "affected_ids": [
         "stomp-graph-subscribe",
         "stomp-graph-message",
@@ -5161,7 +6333,15 @@
         "client-heartbeat-variants"
       ],
       "resolution_criterion": "Retenção segura dos valores não sensíveis CONNECT/CONNECTED e identificação do caminho ativo, sem tratá-los como garantia universal.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-stream-semantics",
@@ -5185,7 +6365,15 @@
         "market-context-switches"
       ],
       "resolution_criterion": "Capturas de leitura correlacionadas documentam envelopes e semântica por canal sem usar book como confirmação de execução.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-book-event-channel",
@@ -5194,11 +6382,19 @@
         "event-book"
       ],
       "resolution_criterion": "Captura sanitizada de leitura associa book ao destino/envelope efetivos; não deduzir canal só pelo nome do evento.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-resume",
-      "question": "Fluxo resume-ready, nonce/receipt, timeout, stale events e restauração parcial não foram exercitados.",
+      "question": "Native receipt and exact resume nonce echo observed; offline recovery tested, full native recovery session pending.",
       "affected_ids": [
         "stomp-resume-ready-subscribe",
         "stomp-resume-ready-send",
@@ -5209,11 +6405,19 @@
         "connection-lifecycle"
       ],
       "resolution_criterion": "Fluxo suportado de leitura demonstra probe, correlação por aliases, timeout, limpeza e rejeição de eventos atrasados.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-interaction-proof",
-      "question": "Aquisição suportada de interactionProof para SDK nativo e exigências do servidor não estão resolvidas.",
+      "question": "One native TEST/OPTION/M1 order without interactionProof was accepted with exact history/schedule correlation. Official support, stability and applicability beyond that sample remain unverified.",
       "affected_ids": [
         "http-orders-rest-place",
         "stomp-execute-subscribe",
@@ -5221,8 +6425,11 @@
         "stomp-execute-message",
         "native-order-readiness"
       ],
-      "resolution_criterion": "Mecanismo oficialmente suportado ou evidenciado para cliente nativo; nunca fabricar prova, interação confiável ou bypass.",
-      "blocks_readiness": true
+      "resolution_criterion": "Retain exact native TEST evidence and limitations; revalidate changed contracts without manufacturing telemetry or extracting browser proof. Official support is a separate question.",
+      "blocks_readiness": false,
+      "scopes": [
+        "TEST/OPTION/M1"
+      ]
     },
     {
       "id": "q-ambiguous-order",
@@ -5240,11 +6447,14 @@
         "order-scheduling"
       ],
       "resolution_criterion": "Mecanismo suportado de consulta reconcilia publicação sem resposta conclusiva; não repetir automaticamente ordens.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1"
+      ]
     },
     {
       "id": "q-order-variants",
-      "question": "REAL, retrações, doji, demais resultados e execução M5/M15 não têm evidência operacional.",
+      "question": "REAL, retrações e execução OPTION/M5/M15 não têm evidência operacional; fora do recorte TEST/OPTION/M1.",
       "affected_ids": [
         "http-orders-rest-place",
         "http-orders-rest-cancel",
@@ -5258,7 +6468,14 @@
         "order-scheduling"
       ],
       "resolution_criterion": "Evidência específica de cada ambiente/modalidade/timeframe por investigação separada autorizada; sem ampliar estes três testes.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-server-amount",
@@ -5267,7 +6484,10 @@
         "ui-investment"
       ],
       "resolution_criterion": "Contrato suportado ou evidência wire autorizada da validação monetária; manter Decimal e não deduzir precisão de outros campos.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1"
+      ]
     },
     {
       "id": "q-server-window",
@@ -5277,7 +6497,10 @@
         "order-scheduling"
       ],
       "resolution_criterion": "Contrato suportado ou evidência autorizada específica; nenhum pedido foi enviado no intervalo e não se deduz rejeição do servidor.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1"
+      ]
     },
     {
       "id": "q-rest-order",
@@ -5287,7 +6510,15 @@
         "http-orders-rest-cancel"
       ],
       "resolution_criterion": "Evidência específica identifica caminho suportado e ativo; não promover descoberta do bundle a suporte do servidor.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-profile",
@@ -5296,7 +6527,15 @@
         "http-profile"
       ],
       "resolution_criterion": "Captura de leitura que preserve somente nomes/tipos necessários, sem valores pessoais.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-favorites",
@@ -5305,7 +6544,15 @@
         "http-favorites"
       ],
       "resolution_criterion": "Captura sanitizada de leitura documenta estrutura das preferências sem confundir elegibilidade.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
     },
     {
       "id": "q-parameters",
@@ -5314,7 +6561,28 @@
         "http-parameters"
       ],
       "resolution_criterion": "Projeção de leitura com campos necessários; não substituir configModes por parâmetros gerais.",
-      "blocks_readiness": true
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1",
+        "TEST/OPTION/M5",
+        "TEST/OPTION/M15",
+        "TEST/RETRACTION_DURATION",
+        "TEST/RETRACTION_ENDTIME",
+        "REAL"
+      ]
+    },
+    {
+      "id": "q-test-option-m1-results",
+      "question": "TEST/OPTION/M1: doji, demais terminais e erros autoritativos ainda não observados.",
+      "affected_ids": [
+        "native-order-readiness",
+        "stomp-execute-message"
+      ],
+      "resolution_criterion": "Evidence autoritativa no recorte; sem force resultados.",
+      "blocks_readiness": true,
+      "scopes": [
+        "TEST/OPTION/M1"
+      ]
     }
   ],
   "adjacent_features": [
