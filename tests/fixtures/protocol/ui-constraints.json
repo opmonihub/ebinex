@@ -1,0 +1,579 @@
+{
+  "scenario": "Filtro de texto decimal e cinco ciclos de bloqueio/liberação OPTION/M1.",
+  "source_ids": [
+    "capture-ui",
+    "source-main",
+    "source-room"
+  ],
+  "collected_at": "2026-11-14T01:49:23.895Z",
+  "collected_at_precision": "millisecond",
+  "provenance": "observed-ui",
+  "transformations": [
+    "Projeção documental sanitizada a partir das observações preservadas no design e na memória da sessão; não é frame bruto.",
+    "IDs originais substituídos por aliases estáveis por coleta; valores privados, headers sensíveis e prova removidos.",
+    "Campos ausentes não foram reconstruídos; tipos e horários retidos quando disponíveis."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "evidence_label": "observed UI projection",
+    "context": {
+      "environment": "TEST",
+      "generation": 1,
+      "mode": "OPTION",
+      "symbol": "IDXUSDT",
+      "timeframe": "M1",
+      "amount": "1",
+      "chart": "ready",
+      "orderChannelReady": true,
+      "phase": "HEALTHY"
+    },
+    "decimal_input_attempts": [
+      {
+        "input": "1.5",
+        "previous": "1",
+        "retained": "1"
+      },
+      {
+        "input": "2.5",
+        "previous": "2",
+        "retained": "2"
+      },
+      {
+        "input": "1,5",
+        "previous": "2",
+        "retained": "2"
+      },
+      {
+        "input": "2.0",
+        "previous": "1",
+        "retained": "1"
+      }
+    ],
+    "decimal_SEND_count": 0,
+    "server_fractional_error": "not observed",
+    "windowBoundaries": [
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:44:41.020Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 19,
+        "display": "00:19",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620680507,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:44:54.725Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 5,
+        "display": "00:05",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620694503.3,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:44:55.726Z",
+        "buttons": [
+          {
+            "disabled": true,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": true,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 4,
+        "display": "00:04",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": true,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620695503.3,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:44:59.725Z",
+        "buttons": [
+          {
+            "disabled": true,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": true,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 0,
+        "display": "00:00",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": true,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620699502.9,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:45:00.725Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 59,
+        "display": "00:59",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620700503.3,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:45:54.725Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 5,
+        "display": "00:05",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620754503.6,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:45:55.722Z",
+        "buttons": [
+          {
+            "disabled": true,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": true,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 4,
+        "display": "00:04",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": true,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620755502.9,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:45:59.724Z",
+        "buttons": [
+          {
+            "disabled": true,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": true,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 0,
+        "display": "00:00",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": true,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620759517.3,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:46:00.725Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 59,
+        "display": "00:59",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620760504.1,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:46:54.721Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 5,
+        "display": "00:05",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620814514.2,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:46:55.735Z",
+        "buttons": [
+          {
+            "disabled": true,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": true,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 4,
+        "display": "00:04",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": true,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620815512.5,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:46:59.721Z",
+        "buttons": [
+          {
+            "disabled": true,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": true,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 0,
+        "display": "00:00",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": true,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620819512.5,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:47:00.755Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 59,
+        "display": "00:59",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620820512.8,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:47:54.733Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 5,
+        "display": "00:05",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620874511.9,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:47:55.732Z",
+        "buttons": [
+          {
+            "disabled": true,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": true,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 4,
+        "display": "00:04",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": true,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620875510,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:47:59.733Z",
+        "buttons": [
+          {
+            "disabled": true,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": true,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 0,
+        "display": "00:00",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": true,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620879502.9,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:48:00.721Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 59,
+        "display": "00:59",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620880507.9,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:48:54.732Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 5,
+        "display": "00:05",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620934511.6,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:48:55.722Z",
+        "buttons": [
+          {
+            "disabled": true,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": true,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 4,
+        "display": "00:04",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": true,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620935511.7,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:48:59.729Z",
+        "buttons": [
+          {
+            "disabled": true,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": true,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 0,
+        "display": "00:00",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": true,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620939511.5,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      },
+      {
+        "amount": "1",
+        "at": "2026-11-14T01:49:00.790Z",
+        "buttons": [
+          {
+            "disabled": false,
+            "label": "COMPRAR"
+          },
+          {
+            "disabled": false,
+            "label": "VENDER"
+          }
+        ],
+        "chart": "ready",
+        "count": 59,
+        "display": "00:59",
+        "environment": "TEST",
+        "generation": 1,
+        "locked": false,
+        "phase": "HEALTHY",
+        "serverNowMs": 1794620940594.1,
+        "symbol": "IDXUSDT",
+        "timeframe": "M1"
+      }
+    ],
+    "sampling_interval_ms": 50,
+    "site_clock_update": "approximately1s",
+    "window_source_reference": {
+      "evidence_label": "source-reference",
+      "source": "source-main bI",
+      "clock": "getLastServerTime",
+      "visible_clock": "getDisplayServerTime",
+      "threshold_ms": 5000,
+      "formula": "(floor(synchronizedTime/T)+1)*T-synchronizedTime <= 5000"
+    },
+    "live_cycles": 5,
+    "inside_block_SEND_count": 0,
+    "M5_M15": "source-only temporal threshold; not exercised live",
+    "server_rejection": "unknown; no submitted request inside UI block",
+    "inference": {
+      "evidence_label": "inference",
+      "statement": "Integer UI restriction does not establish server fractional precision or other monetary field precision; Decimal remains SDK model."
+    }
+  }
+}

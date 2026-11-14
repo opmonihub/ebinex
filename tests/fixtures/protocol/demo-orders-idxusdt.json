@@ -1,0 +1,233 @@
+{
+  "scenario": "Duas novas ordens TEST/OPTION/M1 IDXUSDT: BEAR1 LOSE e BULL1 WIN.",
+  "source_ids": [
+    "capture-boundary-orders"
+  ],
+  "collected_at": "2026-11-14T01:49:52.801Z",
+  "collected_at_precision": "millisecond",
+  "provenance": "observed-traffic",
+  "transformations": [
+    "Projeção documental sanitizada a partir das observações preservadas no design e na memória da sessão; não é frame bruto.",
+    "IDs originais substituídos por aliases estáveis por coleta; valores privados, headers sensíveis e prova removidos.",
+    "Campos ausentes não foram reconstruídos; tipos e horários retidos quando disponíveis."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "beforeSecond": {
+      "amount": "1",
+      "at": "2026-11-14T01:47:49.754Z",
+      "chart": "ready",
+      "count": 10,
+      "environment": "TEST",
+      "generation": 1,
+      "locked": false,
+      "mode": "OPTION",
+      "orderChannelReady": true,
+      "phase": "HEALTHY",
+      "serverNow": 1794620869566.5,
+      "stable": true,
+      "symbol": "IDXUSDT",
+      "timeframe": "M1"
+    },
+    "collectedAt": "2026-11-14T01:49:23.895Z",
+    "context": {
+      "chart": "ready",
+      "environment": "TEST",
+      "phase": "HEALTHY"
+    },
+    "orders": [
+      {
+        "at": "2026-11-14T01:46:04.756Z",
+        "candleEndTime": 1794620880000,
+        "clientOrderId": "client-order-demo-boundary-sell-2",
+        "command": "SEND",
+        "destination": "/user/topic/execute",
+        "direction": "BEAR",
+        "environment": "TEST",
+        "invest": "1",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "at": "2026-11-14T01:46:04.868Z",
+        "candleEndTime": "2026-11-14T01:48:00.000+00:00",
+        "candleStartTime": "2026-11-14T01:47:00.000+00:00",
+        "clientOrderId": "client-order-demo-boundary-sell-2",
+        "command": "MESSAGE",
+        "createdAtBrokerTime": "2026-11-14T01:46:04.701+00:00",
+        "destination": "/user/topic/execute",
+        "direction": "BEAR",
+        "environment": "TEST",
+        "id": "order-demo-boundary-sell-2",
+        "invest": 1,
+        "status": "PENDING",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "at": "2026-11-14T01:46:04.932Z",
+        "candleEndTime": 1794620880000,
+        "candleStartTime": 1794620820000,
+        "clientOrderId": "client-order-demo-boundary-sell-2",
+        "command": "MESSAGE",
+        "createdAtBrokerTime": 1794620764701,
+        "destination": "/user/topic/TEST",
+        "direction": "BEAR",
+        "environment": "TEST",
+        "id": "order-demo-boundary-sell-2",
+        "invest": 1,
+        "status": "PENDING",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "at": "2026-11-14T01:47:00.598Z",
+        "candleEndTime": 1794620880000,
+        "candleStartTime": 1794620820000,
+        "clientOrderId": "client-order-demo-boundary-sell-2",
+        "command": "MESSAGE",
+        "createdAtBrokerTime": 1794620764701,
+        "destination": "/user/topic/TEST",
+        "direction": "BEAR",
+        "environment": "TEST",
+        "id": "order-demo-boundary-sell-2",
+        "invest": 1,
+        "status": "OPEN",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "at": "2026-11-14T01:47:49.856Z",
+        "candleEndTime": 1794620940000,
+        "clientOrderId": "client-order-demo-boundary-buy-3",
+        "command": "SEND",
+        "destination": "/user/topic/execute",
+        "direction": "BULL",
+        "environment": "TEST",
+        "invest": "1",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "at": "2026-11-14T01:47:49.966Z",
+        "candleEndTime": "2026-11-14T01:49:00.000+00:00",
+        "candleStartTime": "2026-11-14T01:48:00.000+00:00",
+        "clientOrderId": "client-order-demo-boundary-buy-3",
+        "command": "MESSAGE",
+        "createdAtBrokerTime": "2026-11-14T01:47:49.800+00:00",
+        "destination": "/user/topic/execute",
+        "direction": "BULL",
+        "environment": "TEST",
+        "id": "order-demo-boundary-buy-3",
+        "invest": 1,
+        "status": "PENDING",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "at": "2026-11-14T01:47:50.060Z",
+        "candleEndTime": 1794620940000,
+        "candleStartTime": 1794620880000,
+        "clientOrderId": "client-order-demo-boundary-buy-3",
+        "command": "MESSAGE",
+        "createdAtBrokerTime": 1794620869800,
+        "destination": "/user/topic/TEST",
+        "direction": "BULL",
+        "environment": "TEST",
+        "id": "order-demo-boundary-buy-3",
+        "invest": 1,
+        "status": "PENDING",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "at": "2026-11-14T01:48:00.551Z",
+        "candleEndTime": 1794620880000,
+        "candleStartTime": 1794620820000,
+        "clientOrderId": "client-order-demo-boundary-sell-2",
+        "command": "MESSAGE",
+        "createdAtBrokerTime": 1794620764701,
+        "destination": "/user/topic/TEST",
+        "direction": "BEAR",
+        "environment": "TEST",
+        "id": "order-demo-boundary-sell-2",
+        "invest": 1,
+        "status": "LOSE",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "at": "2026-11-14T01:48:00.871Z",
+        "candleEndTime": 1794620940000,
+        "candleStartTime": 1794620880000,
+        "clientOrderId": "client-order-demo-boundary-buy-3",
+        "command": "MESSAGE",
+        "createdAtBrokerTime": 1794620869800,
+        "destination": "/user/topic/TEST",
+        "direction": "BULL",
+        "environment": "TEST",
+        "id": "order-demo-boundary-buy-3",
+        "invest": 1,
+        "status": "OPEN",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "at": "2026-11-14T01:49:00.500Z",
+        "candleEndTime": 1794620940000,
+        "candleStartTime": 1794620880000,
+        "clientOrderId": "client-order-demo-boundary-buy-3",
+        "command": "MESSAGE",
+        "createdAtBrokerTime": 1794620869800,
+        "destination": "/user/topic/TEST",
+        "direction": "BULL",
+        "environment": "TEST",
+        "id": "order-demo-boundary-buy-3",
+        "invest": 1,
+        "status": "WIN",
+        "symbol": "IDXUSDT"
+      }
+    ],
+    "sends": {
+      "REAL": 0,
+      "TEST": 2
+    },
+    "evidence_label": "observed projection",
+    "alias_namespace": "demo-boundary",
+    "mode": "OPTION",
+    "timeframe": "M1",
+    "account": "account-demo-boundary-a",
+    "generation": 1,
+    "history": [
+      {
+        "alias": "demo-buy-3",
+        "candleEndTime": "2026-11-14T01:49:00.000+00:00",
+        "candleStartTime": "2026-11-14T01:48:00.000+00:00",
+        "createdAtBrokerTime": "2026-11-14T01:47:49.800+00:00",
+        "direction": "BULL",
+        "hasClientOrderId": true,
+        "invest": 1,
+        "status": "WIN",
+        "symbol": "IDXUSDT"
+      },
+      {
+        "alias": "demo-sell-2",
+        "candleEndTime": "2026-11-14T01:48:00.000+00:00",
+        "candleStartTime": "2026-11-14T01:47:00.000+00:00",
+        "createdAtBrokerTime": "2026-11-14T01:46:04.701+00:00",
+        "direction": "BEAR",
+        "hasClientOrderId": true,
+        "invest": 1,
+        "status": "LOSE",
+        "symbol": "IDXUSDT"
+      }
+    ],
+    "history_match_method": "createdAtBrokerTime + symbol + direction; hasClientOrderId true, original value not retained for direct comparison",
+    "scheduled_wait_seconds": {
+      "demo-sell-2": "55.299",
+      "demo-buy-3": "10.200"
+    },
+    "interactionProof": "[REDACTED]",
+    "click_interruption": "First attempted sell click intercepted by cookie banner; no SEND; normal UI close then one sell SEND. No ambiguous retry.",
+    "server_boundary_test": false,
+    "clocks": "at = local capture arrival in UTC; broker target fields retain channel wire representation. UTC2026-11-14 equals local2026-11-13UTC-03.",
+    "cleanup": {
+      "observersRemoved": true,
+      "temporary_chrome_closed": true,
+      "final_environment": "TEST",
+      "final_phase": "HEALTHY",
+      "all_orders_terminal": true
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "scenario": "Contexto de conta e diagnóstico comparativo do gráfico nos navegadores.",
+  "source_ids": [
+    "capture-context"
+  ],
+  "collected_at": "2026-11-13T00:00:00-03:00",
+  "collected_at_precision": "day",
+  "provenance": "observed-ui",
+  "transformations": [
+    "Projeção documental sanitizada a partir das observações preservadas no design e na memória da sessão; não é frame bruto.",
+    "IDs originais substituídos por aliases estáveis por coleta; valores privados, headers sensíveis e prova removidos.",
+    "Campos ausentes não foram reconstruídos; tipos e horários retidos quando disponíveis."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "evidence_label": "observed UI documentary summary",
+    "browser_comparison": {
+      "evidence_label": "observed UI documentary summary",
+      "source_id": "capture-context",
+      "Paseo": {
+        "transportConnected": true,
+        "orderChannelReady": true,
+        "chartReady": false,
+        "chartLoadState": "loading",
+        "iframe": "Financial Chart empty; no widget"
+      },
+      "Chrome": {
+        "chartReady": true,
+        "phase": "HEALTHY"
+      },
+      "Brave": "No debugging connection; no session copied."
+    },
+    "account_context": {
+      "initial_active": "REAL",
+      "explicit_selected": "TEST",
+      "generation_before": 0,
+      "generation_after": 1,
+      "selection_endpoint": "not evidenced"
+    },
+    "date_precision": "day: timestamp is documentary local-date anchor, not exact capture time"
+  }
+}

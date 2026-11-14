@@ -1,0 +1,5458 @@
+{
+  "sources": [
+    {
+      "id": "source-main",
+      "locator": "https://app.ebinex.com/assets/index-CSzZS2o4.js",
+      "collected_at": "2026-11-13T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Leitura programática browser_evaluate; referências resumidas em openspec/changes/catalog-ebinex-protocol/design.md seções 3–6.1; precisão de data apenas.",
+      "client_version": "index-CSzZS2o4.js",
+      "content_hash": "4cf1311e6d4074ab55181a7c179c0d6d991dc4a600b5eac9f3e44f1d354ab1f8",
+      "kind": "public-client",
+      "scope": "source-only",
+      "fixture_path": "tests/fixtures/protocol/client-source-reference.json",
+      "environments": [],
+      "modes": []
+    },
+    {
+      "id": "source-provider",
+      "locator": "https://app.ebinex.com/assets/TraderoomProviders-Dg8YOCP8.js",
+      "collected_at": "2026-11-13T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Leitura programática browser_evaluate; provider da sala resumido em openspec/changes/catalog-ebinex-protocol/design.md seções 5–6.",
+      "client_version": "TraderoomProviders-Dg8YOCP8.js",
+      "content_hash": "811558b3f1d8107e37347f2e65fb9929821e846d5f7bcb71073ac12852ddd5c7",
+      "kind": "public-client",
+      "scope": "source-only",
+      "fixture_path": "tests/fixtures/protocol/client-source-reference.json",
+      "environments": [],
+      "modes": []
+    },
+    {
+      "id": "source-room",
+      "locator": "https://app.ebinex.com/assets/TraderoomPage-DDq1Srcy.js",
+      "collected_at": "2026-11-13T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Leitura programática de fonte pública; openspec/changes/catalog-ebinex-protocol/design.md seções 3 e 6.1; hash e hora exata não retidos.",
+      "client_version": "TraderoomPage-DDq1Srcy.js",
+      "content_hash": null,
+      "kind": "public-client",
+      "scope": "source-only",
+      "fixture_path": "tests/fixtures/protocol/client-source-reference.json",
+      "environments": [],
+      "modes": []
+    },
+    {
+      "id": "source-orchestrator",
+      "locator": "https://app.ebinex.com/assets/orderOrchestrator-CQ85QlzK.js",
+      "collected_at": "2026-11-13T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Leitura programática de fonte pública; openspec/changes/catalog-ebinex-protocol/design.md seções 5–6; hash e hora exata não retidos.",
+      "client_version": "orderOrchestrator-CQ85QlzK.js",
+      "content_hash": null,
+      "kind": "public-client",
+      "scope": "source-only",
+      "fixture_path": "tests/fixtures/protocol/client-source-reference.json",
+      "environments": [],
+      "modes": []
+    },
+    {
+      "id": "source-processing",
+      "locator": "https://app.ebinex.com/assets/orderProcessingService-bMo3zcUp.js",
+      "collected_at": "2026-11-13T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Leitura programática de fonte pública; openspec/changes/catalog-ebinex-protocol/design.md seções 5–6; hash e hora exata não retidos.",
+      "client_version": "orderProcessingService-bMo3zcUp.js",
+      "content_hash": null,
+      "kind": "public-client",
+      "scope": "source-only",
+      "fixture_path": "tests/fixtures/protocol/client-source-reference.json",
+      "environments": [],
+      "modes": []
+    },
+    {
+      "id": "capture-http",
+      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#3-catálogo-inicial-http",
+      "collected_at": "2026-11-13T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "DevTools e observador HTTP temporário; inventário documental combinado de consultas da mesma data, não HAR. Data âncora normalizada, não hora exata; instantes preservados estão em cada linha.",
+      "client_version": "index-CSzZS2o4.js",
+      "content_hash": "4cf1311e6d4074ab55181a7c179c0d6d991dc4a600b5eac9f3e44f1d354ab1f8",
+      "kind": "observed-traffic",
+      "scope": "browser-read-only",
+      "fixture_path": "tests/fixtures/protocol/http-inventory.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": []
+    },
+    {
+      "id": "capture-assets",
+      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#4-listagem-de-ativos-e-elegibilidade",
+      "collected_at": "2026-11-13T22:19:41.260-03:00",
+      "collected_at_precision": "millisecond",
+      "collection_method": "GET /orders/availableSymbols em TEST; somente contagem e projeção parcial retidas.",
+      "client_version": "index-CSzZS2o4.js",
+      "content_hash": "4cf1311e6d4074ab55181a7c179c0d6d991dc4a600b5eac9f3e44f1d354ab1f8",
+      "kind": "observed-traffic",
+      "scope": "browser-read-only",
+      "fixture_path": "tests/fixtures/protocol/assets-snapshot.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ]
+    },
+    {
+      "id": "capture-realtime",
+      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#5-catálogo-inicial-sockjsstomp-e-eventos",
+      "collected_at": "2026-11-13T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Observador STOMP temporário no Chrome/agent-browser; nomes de headers e destinos normalizados. Referência combina amostras com instantes exatos e resumo das trocas cuja hora individual não foi retida; data âncora normalizada.",
+      "client_version": "TraderoomProviders-Dg8YOCP8.js",
+      "content_hash": "811558b3f1d8107e37347f2e65fb9929821e846d5f7bcb71073ac12852ddd5c7",
+      "kind": "observed-traffic",
+      "scope": "browser-demo",
+      "fixture_path": "tests/fixtures/protocol/realtime-projection.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-demo-one",
+      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#6-comportamento-da-ordem-demo-e-recuperação",
+      "collected_at": "2026-11-14T01:24:26.515Z",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Clique manual normal autorizado em TEST e observador STOMP; ordem BTCUSDX; histórico correlacionado por clientOrderId.",
+      "client_version": "TraderoomPage-DDq1Srcy.js",
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "browser-demo",
+      "fixture_path": "tests/fixtures/protocol/demo-order-btcusdx.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-reconnect",
+      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#6-comportamento-da-ordem-demo-e-recuperação",
+      "collected_at": "2026-11-14T01:28:00.947Z",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Fechamento limpo somente do socket observado após liquidação; observador de CONNECT/CONNECTED e inscrições.",
+      "client_version": "TraderoomProviders-Dg8YOCP8.js",
+      "content_hash": "811558b3f1d8107e37347f2e65fb9929821e846d5f7bcb71073ac12852ddd5c7",
+      "kind": "observed-traffic",
+      "scope": "browser-demo",
+      "fixture_path": "tests/fixtures/protocol/connection-lifecycle.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-boundary-orders",
+      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#61-valores-janela-de-entrada-e-agendamento-por-vela",
+      "collected_at": "2026-11-14T01:49:52.801Z",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Dois cliques normais autorizados em TEST; projeção STOMP e conferência de histórico; coleta encerrada e observadores removidos.",
+      "client_version": "TraderoomPage-DDq1Srcy.js",
+      "content_hash": null,
+      "kind": "observed-traffic",
+      "scope": "browser-demo",
+      "fixture_path": "tests/fixtures/protocol/demo-orders-idxusdt.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-ui",
+      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#61-valores-janela-de-entrada-e-agendamento-por-vela",
+      "collected_at": "2026-11-14T01:49:23.895Z",
+      "collected_at_precision": "millisecond",
+      "collection_method": "Chrome/agent-browser; amostragem UI a cada 50ms e leitura estruturada do estado do site, com atualização do relógio próxima de 1s.",
+      "client_version": "index-CSzZS2o4.js",
+      "content_hash": null,
+      "kind": "observed-ui",
+      "scope": "browser-demo",
+      "fixture_path": "tests/fixtures/protocol/ui-constraints.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": [
+        "OPTION"
+      ]
+    },
+    {
+      "id": "capture-context",
+      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#context",
+      "collected_at": "2026-11-13T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Comparação do iframe Financial Chart no Paseo com Chrome; seleção explícita TEST e geração 0→1; instante exato não retido.",
+      "client_version": "TraderoomProviders-Dg8YOCP8.js",
+      "content_hash": null,
+      "kind": "observed-ui",
+      "scope": "browser-demo",
+      "fixture_path": "tests/fixtures/protocol/connection-context.json",
+      "environments": [
+        "TEST"
+      ],
+      "modes": []
+    },
+    {
+      "id": "catalog-inference",
+      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#8-validação-e-prontidão",
+      "collected_at": "2026-11-13T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Inferências limitadas e critérios de segurança derivados dos fatos documentados; data do levantamento, sem novo tráfego.",
+      "client_version": null,
+      "content_hash": null,
+      "kind": "inference",
+      "scope": "offline",
+      "fixture_path": null,
+      "environments": [],
+      "modes": []
+    },
+    {
+      "id": "catalog-gaps",
+      "locator": "openspec/changes/catalog-ebinex-protocol/design.md#open-questions",
+      "collected_at": "2026-11-13T00:00:00-03:00",
+      "collected_at_precision": "day",
+      "collection_method": "Registro das lacunas documentadas; data do levantamento, nenhuma captura adicional executada.",
+      "client_version": null,
+      "content_hash": null,
+      "kind": "unknown",
+      "scope": "offline",
+      "fixture_path": null,
+      "environments": [],
+      "modes": []
+    }
+  ],
+  "http_contracts": [
+    {
+      "id": "http-auth-login",
+      "purpose": "Autenticação: contrato wire referenciado e sucesso/rejeição observados somente pela interface.",
+      "account_scope": "unknown",
+      "modes": [],
+      "assertions": [
+        {
+          "topic": "wire",
+          "statement": "Cliente envia email, password, code2fa, keepLoggedIn, captchaCode e espera token/accounts; payload e resposta autenticada não gravados.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        },
+        {
+          "topic": "ui-login",
+          "statement": "Login de navegador observado; isso não valida requisição Python nem registra resposta wire.",
+          "provenance": "observed-ui",
+          "source_ids": [
+            "capture-context"
+          ],
+          "validation_layer": "ui"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "type": "object",
+          "properties": {
+            "token": {
+              "type": "string",
+              "value": "[REDACTED]"
+            },
+            "accounts": {
+              "type": "array",
+              "items": {
+                "description": "Conta; esquema completo não retido."
+              }
+            }
+          },
+          "evidence": "public-client"
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Autentica sessão no navegador; sessão Python e persistência não implementadas.",
+      "correlation": [],
+      "unresolved": [
+        "q-native-auth",
+        "q-http-errors"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "POST",
+      "path": "/auth/login",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {},
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "email": {
+            "type": "string",
+            "value": "[REDACTED]"
+          },
+          "password": {
+            "type": "string",
+            "value": "[REDACTED]"
+          },
+          "code2fa": {
+            "type": "string",
+            "value": "[REDACTED]"
+          },
+          "keepLoggedIn": {
+            "type": "boolean",
+            "value": "não retido"
+          },
+          "captchaCode": {
+            "type": "string",
+            "value": "[REDACTED]"
+          }
+        }
+      }
+    },
+    {
+      "id": "http-accounts-list",
+      "purpose": "Enumerar contas e ambientes, sem persistir dados privados.",
+      "account_scope": "TEST",
+      "modes": [],
+      "assertions": [
+        {
+          "topic": "response",
+          "statement": "GET200 em TEST; campos de ambientes, papel e defaultCoinBalance referenciados; valores e IDs privados removidos.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-http"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "type": "array",
+          "items": {
+            "description": "Contas/ambientes/papel/defaultCoinBalance; nomes de todos os campos e tipos completos não retidos."
+          }
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [],
+      "unresolved": [
+        "q-http-errors",
+        "q-account-isolation"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/users/listAccounts",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {},
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-profile",
+      "purpose": "Consultar perfil com minimização de dados pessoais.",
+      "account_scope": "TEST",
+      "modes": [],
+      "assertions": [
+        {
+          "topic": "route-reference",
+          "statement": "Rota presente no cliente; dados pessoais não persistidos.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        },
+        {
+          "topic": "route-observed",
+          "statement": "Consulta observada no DevTools; corpo/status exatos não retidos.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-http"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Perfil removido; somente existência da consulta documentada."
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [],
+      "unresolved": [
+        "q-http-errors",
+        "q-profile"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/users",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {},
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-assets",
+      "purpose": "Inventário completo e configurações por modalidade.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "GET200; 37 entradas, nove elegíveis OPTION em 2026-11-13T22:19:41.260-03:00.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "eligibility",
+          "statement": "Exige marketStatus OPEN e configModes[mode] existente com status ACTIVE.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "type": "array",
+          "items": {
+            "fields": {
+              "symbol": "string: identidade do protocolo",
+              "marketStatus": "OPEN/CLOSED; outros valores não confirmados",
+              "configModes": "configuração por modalidade; representação completa não retida"
+            },
+            "configModes_fields": {
+              "status": "ACTIVE/INACTIVE",
+              "candleTimeFrames": "array; M1/M5/M15 examinados",
+              "payout": "number observado; valores instantâneos",
+              "dojiResult": "REFUND/LOSS examinados"
+            }
+          }
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [],
+      "unresolved": [
+        "q-http-errors",
+        "q-asset-inventory"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/orders/availableSymbols",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {},
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-favorites",
+      "purpose": "Consultar preferências de ativos.",
+      "account_scope": "TEST",
+      "modes": [],
+      "assertions": [
+        {
+          "topic": "observed",
+          "statement": "GET200 observado; favoritos não equivalem a ativos elegíveis.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-http"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Estrutura completa não retida."
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [],
+      "unresolved": [
+        "q-http-errors",
+        "q-favorites"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/users/favoritesSymbols",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {},
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-candles",
+      "purpose": "Consultar candles históricos.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "request",
+          "statement": "GET200 BTCUSDX/M5; symbol,candleTimeFrame,from,to,limit; from/to em milissegundos.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-http"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "bounds",
+          "statement": "Inclusão das bordas e paginação completa não comprovadas.",
+          "provenance": "unknown",
+          "source_ids": [
+            "catalog-gaps"
+          ],
+          "validation_layer": "unknown"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Candles públicos; campos t/o/h/l/c/v observados nos canais; envelope HTTP completo não retido.",
+          "boundaries": "unknown",
+          "pagination": "partial"
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [],
+      "unresolved": [
+        "q-http-errors",
+        "q-candle-bounds"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/dataProvider/aggregatedTrades",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {
+          "symbol": {
+            "type": "string",
+            "observed": "BTCUSDX"
+          },
+          "candleTimeFrame": {
+            "type": "string",
+            "observed": "M5"
+          },
+          "from": {
+            "type": "integer",
+            "unit": "epoch-millisecond",
+            "observed_value": "não retido"
+          },
+          "to": {
+            "type": "integer",
+            "unit": "epoch-millisecond",
+            "observed_value": "não retido"
+          },
+          "limit": {
+            "type": "integer",
+            "bounds": "unknown"
+          }
+        },
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-broker-time",
+      "purpose": "Referência alternativa para tempo da corretora.",
+      "account_scope": "TEST",
+      "modes": [],
+      "assertions": [
+        {
+          "topic": "reference",
+          "statement": "Cliente referencia symbol e espera retorno numérico; captura deste endpoint pendente; distinto de broker_server_time.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "type": "number",
+          "evidence": "public-client; unidade exata não retida"
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [],
+      "unresolved": [
+        "q-http-errors"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/orders/getBrokerTimestamp",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {
+          "symbol": {
+            "type": "string"
+          }
+        },
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-parameters",
+      "purpose": "Consultar configurações gerais.",
+      "account_scope": "TEST",
+      "modes": [],
+      "assertions": [
+        {
+          "topic": "observed",
+          "statement": "GET200; chaves não presumidas imutáveis e não substituem configModes.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-http"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Estrutura completa não retida."
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [],
+      "unresolved": [
+        "q-http-errors",
+        "q-parameters"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/parameters",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {},
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-orders-history",
+      "purpose": "Histórico filtrado por conta.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "response",
+          "statement": "GET200 em TEST retorna array; filtros candleTimeFrames,symbols,statuses,page,size.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-http"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "first-match",
+          "statement": "Primeira ordem BTCUSDX confirmada por mesmo clientOrderId e WIN.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-demo-one"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "later-match",
+          "statement": "Duas IDXUSDT localizadas por createdAtBrokerTime+symbol+direction; clientOrderId existia mas valor não foi retido para comparação direta nesta conferência.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-boundary-orders"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "type": "array",
+          "items": {
+            "fields": {
+              "clientOrderId": {
+                "type": "string",
+                "description": "string; ausente em registros legados"
+              },
+              "id": {
+                "type": "string",
+                "description": "broker ID; alias quando retido"
+              },
+              "status": "PENDING/OPEN/WIN/LOSE observados em canais; histórico terminal WIN/LOSE",
+              "createdAtBrokerTime": "string date in HTTP history",
+              "candleStartTime": "string date",
+              "candleEndTime": "string date",
+              "invest": "number"
+            }
+          }
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta esperada e geração no cliente público.",
+        "demo-one: clientOrderId estável no envio/eventos/histórico.",
+        "demo-boundary: histórico por createdAtBrokerTime,symbol,direction; aliases IDs só garantem correlação ao vivo."
+      ],
+      "unresolved": [
+        "q-http-errors",
+        "q-history-pagination",
+        "q-order-lookup"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/orders",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {
+          "candleTimeFrames": {
+            "type": "array/string serialization not retained"
+          },
+          "symbols": {
+            "type": "array/string serialization not retained"
+          },
+          "statuses": {
+            "type": "array/string serialization not retained"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          }
+        },
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-history-filters",
+      "purpose": "Filtros auxiliares do histórico.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "reference",
+          "statement": "Referência estática com conta esperada; captura pendente.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Estrutura completa não retida."
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [],
+      "unresolved": [
+        "q-http-errors",
+        "q-history-pagination"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/report/operationFilters",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {},
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-order-composition",
+      "purpose": "Consultar composição de candles de uma ordem, sem presumir lookup individual.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "reference",
+          "statement": "beforeCandlesCount e afterCandlesCount no cliente; endpoint auxiliar não comprova GET individual de ordem.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Estrutura completa não retida."
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [],
+      "unresolved": [
+        "q-http-errors",
+        "q-order-lookup"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/orders/{orderId}/candlesComposition",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {
+          "beforeCandlesCount": {
+            "type": "integer",
+            "bounds": "unknown"
+          },
+          "afterCandlesCount": {
+            "type": "integer",
+            "bounds": "unknown"
+          }
+        },
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-orders-rest-place",
+      "purpose": "Caminho REST alternativo de execução, referência estática apenas.",
+      "account_scope": "unknown",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "reference",
+          "statement": "Presente no bundle da sala; três envios observados usaram STOMP; payload REST completo não presumido.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-room"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Estrutura completa não retida."
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Pode criar ordem segundo referência estática; não executado nesta investigação.",
+      "correlation": [],
+      "unresolved": [
+        "q-rest-order",
+        "q-interaction-proof",
+        "q-ambiguous-order",
+        "q-order-variants"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "POST",
+      "path": "/orders",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {},
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Esquema completo não retido; não copiar automaticamente payload STOMP."
+        }
+      }
+    },
+    {
+      "id": "http-orders-rest-cancel",
+      "purpose": "Cancelamento REST alternativo, fora da API pública atual do SDK.",
+      "account_scope": "unknown",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "reference",
+          "statement": "Presente no bundle; não foi executado e SDK não expõe cancel.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-room"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Estrutura completa não retida."
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Pode cancelar ordem segundo referência; efeitos/limites desconhecidos; não executado.",
+      "correlation": [],
+      "unresolved": [
+        "q-rest-order",
+        "q-ambiguous-order",
+        "q-order-variants"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "POST",
+      "path": "/orders/{orderId}/cancel",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {},
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    },
+    {
+      "id": "http-balance",
+      "purpose": "Referência de atualização de saldo; necessidade para SDK não confirmada.",
+      "account_scope": "TEST",
+      "modes": [],
+      "assertions": [
+        {
+          "topic": "reference",
+          "statement": "Rota estática; não há valores privados nem esquema completo persistidos.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Estrutura completa não retida."
+        },
+        "errors": {
+          "description": "Resposta/erros completos não retidos; nenhum código inventado."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [],
+      "unresolved": [
+        "q-http-errors",
+        "q-balance-query"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "origin": "https://api.ebinex.com",
+      "method": "GET",
+      "path": "/bank/balanceComplete",
+      "auth": "Cliente referencia Authorization Bearer e accountId conforme escopo; obrigatoriedade no servidor não comprovada.",
+      "parameters": {
+        "query": {},
+        "headers": {
+          "Authorization": {
+            "type": "string",
+            "value": "[REDACTED]",
+            "description": "Esquema Bearer [REDACTED] referenciado no cliente; exigência do servidor não testada."
+          },
+          "accountId": {
+            "type": "string",
+            "value": "{accountId}",
+            "description": "Contexto por conta, quando aplicável; valor privado omitido."
+          }
+        },
+        "body": {
+          "description": "Sem corpo documentado."
+        }
+      }
+    }
+  ],
+  "realtime_contracts": [
+    {
+      "id": "stomp-graph-subscribe",
+      "purpose": "Inscrever família graph",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "subscription",
+          "statement": "Inscrição observada; recebimento de dados é interação separada.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "SUBSCRIBE",
+      "direction": "client-to-server",
+      "destination": "/topic/graph:{symbol}:{timeframe}",
+      "parameters": {
+        "destination_parameters": [
+          "symbol",
+          "timeframe"
+        ],
+        "headers": {
+          "id": "{subscriptionId}",
+          "destination": "template; STOMP escapa : como \\c"
+        }
+      },
+      "envelope": "Sem body documentado."
+    },
+    {
+      "id": "stomp-graph-unsubscribe",
+      "purpose": "Encerrar inscrição anterior por id em troca de ativo/período.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "unsubscribe",
+          "statement": "UNSUBSCRIBE observado nas trocas; frame carrega id, destino abaixo é identidade lógica resolvida da inscrição anterior.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "subscriptionId estável na vida da inscrição; IDs originais não retidos."
+      ],
+      "unresolved": [
+        "q-account-isolation",
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "UNSUBSCRIBE",
+      "direction": "client-to-server",
+      "destination": "/topic/graph:{symbol}:{timeframe}",
+      "parameters": {
+        "headers": {
+          "id": "{subscriptionId}"
+        },
+        "destination_is_logical_subscription_identity": true
+      },
+      "envelope": "Sem body; header id correlaciona inscrição; destination não integra esse frame."
+    },
+    {
+      "id": "stomp-graph-message",
+      "purpose": "Receber graph",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "message",
+          "statement": "MESSAGE observado; eventos e envelopes mantidos por canal.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "MESSAGE",
+      "direction": "server-to-client",
+      "destination": "/topic/graph:{symbol}:{timeframe}",
+      "parameters": {
+        "headers": {
+          "subscription": "{subscriptionId}",
+          "message-id": "{messageId}",
+          "destination": "/topic/graph:{symbol}:{timeframe}"
+        }
+      },
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "stomp-book-subscribe",
+      "purpose": "Inscrever família book",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "subscription",
+          "statement": "Inscrição observada; recebimento de dados é interação separada.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "SUBSCRIBE",
+      "direction": "client-to-server",
+      "destination": "/topic/book:{environment}:{symbol}:{timeframe}",
+      "parameters": {
+        "destination_parameters": [
+          "environment",
+          "symbol",
+          "timeframe"
+        ],
+        "headers": {
+          "id": "{subscriptionId}",
+          "destination": "template; STOMP escapa : como \\c"
+        }
+      },
+      "envelope": "Sem body documentado."
+    },
+    {
+      "id": "stomp-book-unsubscribe",
+      "purpose": "Encerrar inscrição anterior por id em troca de ativo/período.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "unsubscribe",
+          "statement": "UNSUBSCRIBE observado nas trocas; frame carrega id, destino abaixo é identidade lógica resolvida da inscrição anterior.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "subscriptionId estável na vida da inscrição; IDs originais não retidos."
+      ],
+      "unresolved": [
+        "q-account-isolation",
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "UNSUBSCRIBE",
+      "direction": "client-to-server",
+      "destination": "/topic/book:{environment}:{symbol}:{timeframe}",
+      "parameters": {
+        "headers": {
+          "id": "{subscriptionId}"
+        },
+        "destination_is_logical_subscription_identity": true
+      },
+      "envelope": "Sem body; header id correlaciona inscrição; destination não integra esse frame."
+    },
+    {
+      "id": "stomp-book-message",
+      "purpose": "Receber book",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "message",
+          "statement": "MESSAGE observado; eventos e envelopes mantidos por canal.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "MESSAGE",
+      "direction": "server-to-client",
+      "destination": "/topic/book:{environment}:{symbol}:{timeframe}",
+      "parameters": {
+        "headers": {
+          "subscription": "{subscriptionId}",
+          "message-id": "{messageId}",
+          "destination": "/topic/book:{environment}:{symbol}:{timeframe}"
+        }
+      },
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "stomp-account-subscribe",
+      "purpose": "Inscrever família account",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "subscription",
+          "statement": "Inscrição observada; recebimento de dados é interação separada.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos.",
+        "Header x-account-session-generation observado; rejeição de geração atrasada não exercitada."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "SUBSCRIBE",
+      "direction": "client-to-server",
+      "destination": "/user/topic/{environment}",
+      "parameters": {
+        "destination_parameters": [
+          "environment"
+        ],
+        "headers": {
+          "id": "{subscriptionId}",
+          "destination": "template; STOMP escapa : como \\c",
+          "x-account-session-generation": "Nome observado; tipo/valor wire não retidos; geração1 somente no estado local TEST."
+        }
+      },
+      "envelope": "Sem body documentado."
+    },
+    {
+      "id": "stomp-account-message",
+      "purpose": "Receber account",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "message",
+          "statement": "MESSAGE observado; eventos e envelopes mantidos por canal.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos.",
+        "Header x-account-session-generation observado; rejeição de geração atrasada não exercitada."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "MESSAGE",
+      "direction": "server-to-client",
+      "destination": "/user/topic/{environment}",
+      "parameters": {
+        "headers": {
+          "subscription": "{subscriptionId}",
+          "message-id": "{messageId}",
+          "destination": "/user/topic/{environment}"
+        }
+      },
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "stomp-notifications-subscribe",
+      "purpose": "Inscrever família notifications",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "subscription",
+          "statement": "Inscrição observada; recebimento de dados é interação separada.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos.",
+        "Header x-account-session-generation observado; rejeição de geração atrasada não exercitada."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "SUBSCRIBE",
+      "direction": "client-to-server",
+      "destination": "/topic/notifications:{accountId}:{environment}",
+      "parameters": {
+        "destination_parameters": [
+          "accountId",
+          "environment"
+        ],
+        "headers": {
+          "id": "{subscriptionId}",
+          "destination": "template; STOMP escapa : como \\c",
+          "x-account-session-generation": "Nome observado; tipo/valor wire não retidos; geração1 somente no estado local TEST."
+        }
+      },
+      "envelope": "Sem body documentado."
+    },
+    {
+      "id": "stomp-execute-subscribe",
+      "purpose": "Inscrever família execute",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "subscription",
+          "statement": "Inscrição observada; recebimento de dados é interação separada.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos.",
+        "Header x-account-session-generation observado; rejeição de geração atrasada não exercitada."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-interaction-proof",
+        "q-ambiguous-order",
+        "q-order-variants"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "SUBSCRIBE",
+      "direction": "client-to-server",
+      "destination": "/user/topic/execute",
+      "parameters": {
+        "destination_parameters": [],
+        "headers": {
+          "id": "{subscriptionId}",
+          "destination": "template; STOMP escapa : como \\c",
+          "x-account-session-generation": "Nome observado; tipo/valor wire não retidos; geração1 somente no estado local TEST."
+        }
+      },
+      "envelope": "Sem body documentado."
+    },
+    {
+      "id": "stomp-execute-send",
+      "purpose": "Publicar execute",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "publication",
+          "statement": "Três ordens TEST/OPTION/M1 observadas em BTCUSDX/IDXUSDT; prova redigida e clientOrderId distinto por envio.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-demo-one",
+            "capture-boundary-orders"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "body": {
+          "fields": {
+            "binaryOrderType": "OPTION",
+            "accountId": {
+              "type": "string",
+              "description": "{accountId}"
+            },
+            "candleTimeFrame": "M1",
+            "symbol": "BTCUSDX/IDXUSDT",
+            "direction": "BULL/BEAR",
+            "invest": "string: \"1\" observado",
+            "asset": "string; valor não retido",
+            "interactionProof": {
+              "type": "string",
+              "description": "[REDACTED]"
+            },
+            "candleEndTime": "epoch-millisecond number",
+            "price": "number; valor não retido",
+            "clientOrderId": {
+              "type": "string",
+              "description": "alias estável distinto por envio"
+            }
+          }
+        },
+        "errors": {
+          "description": "Unknown: formato, c?digos e sem?ntica de erro n?o foram retidos nesta evid?ncia documental; nenhum contrato de erro ? presumido."
+        }
+      },
+      "side_effects": "Publicação com efeito de ordem; aceitação e execução são fases distintas.",
+      "correlation": [
+        "clientOrderId+broker ID aliases no execute."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-interaction-proof",
+        "q-ambiguous-order",
+        "q-order-variants"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "SEND",
+      "direction": "client-to-server",
+      "destination": "/user/topic/execute",
+      "parameters": {
+        "headers": {
+          "destination": "/user/topic/execute",
+          "content-length": "length; valor não retido"
+        }
+      },
+      "envelope": "JSON de ordem no topo."
+    },
+    {
+      "id": "stomp-execute-message",
+      "purpose": "Receber execute",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "message",
+          "statement": "Confirmação PENDING observada com IDs correlacionáveis; invest número e datas strings.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-demo-one"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos.",
+        "Header x-account-session-generation observado; rejeição de geração atrasada não exercitada."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-interaction-proof",
+        "q-ambiguous-order",
+        "q-order-variants"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "MESSAGE",
+      "direction": "server-to-client",
+      "destination": "/user/topic/execute",
+      "parameters": {
+        "headers": {
+          "subscription": "{subscriptionId}",
+          "message-id": "{messageId}",
+          "destination": "/user/topic/execute"
+        }
+      },
+      "envelope": "Objeto de ordem no topo; sem data.event/data.payload."
+    },
+    {
+      "id": "stomp-order-ready-subscribe",
+      "purpose": "Inscrever família order-ready",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "subscription",
+          "statement": "Inscrição observada; recebimento de dados é interação separada.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "SUBSCRIBE",
+      "direction": "client-to-server",
+      "destination": "/user/topic/order-ready",
+      "parameters": {
+        "destination_parameters": [],
+        "headers": {
+          "id": "{subscriptionId}",
+          "destination": "template; STOMP escapa : como \\c"
+        }
+      },
+      "envelope": "Sem body documentado."
+    },
+    {
+      "id": "stomp-order-ready-send",
+      "purpose": "Publicar order-ready",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "publication",
+          "statement": "Probe observado com body vazio {}.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "body": {},
+        "errors": {
+          "description": "Unknown: formato, c?digos e sem?ntica de erro n?o foram retidos nesta evid?ncia documental; nenhum contrato de erro ? presumido."
+        }
+      },
+      "side_effects": "Probe de prontidão; nenhuma ordem.",
+      "correlation": [
+        "nonce/receipt apenas em referência estática; valores originais não persistidos."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "SEND",
+      "direction": "client-to-server",
+      "destination": "/user/topic/order-ready",
+      "parameters": {
+        "headers": {
+          "destination": "/user/topic/order-ready",
+          "content-length": "length; valor não retido"
+        }
+      },
+      "envelope": "{} para order-ready; resume-ready não capturado."
+    },
+    {
+      "id": "stomp-order-ready-message",
+      "purpose": "Receber order-ready",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "message",
+          "statement": "Resposta order_channel_ready observada após probe; serverTime numérico.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "MESSAGE",
+      "direction": "server-to-client",
+      "destination": "/user/topic/order-ready",
+      "parameters": {
+        "headers": {
+          "subscription": "{subscriptionId}",
+          "message-id": "{messageId}",
+          "destination": "/user/topic/order-ready"
+        }
+      },
+      "envelope": "JSON topo com event=order_channel_ready e serverTime."
+    },
+    {
+      "id": "stomp-resume-ready-subscribe",
+      "purpose": "Inscrever família resume-ready",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "subscription",
+          "statement": "Inscrição referenciada no cliente, sem captura do fluxo.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-provider"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-resume"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "SUBSCRIBE",
+      "direction": "client-to-server",
+      "destination": "/user/topic/resume-ready",
+      "parameters": {
+        "destination_parameters": [],
+        "headers": {
+          "id": "{subscriptionId}",
+          "destination": "template; STOMP escapa : como \\c"
+        }
+      },
+      "envelope": "Sem body documentado."
+    },
+    {
+      "id": "stomp-resume-ready-send",
+      "purpose": "Publicar resume-ready",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "publication",
+          "statement": "Probe com nonce/receipt previsto em fonte; formato completo e timeout não retidos.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-provider"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "body": {
+          "description": "Nonce/receipt referenciados; não capturados."
+        },
+        "errors": {
+          "description": "Unknown: formato, c?digos e sem?ntica de erro n?o foram retidos nesta evid?ncia documental; nenhum contrato de erro ? presumido."
+        }
+      },
+      "side_effects": "Probe de prontidão; nenhuma ordem.",
+      "correlation": [
+        "nonce/receipt apenas em referência estática; valores originais não persistidos."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-resume"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "SEND",
+      "direction": "client-to-server",
+      "destination": "/user/topic/resume-ready",
+      "parameters": {
+        "headers": {
+          "destination": "/user/topic/resume-ready",
+          "content-length": "length; valor não retido"
+        }
+      },
+      "envelope": "{} para order-ready; resume-ready não capturado."
+    },
+    {
+      "id": "stomp-resume-ready-message",
+      "purpose": "Receber resume-ready",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "message",
+          "statement": "Resposta prevista no cliente, sem fluxo observado.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-provider"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [
+        "STOMP subscription id e message-id substituídos por aliases quando retidos."
+      ],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-account-isolation",
+        "q-resume"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "MESSAGE",
+      "direction": "server-to-client",
+      "destination": "/user/topic/resume-ready",
+      "parameters": {
+        "headers": {
+          "subscription": "{subscriptionId}",
+          "message-id": "{messageId}",
+          "destination": "/user/topic/resume-ready"
+        }
+      },
+      "envelope": "Formato completo não capturado; nonce/receipt referenciados."
+    },
+    {
+      "id": "sockjs-negotiation",
+      "purpose": "Base SockJS distinta de URL de transporte negociado.",
+      "account_scope": "unknown",
+      "modes": [],
+      "assertions": [
+        {
+          "topic": "base",
+          "statement": "Base pública https://ws.ebinex.com/ws; /info, fallbacks e caminho negociado ausentes.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-provider"
+          ],
+          "validation_layer": "client"
+        },
+        {
+          "topic": "gap",
+          "statement": "Não construir wss por mera troca de esquema; formato/valores de parâmetros de negociação desconhecidos.",
+          "provenance": "unknown",
+          "source_ids": [
+            "catalog-gaps"
+          ],
+          "validation_layer": "unknown"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "sockjs",
+      "command": "NEGOTIATION",
+      "direction": "client-to-server",
+      "destination": "unknown",
+      "parameters": {
+        "negotiated_path": "unknown",
+        "info_path_capture": "missing",
+        "fallbacks": "unknown",
+        "query_parameter_names": "not retained"
+      },
+      "envelope": "Enquadramento de transporte não retido; fixtures documentais não validam parser."
+    },
+    {
+      "id": "stomp-connect",
+      "purpose": "Negociação STOMP observada após fechamento limpo.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "connection",
+          "statement": "CONNECT/CONNECTED observados; nomes heart-beat presentes; valores negociados não retidos.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [],
+      "unresolved": [
+        "q-heartbeat",
+        "q-sockjs",
+        "q-resume"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "CONNECT",
+      "direction": "client-to-server",
+      "destination": "[connection]",
+      "parameters": {
+        "header_names": [
+          "accept-version",
+          "heart-beat"
+        ]
+      },
+      "envelope": "Headers apenas; valores de sessão e usuário removidos."
+    },
+    {
+      "id": "stomp-connected",
+      "purpose": "Negociação STOMP observada após fechamento limpo.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "connection",
+          "statement": "CONNECT/CONNECTED observados; nomes heart-beat presentes; valores negociados não retidos.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Inscrição/leitura de eventos; não é execução de ordem.",
+      "correlation": [],
+      "unresolved": [
+        "q-heartbeat",
+        "q-sockjs",
+        "q-resume"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "base": "https://ws.ebinex.com/ws",
+      "layer": "stomp",
+      "command": "CONNECTED",
+      "direction": "server-to-client",
+      "destination": "[connection]",
+      "parameters": {
+        "header_names": [
+          "version",
+          "session",
+          "server",
+          "heart-beat",
+          "user-name"
+        ]
+      },
+      "envelope": "Headers apenas; valores de sessão e usuário removidos."
+    }
+  ],
+  "application_events": [
+    {
+      "id": "event-trade",
+      "purpose": "Candles públicos t/o/h/l/c/v; t em milissegundos.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "event",
+          "statement": "Candles públicos t/o/h/l/c/v; t em milissegundos.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "payload": {
+          "t": "epoch-millisecond number",
+          "o": "number",
+          "h": "number",
+          "l": "number",
+          "c": "number",
+          "v": "number"
+        },
+        "errors": {
+          "description": "Não retidos."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta/geração preservadas; isolamento de mensagens atrasadas não exercitado."
+      ],
+      "unresolved": [
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "event_name": "trade",
+      "contract_ids": [
+        "stomp-graph-message"
+      ],
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "event-ticker",
+      "purpose": "Ticker recebido na conta; payload examinado contém candleTimeFrame,environment,volume e book; ritmo/schema exato parcial.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "event",
+          "statement": "Ticker recebido na conta; payload examinado contém candleTimeFrame,environment,volume e book; ritmo/schema exato parcial.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta/geração preservadas; isolamento de mensagens atrasadas não exercitado."
+      ],
+      "unresolved": [
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "event_name": "ticker",
+      "contract_ids": [
+        "stomp-account-message"
+      ],
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "event-candles-history",
+      "purpose": "Histórico inicial com351 itens no primeiro contexto IDXUSDT/M1; data.symbol e data.candleTimeFrame.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "event",
+          "statement": "Histórico inicial com351 itens no primeiro contexto IDXUSDT/M1; data.symbol e data.candleTimeFrame.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta/geração preservadas; isolamento de mensagens atrasadas não exercitado."
+      ],
+      "unresolved": [
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "event_name": "candles_history",
+      "contract_ids": [
+        "stomp-account-message"
+      ],
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "event-broker-server-time",
+      "purpose": "Relógio observado com payload.serverNowDate numérico em milissegundos; distinto do endpoint estático.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "event",
+          "statement": "Relógio observado com payload.serverNowDate numérico em milissegundos; distinto do endpoint estático.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta/geração preservadas; isolamento de mensagens atrasadas não exercitado."
+      ],
+      "unresolved": [
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "event_name": "broker_server_time",
+      "contract_ids": [
+        "stomp-account-message"
+      ],
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "event-user-balance",
+      "purpose": "Estrutura de saldo recebida; valores privados substituídos por tipo.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "event",
+          "statement": "Estrutura de saldo recebida; valores privados substituídos por tipo.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta/geração preservadas; isolamento de mensagens atrasadas não exercitado."
+      ],
+      "unresolved": [
+        "q-balance-query",
+        "q-account-isolation"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "event_name": "user_balance",
+      "contract_ids": [
+        "stomp-account-message"
+      ],
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "event-book",
+      "purpose": "Evento de livro observado; não é confirmação da própria ordem.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "event-count",
+          "statement": "Evento book observado7 vezes no contexto TEST; destino/envelope específicos não preservados.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "channel-gap",
+          "statement": "Nome book não basta para estabelecer destino ou semântica de execução.",
+          "provenance": "unknown",
+          "source_ids": [
+            "catalog-gaps"
+          ],
+          "validation_layer": "unknown"
+        }
+      ],
+      "schemas": {
+        "payload": {
+          "description": "Unknown: no retained sample for generic book event."
+        },
+        "errors": {
+          "description": "Unknown: formato, c?digos e sem?ntica de erro n?o foram retidos nesta evid?ncia documental; nenhum contrato de erro ? presumido."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta/geração preservadas; isolamento de mensagens atrasadas não exercitado."
+      ],
+      "unresolved": [
+        "q-stream-semantics",
+        "q-book-event-channel"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "event_name": "book",
+      "contract_ids": [],
+      "envelope": "Unknown: count-only observation; specific destination/envelope not retained."
+    },
+    {
+      "id": "event-book-orders",
+      "purpose": "Snapshot/lista de livro observado; semântica snapshot/delta completa pendente.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "event",
+          "statement": "Snapshot/lista de livro observado; semântica snapshot/delta completa pendente.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta/geração preservadas; isolamento de mensagens atrasadas não exercitado."
+      ],
+      "unresolved": [
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "event_name": "book_orders",
+      "contract_ids": [
+        "stomp-book-message"
+      ],
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "event-book-order",
+      "purpose": "Evento individual de livro observado; não estabelece aceitação da ordem do usuário.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "event",
+          "statement": "Evento individual de livro observado; não estabelece aceitação da ordem do usuário.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta/geração preservadas; isolamento de mensagens atrasadas não exercitado."
+      ],
+      "unresolved": [
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "event_name": "book_order",
+      "contract_ids": [
+        "stomp-book-message"
+      ],
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "event-single-user-order",
+      "purpose": "PENDING→OPEN→WIN/LOSE observado; IDs aliases correlacionam próprias ordens.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "event",
+          "statement": "PENDING→OPEN→WIN/LOSE observado; IDs aliases correlacionam próprias ordens.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-demo-one",
+            "capture-boundary-orders"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "payload": {
+          "invest": "number",
+          "createdAtBrokerTime": "epoch-millisecond number",
+          "candleStartTime": "epoch-millisecond number",
+          "candleEndTime": "epoch-millisecond number",
+          "status": "PENDING/OPEN/WIN/LOSE",
+          "id": {
+            "type": "string",
+            "description": "{brokerOrderId}"
+          },
+          "clientOrderId": {
+            "type": "string",
+            "description": "{clientOrderId}; ausente em legados do histórico"
+          }
+        },
+        "errors": {
+          "description": "Não retidos."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta/geração preservadas; isolamento de mensagens atrasadas não exercitado."
+      ],
+      "unresolved": [
+        "q-ambiguous-order",
+        "q-order-variants"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "event_name": "single_user_order",
+      "contract_ids": [
+        "stomp-account-message"
+      ],
+      "envelope": "JSON data.event + data.payload; data pode conter symbol e candleTimeFrame."
+    },
+    {
+      "id": "event-order-channel-ready",
+      "purpose": "Resposta topo com serverTime; canal pronto distinto de socket ou gráfico pronto.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "event",
+          "statement": "Resposta topo com serverTime; canal pronto distinto de socket ou gráfico pronto.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Leitura; nenhum efeito remoto mutante comprovado.",
+      "correlation": [
+        "Conta/geração preservadas; isolamento de mensagens atrasadas não exercitado."
+      ],
+      "unresolved": [
+        "q-heartbeat",
+        "q-resume"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "event_name": "order_channel_ready",
+      "contract_ids": [
+        "stomp-order-ready-message"
+      ],
+      "envelope": "JSON topo event/serverTime."
+    }
+  ],
+  "business_rules": [
+    {
+      "id": "context-account-selection",
+      "purpose": "Conta ativa é contexto local, headers e inscrições; nenhum endpoint dedicado comprovado.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "switch",
+          "statement": "Login inicial deixou REAL ativo; opção escondida Conta Demo não comprovava seleção. Troca explícita para TEST elevou geração0→1.",
+          "provenance": "observed-ui",
+          "source_ids": [
+            "capture-context"
+          ],
+          "validation_layer": "ui"
+        },
+        {
+          "topic": "generation-header",
+          "statement": "Inscrições privadas observadas com o nome de header x-account-session-generation; valor wire não retido.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "generation-reference",
+          "statement": "Cliente referencia conta esperada e geração para isolamento; descarte tardio não exercitado.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [],
+      "unresolved": [
+        "q-account-isolation"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "rule_type": "account-context",
+      "details": {
+        "local_context": true,
+        "remote_selection_endpoint": "not evidenced",
+        "account_id": "account-demo-a",
+        "generation_before": 0,
+        "generation_after": 1,
+        "http_header_name": "accountId",
+        "subscription_header_name": "x-account-session-generation",
+        "stale_event_rejection": "source-only; not exercised"
+      }
+    },
+    {
+      "id": "gap-auth-logout",
+      "purpose": "Logout remoto não comprovado.",
+      "account_scope": "unknown",
+      "modes": [],
+      "assertions": [
+        {
+          "topic": "gap",
+          "statement": "Cliente referencia limpeza local; contrato de revogação remoto desconhecido.",
+          "provenance": "unknown",
+          "source_ids": [
+            "catalog-gaps"
+          ],
+          "validation_layer": "unknown"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [],
+      "unresolved": [
+        "q-logout"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "rule_type": "gap",
+      "details": {
+        "remote_route": null,
+        "local_cleanup": "public-client reference",
+        "sdk_implementation": "scaffold"
+      }
+    },
+    {
+      "id": "gap-order-lookup",
+      "purpose": "Lookup individual de ordem não comprovado; histórico não equivale a lookup completo.",
+      "account_scope": "unknown",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "gap",
+          "statement": "GET /orders/{id} não foi descoberto; composição de candles não comprova consulta individual.",
+          "provenance": "unknown",
+          "source_ids": [
+            "catalog-gaps"
+          ],
+          "validation_layer": "unknown"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [],
+      "unresolved": [
+        "q-order-lookup",
+        "q-ambiguous-order"
+      ],
+      "conflicts": [],
+      "validation_status": "unverified",
+      "python_validation": "unverified",
+      "scope_evidenced": false,
+      "ready_for_integration": false,
+      "rule_type": "gap",
+      "details": {
+        "remote_route": null,
+        "known_alternative": "http-orders-history",
+        "ambiguous_outcome": "unknown; no automatic republication"
+      }
+    },
+    {
+      "id": "connection-lifecycle",
+      "purpose": "Separar transporte, canal de ordens e gráfico; recuperação limpa parcial.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "reconnect",
+          "statement": "Socket fechado code1000 após terminal; CONNECT/CONNECTED, inscrições TEST, probe{},order_channel_ready e HEALTHY observados.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "browser-difference",
+          "statement": "Paseo: transportConnected=true, orderChannelReady=true, chartReady=false, chartLoadState=loading; Chrome carregou gráfico e HEALTHY.",
+          "provenance": "observed-ui",
+          "source_ids": [
+            "capture-context"
+          ],
+          "validation_layer": "ui"
+        },
+        {
+          "topic": "limits",
+          "statement": "Não testou falha durante envio, resume-ready ou isolamento de eventos tardios.",
+          "provenance": "unknown",
+          "source_ids": [
+            "catalog-gaps"
+          ],
+          "validation_layer": "unknown"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [],
+      "unresolved": [
+        "q-sockjs",
+        "q-heartbeat",
+        "q-resume",
+        "q-account-isolation",
+        "q-ambiguous-order"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "rule_type": "connection",
+      "details": {
+        "clean_close_code": 1000,
+        "after_terminal_only": true,
+        "recovery_time_local": "2026-11-13T22:27:22-03:00",
+        "recovered_state": "HEALTHY",
+        "restored_subscriptions": [
+          "account",
+          "graph",
+          "notifications",
+          "execute",
+          "book"
+        ],
+        "readiness_probe": "stomp-order-ready-send",
+        "heartbeat_values_retained": false,
+        "cleanup": "Observadores removidos ao concluir; Chrome temporário fechado sem exportar sessão.",
+        "unavailable_browser": "Brave não oferecia conexão de depuração; nenhuma sessão copiada."
+      }
+    },
+    {
+      "id": "client-heartbeat-variants",
+      "purpose": "Clientes públicos divergentes preservados sem escolher constante como garantia do servidor.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "legacy",
+          "statement": "Cliente principal contém outro cliente com heartbeat1000ms.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        },
+        {
+          "topic": "room",
+          "statement": "Provider da sala configura heartbeat5000ms e ciclo próprio de recuperação.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-provider"
+          ],
+          "validation_layer": "client"
+        },
+        {
+          "topic": "observed",
+          "statement": "Heartbeats e nomes heart-beat observados; valores negociados não retidos.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-reconnect"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [],
+      "unresolved": [
+        "q-heartbeat"
+      ],
+      "conflicts": [
+        {
+          "topic": "Client heartbeat definitions differ across two bundled clients.",
+          "source_ids": [
+            "source-main",
+            "source-provider"
+          ],
+          "material": true,
+          "resolution": null
+        }
+      ],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "rule_type": "source-conflict",
+      "details": {
+        "main_client_heartbeat_ms": 1000,
+        "room_provider_heartbeat_ms": 5000,
+        "active_client_evidence": "Provider da sala relacionado às inscrições/reconexão observadas; não prova valor negociado.",
+        "negotiated_values": "unknown"
+      }
+    },
+    {
+      "id": "market-context-switches",
+      "purpose": "Trocas de símbolo e resolução restauram contexto sem equivaler resolução a modalidade.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "switches",
+          "statement": "IDXUSDT→BTCUSDX e M1→M5→M1 observados com UNSUBSCRIBE/SUBSCRIBE; contas têm inscrições separadas.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-realtime"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [],
+      "unresolved": [
+        "q-account-isolation",
+        "q-stream-semantics"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "rule_type": "subscriptions",
+      "details": {
+        "observed_symbol_sequence": [
+          "IDXUSDT",
+          "BTCUSDX"
+        ],
+        "observed_timeframe_sequence": [
+          "M1",
+          "M5",
+          "M1"
+        ],
+        "mode": "OPTION",
+        "subscription_cleanup": "UNSUBSCRIBE por id observado; resolução lógica do destino feita antes de sanitizar.",
+        "late_event_rejection": "not exercised",
+        "stomp_header_escape": ": encoded as \\c; decode before destination parameterization"
+      }
+    },
+    {
+      "id": "native-order-readiness",
+      "purpose": "Prontidão nativa de ordens bloqueada por prova suportada e reconciliação.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "proof",
+          "statement": "SEND normal do site incluiu interactionProof; valor não extraído nem fabricado.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-demo-one"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "ui-directions",
+          "statement": "COMPRAR originou BULL; VENDER originou BEAR em TEST/OPTION/M1.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-demo-one",
+            "capture-boundary-orders"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "uncertainty",
+          "statement": "Publicação sem resposta conclusiva teria resultado desconhecido; nenhuma idempotência ou repetição automática demonstrada.",
+          "provenance": "inference",
+          "source_ids": [
+            "catalog-inference"
+          ],
+          "validation_layer": "inference"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [],
+      "unresolved": [
+        "q-interaction-proof",
+        "q-ambiguous-order",
+        "q-order-lookup",
+        "q-order-variants"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "rule_type": "order-readiness",
+      "details": {
+        "phases": [
+          "publication",
+          "acceptance PENDING",
+          "scheduled entry",
+          "OPEN",
+          "terminal settlement",
+          "history reconciliation"
+        ],
+        "required_supported_proof": "unresolved",
+        "automatic_retry": "forbidden for ambiguous order outcome",
+        "broker_id": "assigned by broker, never guessed",
+        "python": "not implemented or validated",
+        "sdk_direction_mapping": "Futura integração precisa mapear Direction.CALL/PUT explicitamente aos BULL/BEAR observados; nenhum mapeamento operacional implementado."
+      }
+    },
+    {
+      "id": "ui-investment",
+      "purpose": "Filtro de inteiros da UI examinado sem concluir validação fracionária do servidor.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "rejections",
+          "statement": "1.5→retém1; após2, 2.5→retém2 e 1,5→retém2; após restaurar1, 2.0→retém1. Nenhum SEND decimal.",
+          "provenance": "observed-ui",
+          "source_ids": [
+            "capture-ui"
+          ],
+          "validation_layer": "ui"
+        },
+        {
+          "topic": "source",
+          "statement": "Jy usa qy com regex de dígitos, type=text,inputMode=numeric; confirmação permite dígitos antes de changeAmount; Number compartilhado não prova aceitação decimal.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-room"
+          ],
+          "validation_layer": "client"
+        },
+        {
+          "topic": "wire",
+          "statement": "Três ordens valor1: invest string no envio e número nas confirmações.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-demo-one",
+            "capture-boundary-orders"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [],
+      "unresolved": [
+        "q-server-amount",
+        "q-order-variants"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "rule_type": "investment",
+      "details": {
+        "ui_rejected_inputs": [
+          "1.5",
+          "2.5",
+          "1,5",
+          "2.0"
+        ],
+        "retained_values": [
+          "1",
+          "2",
+          "2",
+          "1"
+        ],
+        "decimal_send_count": 0,
+        "normalization": "Rejected text, not rounding/truncation.",
+        "wire_send_type": "string",
+        "wire_confirmation_type": "number",
+        "server_fractional_validation": "unknown",
+        "sdk_monetary_type": "Decimal preserved",
+        "zero_test": "0 somente desabilitou UI; não comprova mínimo no servidor."
+      }
+    },
+    {
+      "id": "ui-entry-window",
+      "purpose": "OPTION bloqueia botões perto da virada no relógio sincronizado; servidor não testado.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "source",
+          "statement": "bI: next=(floor(getLastServerTime()/T)+1)*T; blocked=next-getLastServerTime()<=5000ms.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        },
+        {
+          "topic": "observed",
+          "statement": "Cinco ciclos M1: ambos botões bloqueiam aproximadamente55s e liberam após virada; UI amostrada50ms, relógio do site próximo1s.",
+          "provenance": "observed-ui",
+          "source_ids": [
+            "capture-ui"
+          ],
+          "validation_layer": "ui"
+        },
+        {
+          "topic": "display-clock",
+          "statement": "getDisplayServerTime no contador visível difere de getLastServerTime usado no bloqueio; 00:05→00:04 não mede limiar exato.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [],
+      "unresolved": [
+        "q-server-window",
+        "q-order-variants"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "rule_type": "entry-window",
+      "details": {
+        "clock": "synchronized getLastServerTime",
+        "display_clock": "getDisplayServerTime",
+        "client_threshold_ms": 5000,
+        "observed_timeframe": "M1",
+        "source_only_timeframes": [
+          "M5",
+          "M15"
+        ],
+        "ui_sample_interval_ms": 50,
+        "site_clock_update_interval": "approximately1s",
+        "inside_block_send_count": 0,
+        "server_boundary": "unknown",
+        "first_transition_remaining_ms": {
+          "last_enabled": 5497,
+          "first_disabled": 4497
+        }
+      }
+    },
+    {
+      "id": "order-scheduling",
+      "purpose": "Aceitação PENDING antecede entrada agendada; horários de chegada e alvos da corretora distintos.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION"
+      ],
+      "assertions": [
+        {
+          "topic": "formula",
+          "statement": "Uy calcula OPTION candleEndTime=floor(serverTime/T)*T+2*T; M1 observado compatível, sem garantia universal.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-room"
+          ],
+          "validation_layer": "client"
+        },
+        {
+          "topic": "observed",
+          "statement": "Primeira BTCUSDX e duas IDXUSDT aguardaram próxima vela; IDXUSDT com esperas agendadas55.299s e10.200s.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-demo-one",
+            "capture-boundary-orders"
+          ],
+          "validation_layer": "wire"
+        },
+        {
+          "topic": "clocks",
+          "statement": "createdAtBrokerTime e recebimento local usam relógios distintos; OPEN/terminal chegam depois dos alvos, sem substituir alvos.",
+          "provenance": "inference",
+          "source_ids": [
+            "catalog-inference"
+          ],
+          "validation_layer": "inference"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [
+        "Aliases estáveis em SEND, confirmação e eventos.",
+        "Histórico complementar não reteve clientOrderId original para comparação direta."
+      ],
+      "unresolved": [
+        "q-server-window",
+        "q-order-variants",
+        "q-ambiguous-order"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "rule_type": "order-schedule",
+      "details": {
+        "pending": "accepted, scheduled, not active",
+        "open": "active after scheduled start",
+        "target_formula": "floor(serverTime / T) * T + 2 * T",
+        "observed_mode": "OPTION",
+        "observed_timeframe": "M1",
+        "broker_target_vs_arrival": "separate",
+        "later_send_remaining": "approximately10s; before lock, not threshold test",
+        "history_matching": "first: clientOrderId; later: createdAtBrokerTime+symbol+direction"
+      }
+    },
+    {
+      "id": "asset-eligibility",
+      "purpose": "Elegibilidade exige mercado aberto e configuração ativa da modalidade solicitada.",
+      "account_scope": "TEST",
+      "modes": [
+        "OPTION",
+        "RETRACTION_DURATION",
+        "RETRACTION_ENDTIME"
+      ],
+      "assertions": [
+        {
+          "topic": "rule",
+          "statement": "OPEN && configModes[mode] exists && status ACTIVE; modalidade ausente/desconhecida nunca estabelece elegibilidade.",
+          "provenance": "public-client",
+          "source_ids": [
+            "source-main"
+          ],
+          "validation_layer": "client"
+        },
+        {
+          "topic": "snapshot",
+          "statement": "37 listados, nove elegíveis OPTION; BTCUSDT aberto sem OPTION ativo distinto de BTCUSDX ativo.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ],
+      "schemas": {
+        "response": {
+          "description": "Projeção documental parcial; esquema completo desconhecido."
+        },
+        "errors": {
+          "description": "Códigos, envelopes e limites de erro não retidos."
+        }
+      },
+      "side_effects": "Documentação apenas; nenhuma ação executada por este artefato.",
+      "correlation": [],
+      "unresolved": [
+        "q-asset-inventory"
+      ],
+      "conflicts": [],
+      "validation_status": "partial",
+      "python_validation": "unverified",
+      "scope_evidenced": true,
+      "ready_for_integration": false,
+      "rule_type": "asset-eligibility",
+      "details": {
+        "formula": "marketStatus == OPEN and configModes[mode] exists and configModes[mode].status == ACTIVE",
+        "missing_mode_eligible": false,
+        "unknown_mode_eligible": false,
+        "snapshot_total": 37,
+        "snapshot_option_eligible": 9,
+        "preserved_asset_rows": 10,
+        "unretained_symbols": 27,
+        "note": "Nove elegíveis + BTCUSDT preservados; demais27 não reconstruídos. Ausência em projeção não significa ausente na resposta."
+      }
+    }
+  ],
+  "asset_observations": [
+    {
+      "id": "asset-idxusdt-option",
+      "symbol": "IDXUSDT",
+      "market_status": "OPEN",
+      "mode": "OPTION",
+      "mode_status": "ACTIVE",
+      "eligible": true,
+      "timeframes": [],
+      "payout": "96",
+      "doji_rule": null,
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "IDXUSDT (IDX/USDT) elegível OPTION, payout96 no instante; doji não provocado. Configuração individual de timeframes/doji não retida; array vazio significa desconhecido nesta projeção.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-btcusdx-option",
+      "symbol": "BTCUSDX",
+      "market_status": "OPEN",
+      "mode": "OPTION",
+      "mode_status": "ACTIVE",
+      "eligible": true,
+      "timeframes": [
+        "M1",
+        "M5",
+        "M15"
+      ],
+      "payout": "90",
+      "doji_rule": "REFUND",
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "BTCUSDX (BITCOIN) elegível OPTION, payout90 no instante; doji não provocado. M1/M5/M15 e REFUND retidos para BTCUSDX.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-memxusdt-option",
+      "symbol": "MEMXUSDT",
+      "market_status": "OPEN",
+      "mode": "OPTION",
+      "mode_status": "ACTIVE",
+      "eligible": true,
+      "timeframes": [],
+      "payout": "96",
+      "doji_rule": null,
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "MEMXUSDT (MEMX/USDT) elegível OPTION, payout96 no instante; doji não provocado. Configuração individual de timeframes/doji não retida; array vazio significa desconhecido nesta projeção.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-ethusdx-option",
+      "symbol": "ETHUSDX",
+      "market_status": "OPEN",
+      "mode": "OPTION",
+      "mode_status": "ACTIVE",
+      "eligible": true,
+      "timeframes": [],
+      "payout": "90",
+      "doji_rule": null,
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "ETHUSDX (ETHEREUM) elegível OPTION, payout90 no instante; doji não provocado. Configuração individual de timeframes/doji não retida; array vazio significa desconhecido nesta projeção.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-crxusdt-option",
+      "symbol": "CRXUSDT",
+      "market_status": "OPEN",
+      "mode": "OPTION",
+      "mode_status": "ACTIVE",
+      "eligible": true,
+      "timeframes": [],
+      "payout": "90",
+      "doji_rule": null,
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "CRXUSDT (Crypto Index) elegível OPTION, payout90 no instante; doji não provocado. Configuração individual de timeframes/doji não retida; array vazio significa desconhecido nesta projeção.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-solusdx-option",
+      "symbol": "SOLUSDX",
+      "market_status": "OPEN",
+      "mode": "OPTION",
+      "mode_status": "ACTIVE",
+      "eligible": true,
+      "timeframes": [],
+      "payout": "90",
+      "doji_rule": null,
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "SOLUSDX (SOLANA) elegível OPTION, payout90 no instante; doji não provocado. Configuração individual de timeframes/doji não retida; array vazio significa desconhecido nesta projeção.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-xrpusdx-option",
+      "symbol": "XRPUSDX",
+      "market_status": "OPEN",
+      "mode": "OPTION",
+      "mode_status": "ACTIVE",
+      "eligible": true,
+      "timeframes": [],
+      "payout": "90",
+      "doji_rule": null,
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "XRPUSDX (RIPPLE) elegível OPTION, payout90 no instante; doji não provocado. Configuração individual de timeframes/doji não retida; array vazio significa desconhecido nesta projeção.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-dogeusdx-option",
+      "symbol": "DOGEUSDX",
+      "market_status": "OPEN",
+      "mode": "OPTION",
+      "mode_status": "ACTIVE",
+      "eligible": true,
+      "timeframes": [],
+      "payout": "90",
+      "doji_rule": null,
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "DOGEUSDX (DOGECOIN) elegível OPTION, payout90 no instante; doji não provocado. Configuração individual de timeframes/doji não retida; array vazio significa desconhecido nesta projeção.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-bnbusdx-option",
+      "symbol": "BNBUSDX",
+      "market_status": "OPEN",
+      "mode": "OPTION",
+      "mode_status": "ACTIVE",
+      "eligible": true,
+      "timeframes": [],
+      "payout": "90",
+      "doji_rule": null,
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "BNBUSDX (BNB) elegível OPTION, payout90 no instante; doji não provocado. Configuração individual de timeframes/doji não retida; array vazio significa desconhecido nesta projeção.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-btcusdt-option",
+      "symbol": "BTCUSDT",
+      "market_status": "OPEN",
+      "mode": "OPTION",
+      "mode_status": "INACTIVE",
+      "eligible": false,
+      "timeframes": [],
+      "payout": null,
+      "doji_rule": null,
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "BTCUSDT OPEN sem modalidade ativa; OPTION inativo, detalhes restantes não retidos; não equivale a BTCUSDX.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-btcusdx-retraction_duration",
+      "symbol": "BTCUSDX",
+      "market_status": "OPEN",
+      "mode": "RETRACTION_DURATION",
+      "mode_status": "INACTIVE",
+      "eligible": false,
+      "timeframes": [
+        "M1",
+        "M5",
+        "M15"
+      ],
+      "payout": null,
+      "doji_rule": "LOSS",
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "Retração BTCUSDX inativa com dojiResult LOSS; não houve execução nem doji observado.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    },
+    {
+      "id": "asset-btcusdx-retraction_endtime",
+      "symbol": "BTCUSDX",
+      "market_status": "OPEN",
+      "mode": "RETRACTION_ENDTIME",
+      "mode_status": "INACTIVE",
+      "eligible": false,
+      "timeframes": [
+        "M1",
+        "M5",
+        "M15"
+      ],
+      "payout": null,
+      "doji_rule": "LOSS",
+      "assertions": [
+        {
+          "topic": "snapshot",
+          "statement": "Retração BTCUSDX inativa com dojiResult LOSS; não houve execução nem doji observado.",
+          "provenance": "observed-traffic",
+          "source_ids": [
+            "capture-assets"
+          ],
+          "validation_layer": "wire"
+        }
+      ]
+    }
+  ],
+  "sdk_coverage": [
+    {
+      "method": "client.__init__",
+      "contract_ids": [
+        "connection-lifecycle"
+      ],
+      "gap": "Construtor local configura serviços; não abre transporte.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Construtor local configura serviços; não abre transporte."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "client.is_connected",
+      "contract_ids": [
+        "connection-lifecycle"
+      ],
+      "gap": "Flag local não comprova transporte/canal/dados prontos.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Flag local não comprova transporte/canal/dados prontos."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "client.connect",
+      "contract_ids": [
+        "http-auth-login",
+        "sockjs-negotiation",
+        "stomp-connect",
+        "stomp-connected",
+        "stomp-order-ready-send",
+        "connection-lifecycle"
+      ],
+      "gap": "Login e reconexão de navegador parciais; cliente Python não validado.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Login e reconexão de navegador parciais; cliente Python não validado."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "client.disconnect",
+      "contract_ids": [
+        "connection-lifecycle"
+      ],
+      "gap": "Fechamento limpo observado no navegador; cleanup completo de SDK futuro.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Fechamento limpo observado no navegador; cleanup completo de SDK futuro."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "client.__aenter__",
+      "contract_ids": [
+        "connection-lifecycle"
+      ],
+      "gap": "Ciclo local preservado; conexão real pendente.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Ciclo local preservado; conexão real pendente."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "client.__aexit__",
+      "contract_ids": [
+        "connection-lifecycle"
+      ],
+      "gap": "Ciclo local preservado; cleanup real pendente.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Ciclo local preservado; cleanup real pendente."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "auth.login",
+      "contract_ids": [
+        "http-auth-login"
+      ],
+      "gap": "Cliente Python, expiração e desafios pendentes.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Cliente Python, expiração e desafios pendentes."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "auth.logout",
+      "contract_ids": [
+        "gap-auth-logout"
+      ],
+      "gap": "Revogação remota desconhecida.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Revogação remota desconhecida."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "accounts.list",
+      "contract_ids": [
+        "http-accounts-list"
+      ],
+      "gap": "Somente consulta em contexto TEST documentada; ambientes distintos no retorno.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Somente consulta em contexto TEST documentada; ambientes distintos no retorno."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "accounts.select",
+      "contract_ids": [
+        "context-account-selection"
+      ],
+      "gap": "Seleção local TEST e geração observadas; isolamento atrasado pendente.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Seleção local TEST e geração observadas; isolamento atrasado pendente."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "accounts.balance",
+      "contract_ids": [
+        "event-user-balance",
+        "http-balance"
+      ],
+      "gap": "Estrutura observada sem valores privados; necessidade HTTP pendente.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Estrutura observada sem valores privados; necessidade HTTP pendente."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "accounts.profile",
+      "contract_ids": [
+        "http-profile"
+      ],
+      "gap": "Dados pessoais removidos; esquema completo pendente.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Dados pessoais removidos; esquema completo pendente."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "REAL não exercitado; existência de conta não comprova integração."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "not-applicable",
+          "gap": "Modalidade não se aplica ao ciclo/configuração/conta."
+        }
+      ]
+    },
+    {
+      "method": "market.list_assets",
+      "contract_ids": [
+        "http-assets",
+        "asset-eligibility"
+      ],
+      "gap": "Snapshot parcial do inventário e elegibilidade por modo.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Snapshot parcial do inventário e elegibilidade por modo."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    },
+    {
+      "method": "market.get_asset",
+      "contract_ids": [
+        "http-assets",
+        "asset-eligibility"
+      ],
+      "gap": "Símbolo de protocolo preservado; não presumir endpoint individual.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Símbolo de protocolo preservado; não presumir endpoint individual."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    },
+    {
+      "method": "market.get_timeframes",
+      "contract_ids": [
+        "http-assets",
+        "asset-eligibility"
+      ],
+      "gap": "ConfigModes examinados M1/M5/M15; não confundir com resolução do gráfico.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "ConfigModes examinados M1/M5/M15; não confundir com resolução do gráfico."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    },
+    {
+      "method": "market.get_candles",
+      "contract_ids": [
+        "http-candles"
+      ],
+      "gap": "BTCUSDX/M5 observado; bordas/paginação pendentes.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "BTCUSDX/M5 observado; bordas/paginação pendentes."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    },
+    {
+      "method": "market.stream_candles",
+      "contract_ids": [
+        "stomp-graph-subscribe",
+        "stomp-graph-unsubscribe",
+        "event-trade",
+        "event-candles-history"
+      ],
+      "gap": "Trocas de contexto observadas; perda/normalização e isolamento parcial.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Trocas de contexto observadas; perda/normalização e isolamento parcial."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    },
+    {
+      "method": "market.stream_ticker",
+      "contract_ids": [
+        "event-ticker"
+      ],
+      "gap": "Evento observado; contrato exato e ritmo parciais.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Evento observado; contrato exato e ritmo parciais."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    },
+    {
+      "method": "market.stream_order_book",
+      "contract_ids": [
+        "stomp-book-subscribe",
+        "stomp-book-unsubscribe",
+        "event-book",
+        "event-book-orders",
+        "event-book-order"
+      ],
+      "gap": "Semântica snapshot/delta incompleta; não confirma execução própria.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Semântica snapshot/delta incompleta; não confirma execução própria."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    },
+    {
+      "method": "orders.place",
+      "contract_ids": [
+        "stomp-execute-subscribe",
+        "stomp-execute-send",
+        "stomp-execute-message",
+        "native-order-readiness",
+        "ui-investment",
+        "ui-entry-window",
+        "order-scheduling"
+      ],
+      "gap": "Três TEST/OPTION/M1 observadas; prova nativa e reconciliação bloqueiam integração.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Três TEST/OPTION/M1 observadas; prova nativa e reconciliação bloqueiam integração."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    },
+    {
+      "method": "orders.get",
+      "contract_ids": [
+        "gap-order-lookup",
+        "http-orders-history"
+      ],
+      "gap": "Histórico correlacionado não comprova lookup individual.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Histórico correlacionado não comprova lookup individual."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    },
+    {
+      "method": "orders.wait_result",
+      "contract_ids": [
+        "event-single-user-order",
+        "order-scheduling"
+      ],
+      "gap": "PENDING/OPEN/WIN/LOSE M1 observados; demais resultados e perdas pendentes.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "PENDING/OPEN/WIN/LOSE M1 observados; demais resultados e perdas pendentes."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    },
+    {
+      "method": "orders.history",
+      "contract_ids": [
+        "http-orders-history",
+        "http-history-filters"
+      ],
+      "gap": "Array/filtros parciais; paginação e legados pendentes.",
+      "dimensions": [
+        {
+          "environment": "TEST",
+          "mode": "OPTION",
+          "status": "partial",
+          "gap": "Array/filtros parciais; paginação e legados pendentes."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "TEST",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "OPTION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_DURATION",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        },
+        {
+          "environment": "REAL",
+          "mode": "RETRACTION_ENDTIME",
+          "status": "gap",
+          "gap": "Sem evidência operacional específica deste ambiente/modalidade; retrações inativas nos ativos examinados."
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "q-native-auth",
+      "question": "Login independente do navegador, expiração, erros e desafios 2FA/CAPTCHA não foram validados.",
+      "affected_ids": [
+        "http-auth-login"
+      ],
+      "resolution_criterion": "Fluxo nativo suportado documentado e leitura autorizada de sucesso/erros, sem extrair segredos nem contornar desafios.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-http-errors",
+      "question": "Obrigatoriedade de headers, erros, limites de requisição e respostas completas permanecem parciais.",
+      "affected_ids": [
+        "http-auth-login",
+        "http-accounts-list",
+        "http-profile",
+        "http-assets",
+        "http-favorites",
+        "http-candles",
+        "http-broker-time",
+        "http-parameters",
+        "http-orders-history",
+        "http-history-filters",
+        "http-order-composition",
+        "http-balance"
+      ],
+      "resolution_criterion": "Captura sanitizada de fluxos autorizados de leitura e documentação das respostas/erros; não provocar bloqueios por repetição.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-account-isolation",
+      "question": "Descarte de respostas/eventos tardios entre contas e gerações não foi exercitado.",
+      "affected_ids": [
+        "http-accounts-list",
+        "stomp-graph-subscribe",
+        "stomp-graph-unsubscribe",
+        "stomp-graph-message",
+        "stomp-book-subscribe",
+        "stomp-book-unsubscribe",
+        "stomp-book-message",
+        "stomp-account-subscribe",
+        "stomp-account-message",
+        "stomp-notifications-subscribe",
+        "stomp-execute-subscribe",
+        "stomp-execute-send",
+        "stomp-execute-message",
+        "stomp-order-ready-subscribe",
+        "stomp-order-ready-send",
+        "stomp-order-ready-message",
+        "stomp-resume-ready-subscribe",
+        "stomp-resume-ready-send",
+        "stomp-resume-ready-message",
+        "event-user-balance",
+        "context-account-selection",
+        "connection-lifecycle",
+        "market-context-switches"
+      ],
+      "resolution_criterion": "Evidenciar correlação/isolamento, limpeza e rejeição de geração anterior em cenários autorizados de leitura.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-asset-inventory",
+      "question": "A resposta teve 37 ativos, mas somente nove elegíveis e BTCUSDT foram preservados individualmente.",
+      "affected_ids": [
+        "http-assets",
+        "asset-eligibility"
+      ],
+      "resolution_criterion": "Nova consulta de leitura sanitizada pode completar os demais27 e todos os configModes sem inferir os símbolos ausentes.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-candle-bounds",
+      "question": "Inclusão de from/to, limites máximos, ordenação e paginação completa de candles desconhecidos.",
+      "affected_ids": [
+        "http-candles"
+      ],
+      "resolution_criterion": "Consultas autorizadas de leitura com intervalos sobrepostos e limites documentam unidades, bordas e paginação.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-history-pagination",
+      "question": "Histórico completo, filtros e paginação não foram comprovados; clientOrderId pode faltar em legados.",
+      "affected_ids": [
+        "http-orders-history",
+        "http-history-filters"
+      ],
+      "resolution_criterion": "Comparar páginas/filtros por conta e versões de registros em consultas de leitura sanitizadas.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-order-lookup",
+      "question": "Consulta individual de ordem e reconciliação por ID/clientOrderId não têm contrato comprovado.",
+      "affected_ids": [
+        "http-orders-history",
+        "http-order-composition",
+        "gap-order-lookup",
+        "native-order-readiness"
+      ],
+      "resolution_criterion": "Identificar mecanismo remoto suportado por evidência de leitura; não inventar GET /orders/{id}.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-logout",
+      "question": "Limpeza local é referenciada; revogação/logout remoto não foi comprovado.",
+      "affected_ids": [
+        "gap-auth-logout"
+      ],
+      "resolution_criterion": "Identificar eventual contrato suportado e seus efeitos em fluxo autorizado; não presumir endpoint de logout.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-balance-query",
+      "question": "Necessidade e esquema de /bank/balanceComplete para accounts.balance não foram confirmados.",
+      "affected_ids": [
+        "http-balance",
+        "event-user-balance"
+      ],
+      "resolution_criterion": "Evidenciar resposta sanitizada por conta e relação com user_balance, sem persistir valores privados.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-sockjs",
+      "question": "/info, transporte negociado, fallbacks e parâmetros SockJS não foram retidos.",
+      "affected_ids": [
+        "stomp-graph-subscribe",
+        "stomp-graph-message",
+        "stomp-book-subscribe",
+        "stomp-book-message",
+        "stomp-account-subscribe",
+        "stomp-account-message",
+        "stomp-notifications-subscribe",
+        "stomp-execute-subscribe",
+        "stomp-execute-send",
+        "stomp-execute-message",
+        "stomp-order-ready-subscribe",
+        "stomp-order-ready-send",
+        "stomp-order-ready-message",
+        "stomp-resume-ready-subscribe",
+        "stomp-resume-ready-send",
+        "stomp-resume-ready-message",
+        "sockjs-negotiation",
+        "stomp-connect",
+        "stomp-connected",
+        "connection-lifecycle"
+      ],
+      "resolution_criterion": "Coleta somente de leitura registra caminhos parametrizados e nomes de parâmetros; credenciais, IDs originais e URLs autenticados removidos.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-heartbeat",
+      "question": "Valores negociados de heart-beat não foram retidos; constantes públicas 1s e 5s pertencem a clientes distintos.",
+      "affected_ids": [
+        "stomp-graph-subscribe",
+        "stomp-graph-message",
+        "stomp-book-subscribe",
+        "stomp-book-message",
+        "stomp-account-subscribe",
+        "stomp-account-message",
+        "stomp-notifications-subscribe",
+        "stomp-execute-subscribe",
+        "stomp-execute-send",
+        "stomp-execute-message",
+        "stomp-order-ready-subscribe",
+        "stomp-order-ready-send",
+        "stomp-order-ready-message",
+        "stomp-resume-ready-subscribe",
+        "stomp-resume-ready-send",
+        "stomp-resume-ready-message",
+        "sockjs-negotiation",
+        "stomp-connect",
+        "stomp-connected",
+        "event-order-channel-ready",
+        "connection-lifecycle",
+        "client-heartbeat-variants"
+      ],
+      "resolution_criterion": "Retenção segura dos valores não sensíveis CONNECT/CONNECTED e identificação do caminho ativo, sem tratá-los como garantia universal.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-stream-semantics",
+      "question": "Ritmo, snapshots/deltas, perda, ordem e normalização dos streams permanecem parciais.",
+      "affected_ids": [
+        "stomp-graph-subscribe",
+        "stomp-graph-unsubscribe",
+        "stomp-graph-message",
+        "stomp-book-subscribe",
+        "stomp-book-unsubscribe",
+        "stomp-book-message",
+        "stomp-account-subscribe",
+        "stomp-account-message",
+        "event-trade",
+        "event-ticker",
+        "event-candles-history",
+        "event-broker-server-time",
+        "event-book",
+        "event-book-orders",
+        "event-book-order",
+        "market-context-switches"
+      ],
+      "resolution_criterion": "Capturas de leitura correlacionadas documentam envelopes e semântica por canal sem usar book como confirmação de execução.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-book-event-channel",
+      "question": "Evento genérico book foi contado, mas seu destino e envelope específicos não foram preservados.",
+      "affected_ids": [
+        "event-book"
+      ],
+      "resolution_criterion": "Captura sanitizada de leitura associa book ao destino/envelope efetivos; não deduzir canal só pelo nome do evento.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-resume",
+      "question": "Fluxo resume-ready, nonce/receipt, timeout, stale events e restauração parcial não foram exercitados.",
+      "affected_ids": [
+        "stomp-resume-ready-subscribe",
+        "stomp-resume-ready-send",
+        "stomp-resume-ready-message",
+        "stomp-connect",
+        "stomp-connected",
+        "event-order-channel-ready",
+        "connection-lifecycle"
+      ],
+      "resolution_criterion": "Fluxo suportado de leitura demonstra probe, correlação por aliases, timeout, limpeza e rejeição de eventos atrasados.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-interaction-proof",
+      "question": "Aquisição suportada de interactionProof para SDK nativo e exigências do servidor não estão resolvidas.",
+      "affected_ids": [
+        "http-orders-rest-place",
+        "stomp-execute-subscribe",
+        "stomp-execute-send",
+        "stomp-execute-message",
+        "native-order-readiness"
+      ],
+      "resolution_criterion": "Mecanismo oficialmente suportado ou evidenciado para cliente nativo; nunca fabricar prova, interação confiável ou bypass.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-ambiguous-order",
+      "question": "Falha durante envio e reconciliação ambígua não foram exercitadas; idempotência não comprovada.",
+      "affected_ids": [
+        "http-orders-rest-place",
+        "http-orders-rest-cancel",
+        "stomp-execute-subscribe",
+        "stomp-execute-send",
+        "stomp-execute-message",
+        "event-single-user-order",
+        "gap-order-lookup",
+        "connection-lifecycle",
+        "native-order-readiness",
+        "order-scheduling"
+      ],
+      "resolution_criterion": "Mecanismo suportado de consulta reconcilia publicação sem resposta conclusiva; não repetir automaticamente ordens.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-order-variants",
+      "question": "REAL, retrações, doji, demais resultados e execução M5/M15 não têm evidência operacional.",
+      "affected_ids": [
+        "http-orders-rest-place",
+        "http-orders-rest-cancel",
+        "stomp-execute-subscribe",
+        "stomp-execute-send",
+        "stomp-execute-message",
+        "event-single-user-order",
+        "native-order-readiness",
+        "ui-investment",
+        "ui-entry-window",
+        "order-scheduling"
+      ],
+      "resolution_criterion": "Evidência específica de cada ambiente/modalidade/timeframe por investigação separada autorizada; sem ampliar estes três testes.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-server-amount",
+      "question": "Rejeição ou aceitação de investimento fracionário pelo servidor desconhecida; UI bloqueou antes do SEND.",
+      "affected_ids": [
+        "ui-investment"
+      ],
+      "resolution_criterion": "Contrato suportado ou evidência wire autorizada da validação monetária; manter Decimal e não deduzir precisão de outros campos.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-server-window",
+      "question": "Regra do servidor no intervalo bloqueado, tolerância e código de erro desconhecidos.",
+      "affected_ids": [
+        "ui-entry-window",
+        "order-scheduling"
+      ],
+      "resolution_criterion": "Contrato suportado ou evidência autorizada específica; nenhum pedido foi enviado no intervalo e não se deduz rejeição do servidor.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-rest-order",
+      "question": "POST /orders e cancelamento são referências estáticas alternativas, sem execução observada.",
+      "affected_ids": [
+        "http-orders-rest-place",
+        "http-orders-rest-cancel"
+      ],
+      "resolution_criterion": "Evidência específica identifica caminho suportado e ativo; não promover descoberta do bundle a suporte do servidor.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-profile",
+      "question": "Dados pessoais foram removidos; esquema de perfil e política de minimização precisam ser definidos.",
+      "affected_ids": [
+        "http-profile"
+      ],
+      "resolution_criterion": "Captura de leitura que preserve somente nomes/tipos necessários, sem valores pessoais.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-favorites",
+      "question": "Formato e atualização das preferências são parciais e não estabelecem ativos operáveis.",
+      "affected_ids": [
+        "http-favorites"
+      ],
+      "resolution_criterion": "Captura sanitizada de leitura documenta estrutura das preferências sem confundir elegibilidade.",
+      "blocks_readiness": true
+    },
+    {
+      "id": "q-parameters",
+      "question": "Chaves e semântica completas de parâmetros gerais não foram retidas.",
+      "affected_ids": [
+        "http-parameters"
+      ],
+      "resolution_criterion": "Projeção de leitura com campos necessários; não substituir configModes por parâmetros gerais.",
+      "blocks_readiness": true
+    }
+  ],
+  "adjacent_features": [
+    {
+      "id": "adjacent-notifications",
+      "family": "notifications",
+      "classification": "out-of-scope",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Família adjacente classificada; existência de referência ou consulta auxiliar do site não comprova suporte do SDK e não autoriza mutação. Saques permanecem fora do escopo financeiro; nenhum contrato exercitado é presumido."
+    },
+    {
+      "id": "adjacent-gamification",
+      "family": "gamification",
+      "classification": "out-of-scope",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Família adjacente classificada; existência de referência ou consulta auxiliar do site não comprova suporte do SDK e não autoriza mutação. Saques permanecem fora do escopo financeiro; nenhum contrato exercitado é presumido."
+    },
+    {
+      "id": "adjacent-championship",
+      "family": "championship",
+      "classification": "out-of-scope",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Família adjacente classificada; existência de referência ou consulta auxiliar do site não comprova suporte do SDK e não autoriza mutação. Saques permanecem fora do escopo financeiro; nenhum contrato exercitado é presumido."
+    },
+    {
+      "id": "adjacent-oauth",
+      "family": "OAuth",
+      "classification": "out-of-scope",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Família adjacente classificada; existência de referência ou consulta auxiliar do site não comprova suporte do SDK e não autoriza mutação. Saques permanecem fora do escopo financeiro; nenhum contrato exercitado é presumido."
+    },
+    {
+      "id": "adjacent-signup-password-recovery",
+      "family": "signup-password-recovery",
+      "classification": "out-of-scope",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Família adjacente classificada; existência de referência ou consulta auxiliar do site não comprova suporte do SDK e não autoriza mutação. Saques permanecem fora do escopo financeiro; nenhum contrato exercitado é presumido."
+    },
+    {
+      "id": "adjacent-copy-trading",
+      "family": "copy-trading",
+      "classification": "out-of-scope",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Família adjacente classificada; existência de referência ou consulta auxiliar do site não comprova suporte do SDK e não autoriza mutação. Saques permanecem fora do escopo financeiro; nenhum contrato exercitado é presumido."
+    },
+    {
+      "id": "adjacent-coupons",
+      "family": "coupons",
+      "classification": "out-of-scope",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Família adjacente classificada; existência de referência ou consulta auxiliar do site não comprova suporte do SDK e não autoriza mutação. Saques permanecem fora do escopo financeiro; nenhum contrato exercitado é presumido."
+    },
+    {
+      "id": "adjacent-deposits",
+      "family": "deposits",
+      "classification": "out-of-scope",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Família adjacente classificada; existência de referência ou consulta auxiliar do site não comprova suporte do SDK e não autoriza mutação. Saques permanecem fora do escopo financeiro; nenhum contrato exercitado é presumido."
+    },
+    {
+      "id": "adjacent-withdrawals",
+      "family": "withdrawals",
+      "classification": "out-of-scope",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Família adjacente classificada; existência de referência ou consulta auxiliar do site não comprova suporte do SDK e não autoriza mutação. Saques permanecem fora do escopo financeiro; nenhum contrato exercitado é presumido."
+    },
+    {
+      "id": "adjacent-exchange-spot",
+      "family": "exchange-spot",
+      "classification": "out-of-scope",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Família adjacente classificada; existência de referência ou consulta auxiliar do site não comprova suporte do SDK e não autoriza mutação. Saques permanecem fora do escopo financeiro; nenhum contrato exercitado é presumido."
+    },
+    {
+      "id": "navigation-login",
+      "family": "/login",
+      "classification": "navigation",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Rota de navegação do navegador; não é endpoint de https://api.ebinex.com."
+    },
+    {
+      "id": "navigation-profile",
+      "family": "/profile",
+      "classification": "navigation",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Rota de navegação do navegador; não é endpoint de https://api.ebinex.com."
+    },
+    {
+      "id": "navigation-orders-center-trade",
+      "family": "/orders_center_trade",
+      "classification": "navigation",
+      "source_ids": [
+        "source-main"
+      ],
+      "notes": "Rota de navegação do navegador; não é endpoint de https://api.ebinex.com."
+    },
+    {
+      "id": "alternative-http-orders-rest-place",
+      "family": "http-orders-rest-place",
+      "classification": "alternative-path",
+      "source_ids": [
+        "source-room"
+      ],
+      "notes": "Referência estática alternativa no bundle; execução observada usou STOMP; sem suporte operacional presumido."
+    },
+    {
+      "id": "alternative-http-orders-rest-cancel",
+      "family": "http-orders-rest-cancel",
+      "classification": "alternative-path",
+      "source_ids": [
+        "source-room"
+      ],
+      "notes": "Referência estática alternativa no bundle; execução observada usou STOMP; sem suporte operacional presumido."
+    }
+  ],
+  "schema_version": "1.0"
+}

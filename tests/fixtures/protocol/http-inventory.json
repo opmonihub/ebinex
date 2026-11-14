@@ -1,0 +1,740 @@
+{
+  "scenario": "Inventário HTTP observado e referências individuais; REST alternativo permanece estático.",
+  "source_ids": [
+    "capture-http",
+    "source-main",
+    "source-room",
+    "capture-demo-one",
+    "capture-boundary-orders"
+  ],
+  "collected_at": "2026-11-13T00:00:00-03:00",
+  "collected_at_precision": "day",
+  "provenance": "observed-traffic",
+  "transformations": [
+    "Projeção documental sanitizada a partir das observações preservadas no design e na memória da sessão; não é frame bruto.",
+    "IDs originais substituídos por aliases estáveis por coleta; valores privados, headers sensíveis e prova removidos.",
+    "Campos ausentes não foram reconstruídos; tipos e horários retidos quando disponíveis."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "evidence_label": "observed projection",
+    "http": [
+      {
+        "at": "2026-11-14T01:11:31.882Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/gamification/journey",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 145
+      },
+      {
+        "at": "2026-11-14T01:11:32.051Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/users/listAccounts",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 291
+      },
+      {
+        "at": "2026-11-14T01:11:32.083Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/gamification/journey/missions",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 202
+      },
+      {
+        "at": "2026-11-14T01:11:32.199Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/parameters",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 205
+      },
+      {
+        "at": "2026-11-14T01:11:32.262Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/users/listAccounts",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 150
+      },
+      {
+        "at": "2026-11-14T01:11:44.404Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 124
+      },
+      {
+        "at": "2026-11-14T01:11:59.541Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 127
+      },
+      {
+        "at": "2026-11-14T01:12:14.671Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 112
+      },
+      {
+        "at": "2026-11-14T01:12:29.790Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 112
+      },
+      {
+        "at": "2026-11-14T01:12:42.352Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/championship",
+          "queryKeys": [
+            "filter",
+            "page",
+            "size"
+          ],
+          "query": {
+            "page": "0",
+            "size": "20"
+          }
+        },
+        "status": 200,
+        "elapsedMs": 108
+      },
+      {
+        "at": "2026-11-14T01:12:44.927Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 132
+      },
+      {
+        "at": "2026-11-14T01:13:00.055Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 117
+      },
+      {
+        "at": "2026-11-14T01:13:15.189Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 118
+      },
+      {
+        "at": "2026-11-14T01:13:30.324Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 119
+      },
+      {
+        "at": "2026-11-14T01:13:45.469Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 128
+      },
+      {
+        "at": "2026-11-14T01:14:00.599Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 125
+      },
+      {
+        "at": "2026-11-14T01:14:15.738Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 119
+      },
+      {
+        "at": "2026-11-14T01:14:30.871Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 117
+      },
+      {
+        "at": "2026-11-14T01:14:46.000Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 116
+      },
+      {
+        "at": "2026-11-14T01:15:01.143Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 124
+      },
+      {
+        "at": "2026-11-14T01:15:16.266Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 116
+      },
+      {
+        "at": "2026-11-14T01:15:31.401Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 116
+      },
+      {
+        "at": "2026-11-14T01:15:46.533Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 118
+      },
+      {
+        "at": "2026-11-14T01:16:01.707Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 158
+      },
+      {
+        "at": "2026-11-14T01:16:16.858Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 131
+      },
+      {
+        "at": "2026-11-14T01:16:31.993Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 129
+      },
+      {
+        "at": "2026-11-14T01:16:47.113Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 113
+      },
+      {
+        "at": "2026-11-14T01:16:57.760Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/championship/active/ranking/user",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 97
+      },
+      {
+        "at": "2026-11-14T01:17:02.274Z",
+        "method": "GET",
+        "url": {
+          "origin": "https://api.ebinex.com",
+          "path": "/orders/availableSymbols",
+          "queryKeys": [],
+          "query": {}
+        },
+        "status": 200,
+        "elapsedMs": 146
+      }
+    ],
+    "observed_later_http": [
+      {
+        "method": "GET",
+        "path": "/gamification/journey",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/listAccounts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/gamification/journey/missions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/parameters",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/orders/availableSymbols",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/favoritesSymbols",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/championship",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/dataProvider/aggregatedTrades",
+        "status": 200
+      }
+    ],
+    "inventory_documentary_rows": [
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "assertions": [
+          {
+            "topic": "wire",
+            "statement": "Cliente envia email, password, code2fa, keepLoggedIn, captchaCode e espera token/accounts; payload e resposta autenticada não gravados.",
+            "provenance": "public-client",
+            "source_ids": [
+              "source-main"
+            ],
+            "validation_layer": "client"
+          },
+          {
+            "topic": "ui-login",
+            "statement": "Login de navegador observado; isso não valida requisição Python nem registra resposta wire.",
+            "provenance": "observed-ui",
+            "source_ids": [
+              "capture-context"
+            ],
+            "validation_layer": "ui"
+          }
+        ],
+        "contract_id": "http-auth-login"
+      },
+      {
+        "method": "GET",
+        "path": "/users/listAccounts",
+        "assertions": [
+          {
+            "topic": "response",
+            "statement": "GET200 em TEST; campos de ambientes, papel e defaultCoinBalance referenciados; valores e IDs privados removidos.",
+            "provenance": "observed-traffic",
+            "source_ids": [
+              "capture-http"
+            ],
+            "validation_layer": "wire"
+          }
+        ],
+        "contract_id": "http-accounts-list"
+      },
+      {
+        "method": "GET",
+        "path": "/users",
+        "assertions": [
+          {
+            "topic": "route-reference",
+            "statement": "Rota presente no cliente; dados pessoais não persistidos.",
+            "provenance": "public-client",
+            "source_ids": [
+              "source-main"
+            ],
+            "validation_layer": "client"
+          },
+          {
+            "topic": "route-observed",
+            "statement": "Consulta observada no DevTools; corpo/status exatos não retidos.",
+            "provenance": "observed-traffic",
+            "source_ids": [
+              "capture-http"
+            ],
+            "validation_layer": "wire"
+          }
+        ],
+        "contract_id": "http-profile"
+      },
+      {
+        "method": "GET",
+        "path": "/orders/availableSymbols",
+        "assertions": [
+          {
+            "topic": "snapshot",
+            "statement": "GET200; 37 entradas, nove elegíveis OPTION em 2026-11-13T22:19:41.260-03:00.",
+            "provenance": "observed-traffic",
+            "source_ids": [
+              "capture-assets"
+            ],
+            "validation_layer": "wire"
+          },
+          {
+            "topic": "eligibility",
+            "statement": "Exige marketStatus OPEN e configModes[mode] existente com status ACTIVE.",
+            "provenance": "public-client",
+            "source_ids": [
+              "source-main"
+            ],
+            "validation_layer": "client"
+          }
+        ],
+        "contract_id": "http-assets"
+      },
+      {
+        "method": "GET",
+        "path": "/users/favoritesSymbols",
+        "assertions": [
+          {
+            "topic": "observed",
+            "statement": "GET200 observado; favoritos não equivalem a ativos elegíveis.",
+            "provenance": "observed-traffic",
+            "source_ids": [
+              "capture-http"
+            ],
+            "validation_layer": "wire"
+          }
+        ],
+        "contract_id": "http-favorites"
+      },
+      {
+        "method": "GET",
+        "path": "/dataProvider/aggregatedTrades",
+        "assertions": [
+          {
+            "topic": "request",
+            "statement": "GET200 BTCUSDX/M5; symbol,candleTimeFrame,from,to,limit; from/to em milissegundos.",
+            "provenance": "observed-traffic",
+            "source_ids": [
+              "capture-http"
+            ],
+            "validation_layer": "wire"
+          },
+          {
+            "topic": "bounds",
+            "statement": "Inclusão das bordas e paginação completa não comprovadas.",
+            "provenance": "unknown",
+            "source_ids": [
+              "catalog-gaps"
+            ],
+            "validation_layer": "unknown"
+          }
+        ],
+        "contract_id": "http-candles"
+      },
+      {
+        "method": "GET",
+        "path": "/orders/getBrokerTimestamp",
+        "assertions": [
+          {
+            "topic": "reference",
+            "statement": "Cliente referencia symbol e espera retorno numérico; captura deste endpoint pendente; distinto de broker_server_time.",
+            "provenance": "public-client",
+            "source_ids": [
+              "source-main"
+            ],
+            "validation_layer": "client"
+          }
+        ],
+        "contract_id": "http-broker-time"
+      },
+      {
+        "method": "GET",
+        "path": "/parameters",
+        "assertions": [
+          {
+            "topic": "observed",
+            "statement": "GET200; chaves não presumidas imutáveis e não substituem configModes.",
+            "provenance": "observed-traffic",
+            "source_ids": [
+              "capture-http"
+            ],
+            "validation_layer": "wire"
+          }
+        ],
+        "contract_id": "http-parameters"
+      },
+      {
+        "method": "GET",
+        "path": "/orders",
+        "assertions": [
+          {
+            "topic": "response",
+            "statement": "GET200 em TEST retorna array; filtros candleTimeFrames,symbols,statuses,page,size.",
+            "provenance": "observed-traffic",
+            "source_ids": [
+              "capture-http"
+            ],
+            "validation_layer": "wire"
+          },
+          {
+            "topic": "first-match",
+            "statement": "Primeira ordem BTCUSDX confirmada por mesmo clientOrderId e WIN.",
+            "provenance": "observed-traffic",
+            "source_ids": [
+              "capture-demo-one"
+            ],
+            "validation_layer": "wire"
+          },
+          {
+            "topic": "later-match",
+            "statement": "Duas IDXUSDT localizadas por createdAtBrokerTime+symbol+direction; clientOrderId existia mas valor não foi retido para comparação direta nesta conferência.",
+            "provenance": "observed-traffic",
+            "source_ids": [
+              "capture-boundary-orders"
+            ],
+            "validation_layer": "wire"
+          }
+        ],
+        "contract_id": "http-orders-history"
+      },
+      {
+        "method": "GET",
+        "path": "/report/operationFilters",
+        "assertions": [
+          {
+            "topic": "reference",
+            "statement": "Referência estática com conta esperada; captura pendente.",
+            "provenance": "public-client",
+            "source_ids": [
+              "source-main"
+            ],
+            "validation_layer": "client"
+          }
+        ],
+        "contract_id": "http-history-filters"
+      },
+      {
+        "method": "GET",
+        "path": "/orders/{orderId}/candlesComposition",
+        "assertions": [
+          {
+            "topic": "reference",
+            "statement": "beforeCandlesCount e afterCandlesCount no cliente; endpoint auxiliar não comprova GET individual de ordem.",
+            "provenance": "public-client",
+            "source_ids": [
+              "source-main"
+            ],
+            "validation_layer": "client"
+          }
+        ],
+        "contract_id": "http-order-composition"
+      },
+      {
+        "method": "POST",
+        "path": "/orders",
+        "assertions": [
+          {
+            "topic": "reference",
+            "statement": "Presente no bundle da sala; três envios observados usaram STOMP; payload REST completo não presumido.",
+            "provenance": "public-client",
+            "source_ids": [
+              "source-room"
+            ],
+            "validation_layer": "client"
+          }
+        ],
+        "contract_id": "http-orders-rest-place"
+      },
+      {
+        "method": "POST",
+        "path": "/orders/{orderId}/cancel",
+        "assertions": [
+          {
+            "topic": "reference",
+            "statement": "Presente no bundle; não foi executado e SDK não expõe cancel.",
+            "provenance": "public-client",
+            "source_ids": [
+              "source-room"
+            ],
+            "validation_layer": "client"
+          }
+        ],
+        "contract_id": "http-orders-rest-cancel"
+      },
+      {
+        "method": "GET",
+        "path": "/bank/balanceComplete",
+        "assertions": [
+          {
+            "topic": "reference",
+            "statement": "Rota estática; não há valores privados nem esquema completo persistidos.",
+            "provenance": "public-client",
+            "source_ids": [
+              "source-main"
+            ],
+            "validation_layer": "client"
+          }
+        ],
+        "contract_id": "http-balance"
+      }
+    ],
+    "candles": {
+      "symbol": "BTCUSDX",
+      "candleTimeFrame": "M5",
+      "request_fields": [
+        "symbol",
+        "candleTimeFrame",
+        "from",
+        "to",
+        "limit"
+      ],
+      "time_unit": "epoch-millisecond",
+      "exact_range_values": "not retained",
+      "response_shape": "partial; do not infer HTTP envelope from stream",
+      "range_inclusion": "unknown",
+      "pagination": "partial"
+    },
+    "history": {
+      "account": "account-demo-a",
+      "environment": "TEST",
+      "response": "array",
+      "filters": [
+        "candleTimeFrames",
+        "symbols",
+        "statuses",
+        "page",
+        "size"
+      ],
+      "first_order_match": "same clientOrderId confirmed WIN",
+      "later_orders_match": "createdAtBrokerTime + symbol + direction, not direct clientOrderId comparison",
+      "legacy_clientOrderId": "not always present"
+    },
+    "not_api_routes": [
+      "/login",
+      "/profile",
+      "/orders_center_trade"
+    ],
+    "account_selection": "local context and accountId header; no dedicated remote endpoint evidenced",
+    "logout": "unknown remote route",
+    "individual_order_lookup": "unknown remote route"
+  }
+}

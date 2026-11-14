@@ -1,0 +1,331 @@
+{
+  "scenario": "Envelopes distintos, inscrições e trocas de símbolo/período.",
+  "source_ids": [
+    "capture-realtime",
+    "source-provider"
+  ],
+  "collected_at": "2026-11-13T00:00:00-03:00",
+  "collected_at_precision": "day",
+  "provenance": "observed-traffic",
+  "transformations": [
+    "Projeção documental sanitizada a partir das observações preservadas no design e na memória da sessão; não é frame bruto.",
+    "IDs originais substituídos por aliases estáveis por coleta; valores privados, headers sensíveis e prova removidos.",
+    "Campos ausentes não foram reconstruídos; tipos e horários retidos quando disponíveis."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "capturedAt": "2026-11-14T01:17:13.241Z",
+    "environment": "TEST",
+    "eventCount": 1348,
+    "eventCounts": {
+      "trade": 1084,
+      "user_balance": 1,
+      "book": 7,
+      "broker_server_time": 6,
+      "candles_history": 1,
+      "ticker": 35,
+      "book_orders": 73,
+      "book_order": 72,
+      "championship_rank_refresh": 1
+    },
+    "subscriptions": [
+      {
+        "sequence": 110,
+        "at": "2026-11-14T01:11:31.711Z",
+        "command": "UNSUBSCRIBE",
+        "headerNames": [
+          "id"
+        ]
+      },
+      {
+        "sequence": 111,
+        "at": "2026-11-14T01:11:31.711Z",
+        "command": "UNSUBSCRIBE",
+        "headerNames": [
+          "id"
+        ]
+      },
+      {
+        "sequence": 112,
+        "at": "2026-11-14T01:11:31.712Z",
+        "command": "UNSUBSCRIBE",
+        "headerNames": [
+          "id"
+        ]
+      },
+      {
+        "sequence": 113,
+        "at": "2026-11-14T01:11:31.712Z",
+        "command": "UNSUBSCRIBE",
+        "headerNames": [
+          "id"
+        ]
+      },
+      {
+        "sequence": 114,
+        "at": "2026-11-14T01:11:31.712Z",
+        "command": "UNSUBSCRIBE",
+        "headerNames": [
+          "id"
+        ]
+      },
+      {
+        "sequence": 115,
+        "at": "2026-11-14T01:11:31.731Z",
+        "command": "SUBSCRIBE",
+        "destination": "/user/topic/TEST",
+        "headerNames": [
+          "x-account-session-generation",
+          "id",
+          "destination"
+        ]
+      },
+      {
+        "sequence": 116,
+        "at": "2026-11-14T01:11:31.732Z",
+        "command": "SUBSCRIBE",
+        "destination": "/topic/graph:IDXUSDT:M1",
+        "headerNames": [
+          "id",
+          "destination"
+        ]
+      },
+      {
+        "sequence": 117,
+        "at": "2026-11-14T01:11:31.732Z",
+        "command": "SUBSCRIBE",
+        "destination": "/topic/notifications:{accountId}:TEST",
+        "headerNames": [
+          "x-account-session-generation",
+          "id",
+          "destination"
+        ]
+      },
+      {
+        "sequence": 118,
+        "at": "2026-11-14T01:11:31.733Z",
+        "command": "SUBSCRIBE",
+        "destination": "/user/topic/execute",
+        "headerNames": [
+          "x-account-session-generation",
+          "id",
+          "destination"
+        ]
+      },
+      {
+        "sequence": 119,
+        "at": "2026-11-14T01:11:31.733Z",
+        "command": "SUBSCRIBE",
+        "destination": "/topic/book:TEST:IDXUSDT:M1",
+        "headerNames": [
+          "id",
+          "destination"
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "sequence": 122,
+        "at": "2026-11-14T01:11:31.837Z",
+        "environment": "TEST",
+        "kind": "stomp",
+        "direction": "in",
+        "command": "MESSAGE",
+        "headerNames": [
+          "subscription",
+          "message-id",
+          "destination",
+          "expires",
+          "redelivered",
+          "priority",
+          "persistent",
+          "timestamp",
+          "content-type",
+          "destination-type",
+          "content-length"
+        ],
+        "destination": "/topic/graph:IDXUSDT:M1",
+        "body": {
+          "data": {
+            "event": "trade",
+            "payload": {
+              "t": 1794618660000,
+              "o": 3130.6,
+              "h": 3130.81,
+              "l": 3130.19,
+              "c": 3130.81,
+              "v": 186.20999999999998
+            }
+          }
+        }
+      },
+      {
+        "sequence": 131,
+        "at": "2026-11-14T01:11:32.176Z",
+        "environment": "TEST",
+        "kind": "stomp",
+        "direction": "in",
+        "command": "MESSAGE",
+        "headerNames": [
+          "subscription",
+          "message-id",
+          "destination",
+          "expires",
+          "redelivered",
+          "priority",
+          "persistent",
+          "timestamp",
+          "content-type",
+          "content-length"
+        ],
+        "destination": "/user/topic/TEST",
+        "body": {
+          "data": {
+            "event": "broker_server_time",
+            "payload": {
+              "serverNowDate": 1794618691845
+            }
+          }
+        }
+      },
+      {
+        "sequence": 132,
+        "at": "2026-11-14T01:11:32.183Z",
+        "environment": "TEST",
+        "kind": "stomp",
+        "direction": "in",
+        "command": "MESSAGE",
+        "headerNames": [
+          "subscription",
+          "message-id",
+          "destination",
+          "expires",
+          "redelivered",
+          "priority",
+          "persistent",
+          "timestamp",
+          "content-type",
+          "content-length"
+        ],
+        "destination": "/user/topic/TEST",
+        "body": {
+          "data": {
+            "candleTimeFrame": "M1",
+            "event": "candles_history",
+            "symbol": "IDXUSDT",
+            "payload": {
+              "arrayLength": 351,
+              "sample": [
+                {
+                  "t": 1794597660000,
+                  "o": 3170.43,
+                  "h": 3170.82,
+                  "l": 3169.14,
+                  "c": 3169.17,
+                  "v": 119.17521000000002
+                },
+                {
+                  "t": 1794597720000,
+                  "o": 3169.17,
+                  "h": 3170.23,
+                  "l": 3168.83,
+                  "c": 3169.49,
+                  "v": 44.27002999999995
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "sequence": 129,
+        "at": "2026-11-14T01:11:32.113Z",
+        "environment": "TEST",
+        "kind": "stomp",
+        "direction": "in",
+        "command": "MESSAGE",
+        "headerNames": [
+          "subscription",
+          "message-id",
+          "destination",
+          "expires",
+          "redelivered",
+          "priority",
+          "persistent",
+          "timestamp",
+          "content-type",
+          "content-length"
+        ],
+        "destination": "/user/topic/TEST",
+        "body": {
+          "data": {
+            "event": "user_balance",
+            "payload": {
+              "usdt": "<number>"
+            }
+          }
+        }
+      },
+      {
+        "sequence": 133,
+        "at": "2026-11-14T01:11:32.187Z",
+        "environment": "TEST",
+        "kind": "stomp",
+        "direction": "in",
+        "command": "MESSAGE",
+        "headerNames": [
+          "subscription",
+          "message-id",
+          "destination",
+          "expires",
+          "redelivered",
+          "priority",
+          "persistent",
+          "timestamp",
+          "content-type",
+          "content-length"
+        ],
+        "destination": "/user/topic/TEST",
+        "body": {
+          "data": {
+            "event": "ticker",
+            "payload": {
+              "candleTimeFrame": "M1",
+              "environment": "TEST",
+              "volume": {
+                "green24": "<number>",
+                "red24": "<number>",
+                "volume24": "<number>"
+              },
+              "book": {
+                "green": "<number>",
+                "red": "<number>"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "evidence_label": "observed projection",
+    "symbol_switch_sequence": [
+      "IDXUSDT",
+      "BTCUSDX"
+    ],
+    "resolution_switch_sequence": [
+      "M1",
+      "M5",
+      "M1"
+    ],
+    "switch_sequence_provenance": {
+      "evidence_label": "observed documentary summary",
+      "source": "design section5 and section7; full individual switch timestamps not retained"
+    },
+    "stomp_header_normalization": {
+      "evidence_label": "source-reference",
+      "encoded_colon": "\\c",
+      "normalization": "Decode header escape before parameterizing destination; never retain original identifiers."
+    },
+    "book_warning": "Book events are third-party market structure, not execution acknowledgments.",
+    "private_values": "Only field names/types retained for balances and third-party book records; no account statement."
+  }
+}

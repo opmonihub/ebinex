@@ -1,0 +1,1222 @@
+{
+  "$defs": {
+    "AdjacentFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "family": {
+          "minLength": 1,
+          "title": "Family",
+          "type": "string"
+        },
+        "classification": {
+          "enum": [
+            "out-of-scope",
+            "navigation",
+            "alternative-path"
+          ],
+          "title": "Classification",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "notes": {
+          "minLength": 1,
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "family",
+        "classification",
+        "source_ids",
+        "notes"
+      ],
+      "title": "AdjacentFeature",
+      "type": "object"
+    },
+    "ApplicationEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "purpose": {
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "account_scope": {
+          "enum": [
+            "public",
+            "TEST",
+            "REAL",
+            "TEST-and-REAL",
+            "unknown"
+          ],
+          "title": "Account Scope",
+          "type": "string"
+        },
+        "modes": {
+          "items": {
+            "enum": [
+              "OPTION",
+              "RETRACTION_DURATION",
+              "RETRACTION_ENDTIME"
+            ],
+            "type": "string"
+          },
+          "title": "Modes",
+          "type": "array"
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/Assertion"
+          },
+          "title": "Assertions",
+          "type": "array"
+        },
+        "schemas": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Schemas",
+          "type": "object"
+        },
+        "side_effects": {
+          "minLength": 1,
+          "title": "Side Effects",
+          "type": "string"
+        },
+        "correlation": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Correlation",
+          "type": "array"
+        },
+        "unresolved": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/Conflict"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "validation_status": {
+          "enum": [
+            "unverified",
+            "partial",
+            "verified"
+          ],
+          "title": "Validation Status",
+          "type": "string"
+        },
+        "python_validation": {
+          "enum": [
+            "unverified",
+            "offline-only",
+            "verified"
+          ],
+          "title": "Python Validation",
+          "type": "string"
+        },
+        "scope_evidenced": {
+          "title": "Scope Evidenced",
+          "type": "boolean"
+        },
+        "ready_for_integration": {
+          "title": "Ready For Integration",
+          "type": "boolean"
+        },
+        "event_name": {
+          "minLength": 1,
+          "title": "Event Name",
+          "type": "string"
+        },
+        "contract_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "title": "Contract Ids",
+          "type": "array"
+        },
+        "envelope": {
+          "minLength": 1,
+          "title": "Envelope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "account_scope",
+        "modes",
+        "assertions",
+        "schemas",
+        "side_effects",
+        "correlation",
+        "unresolved",
+        "conflicts",
+        "validation_status",
+        "python_validation",
+        "scope_evidenced",
+        "ready_for_integration",
+        "event_name",
+        "contract_ids",
+        "envelope"
+      ],
+      "title": "ApplicationEvent",
+      "type": "object"
+    },
+    "Assertion": {
+      "additionalProperties": false,
+      "properties": {
+        "topic": {
+          "minLength": 1,
+          "title": "Topic",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "observed-traffic",
+            "observed-ui",
+            "public-client",
+            "synthetic",
+            "inference",
+            "unknown"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "validation_layer": {
+          "enum": [
+            "wire",
+            "ui",
+            "client",
+            "inference",
+            "unknown"
+          ],
+          "title": "Validation Layer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "topic",
+        "statement",
+        "provenance",
+        "source_ids",
+        "validation_layer"
+      ],
+      "title": "Assertion",
+      "type": "object"
+    },
+    "AssetObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "symbol": {
+          "minLength": 1,
+          "title": "Symbol",
+          "type": "string"
+        },
+        "market_status": {
+          "enum": [
+            "OPEN",
+            "CLOSED",
+            "unknown"
+          ],
+          "title": "Market Status",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "OPTION",
+            "RETRACTION_DURATION",
+            "RETRACTION_ENDTIME"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "mode_status": {
+          "enum": [
+            "ACTIVE",
+            "INACTIVE",
+            "missing",
+            "unknown"
+          ],
+          "title": "Mode Status",
+          "type": "string"
+        },
+        "eligible": {
+          "title": "Eligible",
+          "type": "boolean"
+        },
+        "timeframes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Timeframes",
+          "type": "array"
+        },
+        "payout": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Payout"
+        },
+        "doji_rule": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Doji Rule"
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/Assertion"
+          },
+          "title": "Assertions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "symbol",
+        "market_status",
+        "mode",
+        "mode_status",
+        "eligible",
+        "timeframes",
+        "payout",
+        "doji_rule",
+        "assertions"
+      ],
+      "title": "AssetObservation",
+      "type": "object"
+    },
+    "BusinessRule": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "purpose": {
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "account_scope": {
+          "enum": [
+            "public",
+            "TEST",
+            "REAL",
+            "TEST-and-REAL",
+            "unknown"
+          ],
+          "title": "Account Scope",
+          "type": "string"
+        },
+        "modes": {
+          "items": {
+            "enum": [
+              "OPTION",
+              "RETRACTION_DURATION",
+              "RETRACTION_ENDTIME"
+            ],
+            "type": "string"
+          },
+          "title": "Modes",
+          "type": "array"
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/Assertion"
+          },
+          "title": "Assertions",
+          "type": "array"
+        },
+        "schemas": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Schemas",
+          "type": "object"
+        },
+        "side_effects": {
+          "minLength": 1,
+          "title": "Side Effects",
+          "type": "string"
+        },
+        "correlation": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Correlation",
+          "type": "array"
+        },
+        "unresolved": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/Conflict"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "validation_status": {
+          "enum": [
+            "unverified",
+            "partial",
+            "verified"
+          ],
+          "title": "Validation Status",
+          "type": "string"
+        },
+        "python_validation": {
+          "enum": [
+            "unverified",
+            "offline-only",
+            "verified"
+          ],
+          "title": "Python Validation",
+          "type": "string"
+        },
+        "scope_evidenced": {
+          "title": "Scope Evidenced",
+          "type": "boolean"
+        },
+        "ready_for_integration": {
+          "title": "Ready For Integration",
+          "type": "boolean"
+        },
+        "rule_type": {
+          "minLength": 1,
+          "title": "Rule Type",
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "account_scope",
+        "modes",
+        "assertions",
+        "schemas",
+        "side_effects",
+        "correlation",
+        "unresolved",
+        "conflicts",
+        "validation_status",
+        "python_validation",
+        "scope_evidenced",
+        "ready_for_integration",
+        "rule_type",
+        "details"
+      ],
+      "title": "BusinessRule",
+      "type": "object"
+    },
+    "Conflict": {
+      "additionalProperties": false,
+      "properties": {
+        "topic": {
+          "minLength": 1,
+          "title": "Topic",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "material": {
+          "title": "Material",
+          "type": "boolean"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resolution"
+        }
+      },
+      "required": [
+        "topic",
+        "source_ids",
+        "material",
+        "resolution"
+      ],
+      "title": "Conflict",
+      "type": "object"
+    },
+    "CoverageDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "environment": {
+          "enum": [
+            "TEST",
+            "REAL"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "OPTION",
+            "RETRACTION_DURATION",
+            "RETRACTION_ENDTIME"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "partial",
+            "gap",
+            "not-applicable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "gap": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gap"
+        }
+      },
+      "required": [
+        "environment",
+        "mode",
+        "status",
+        "gap"
+      ],
+      "title": "CoverageDimension",
+      "type": "object"
+    },
+    "HttpContract": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "purpose": {
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "account_scope": {
+          "enum": [
+            "public",
+            "TEST",
+            "REAL",
+            "TEST-and-REAL",
+            "unknown"
+          ],
+          "title": "Account Scope",
+          "type": "string"
+        },
+        "modes": {
+          "items": {
+            "enum": [
+              "OPTION",
+              "RETRACTION_DURATION",
+              "RETRACTION_ENDTIME"
+            ],
+            "type": "string"
+          },
+          "title": "Modes",
+          "type": "array"
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/Assertion"
+          },
+          "title": "Assertions",
+          "type": "array"
+        },
+        "schemas": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Schemas",
+          "type": "object"
+        },
+        "side_effects": {
+          "minLength": 1,
+          "title": "Side Effects",
+          "type": "string"
+        },
+        "correlation": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Correlation",
+          "type": "array"
+        },
+        "unresolved": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/Conflict"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "validation_status": {
+          "enum": [
+            "unverified",
+            "partial",
+            "verified"
+          ],
+          "title": "Validation Status",
+          "type": "string"
+        },
+        "python_validation": {
+          "enum": [
+            "unverified",
+            "offline-only",
+            "verified"
+          ],
+          "title": "Python Validation",
+          "type": "string"
+        },
+        "scope_evidenced": {
+          "title": "Scope Evidenced",
+          "type": "boolean"
+        },
+        "ready_for_integration": {
+          "title": "Ready For Integration",
+          "type": "boolean"
+        },
+        "origin": {
+          "minLength": 1,
+          "title": "Origin",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "HEAD",
+            "OPTIONS"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "auth": {
+          "minLength": 1,
+          "title": "Auth",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "account_scope",
+        "modes",
+        "assertions",
+        "schemas",
+        "side_effects",
+        "correlation",
+        "unresolved",
+        "conflicts",
+        "validation_status",
+        "python_validation",
+        "scope_evidenced",
+        "ready_for_integration",
+        "origin",
+        "method",
+        "path",
+        "auth",
+        "parameters"
+      ],
+      "title": "HttpContract",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "OpenQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "affected_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "title": "Affected Ids",
+          "type": "array"
+        },
+        "resolution_criterion": {
+          "minLength": 1,
+          "title": "Resolution Criterion",
+          "type": "string"
+        },
+        "blocks_readiness": {
+          "title": "Blocks Readiness",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "affected_ids",
+        "resolution_criterion",
+        "blocks_readiness"
+      ],
+      "title": "OpenQuestion",
+      "type": "object"
+    },
+    "RealtimeContract": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "purpose": {
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "account_scope": {
+          "enum": [
+            "public",
+            "TEST",
+            "REAL",
+            "TEST-and-REAL",
+            "unknown"
+          ],
+          "title": "Account Scope",
+          "type": "string"
+        },
+        "modes": {
+          "items": {
+            "enum": [
+              "OPTION",
+              "RETRACTION_DURATION",
+              "RETRACTION_ENDTIME"
+            ],
+            "type": "string"
+          },
+          "title": "Modes",
+          "type": "array"
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/Assertion"
+          },
+          "title": "Assertions",
+          "type": "array"
+        },
+        "schemas": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Schemas",
+          "type": "object"
+        },
+        "side_effects": {
+          "minLength": 1,
+          "title": "Side Effects",
+          "type": "string"
+        },
+        "correlation": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Correlation",
+          "type": "array"
+        },
+        "unresolved": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/Conflict"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "validation_status": {
+          "enum": [
+            "unverified",
+            "partial",
+            "verified"
+          ],
+          "title": "Validation Status",
+          "type": "string"
+        },
+        "python_validation": {
+          "enum": [
+            "unverified",
+            "offline-only",
+            "verified"
+          ],
+          "title": "Python Validation",
+          "type": "string"
+        },
+        "scope_evidenced": {
+          "title": "Scope Evidenced",
+          "type": "boolean"
+        },
+        "ready_for_integration": {
+          "title": "Ready For Integration",
+          "type": "boolean"
+        },
+        "base": {
+          "minLength": 1,
+          "title": "Base",
+          "type": "string"
+        },
+        "layer": {
+          "enum": [
+            "sockjs",
+            "stomp"
+          ],
+          "title": "Layer",
+          "type": "string"
+        },
+        "command": {
+          "minLength": 1,
+          "title": "Command",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "client-to-server",
+            "server-to-client"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "destination": {
+          "minLength": 1,
+          "title": "Destination",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "envelope": {
+          "minLength": 1,
+          "title": "Envelope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "account_scope",
+        "modes",
+        "assertions",
+        "schemas",
+        "side_effects",
+        "correlation",
+        "unresolved",
+        "conflicts",
+        "validation_status",
+        "python_validation",
+        "scope_evidenced",
+        "ready_for_integration",
+        "base",
+        "layer",
+        "command",
+        "direction",
+        "destination",
+        "parameters",
+        "envelope"
+      ],
+      "title": "RealtimeContract",
+      "type": "object"
+    },
+    "SdkCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "contract_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "title": "Contract Ids",
+          "type": "array"
+        },
+        "gap": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gap"
+        },
+        "dimensions": {
+          "items": {
+            "$ref": "#/$defs/CoverageDimension"
+          },
+          "title": "Dimensions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "method",
+        "contract_ids",
+        "gap",
+        "dimensions"
+      ],
+      "title": "SdkCoverage",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "collected_at": {
+          "format": "date-time",
+          "title": "Collected At",
+          "type": "string"
+        },
+        "collected_at_precision": {
+          "default": "second",
+          "enum": [
+            "day",
+            "second",
+            "millisecond"
+          ],
+          "title": "Collected At Precision",
+          "type": "string"
+        },
+        "collection_method": {
+          "minLength": 1,
+          "title": "Collection Method",
+          "type": "string"
+        },
+        "client_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Client Version"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Hash"
+        },
+        "kind": {
+          "enum": [
+            "observed-traffic",
+            "observed-ui",
+            "public-client",
+            "synthetic",
+            "inference",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "browser-demo",
+            "browser-read-only",
+            "source-only",
+            "offline"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "fixture_path": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fixture Path"
+        },
+        "environments": {
+          "default": [],
+          "items": {
+            "enum": [
+              "TEST",
+              "REAL"
+            ],
+            "type": "string"
+          },
+          "title": "Environments",
+          "type": "array"
+        },
+        "modes": {
+          "default": [],
+          "items": {
+            "enum": [
+              "OPTION",
+              "RETRACTION_DURATION",
+              "RETRACTION_ENDTIME"
+            ],
+            "type": "string"
+          },
+          "title": "Modes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "collected_at",
+        "collection_method",
+        "client_version",
+        "content_hash",
+        "kind",
+        "scope",
+        "fixture_path"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "http_contracts": {
+      "items": {
+        "$ref": "#/$defs/HttpContract"
+      },
+      "title": "Http Contracts",
+      "type": "array"
+    },
+    "realtime_contracts": {
+      "items": {
+        "$ref": "#/$defs/RealtimeContract"
+      },
+      "title": "Realtime Contracts",
+      "type": "array"
+    },
+    "application_events": {
+      "items": {
+        "$ref": "#/$defs/ApplicationEvent"
+      },
+      "title": "Application Events",
+      "type": "array"
+    },
+    "business_rules": {
+      "items": {
+        "$ref": "#/$defs/BusinessRule"
+      },
+      "title": "Business Rules",
+      "type": "array"
+    },
+    "asset_observations": {
+      "items": {
+        "$ref": "#/$defs/AssetObservation"
+      },
+      "title": "Asset Observations",
+      "type": "array"
+    },
+    "sdk_coverage": {
+      "items": {
+        "$ref": "#/$defs/SdkCoverage"
+      },
+      "title": "Sdk Coverage",
+      "type": "array"
+    },
+    "open_questions": {
+      "items": {
+        "$ref": "#/$defs/OpenQuestion"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "adjacent_features": {
+      "items": {
+        "$ref": "#/$defs/AdjacentFeature"
+      },
+      "title": "Adjacent Features",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "sources",
+    "http_contracts",
+    "realtime_contracts",
+    "application_events",
+    "business_rules",
+    "asset_observations",
+    "sdk_coverage",
+    "open_questions",
+    "adjacent_features"
+  ],
+  "title": "Catalog",
+  "type": "object"
+}

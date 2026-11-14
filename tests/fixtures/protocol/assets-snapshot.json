@@ -1,0 +1,118 @@
+{
+  "scenario": "Snapshot parcial de37 ativos e9 elegíveis OPTION; configuração ausente não estabelece elegibilidade.",
+  "source_ids": [
+    "capture-assets",
+    "source-main"
+  ],
+  "collected_at": "2026-11-13T22:19:41.260-03:00",
+  "collected_at_precision": "millisecond",
+  "provenance": "observed-traffic",
+  "transformations": [
+    "Projeção documental sanitizada a partir das observações preservadas no design e na memória da sessão; não é frame bruto.",
+    "IDs originais substituídos por aliases estáveis por coleta; valores privados, headers sensíveis e prova removidos.",
+    "Campos ausentes não foram reconstruídos; tipos e horários retidos quando disponíveis."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "evidence_label": "observed projection",
+    "environment": "TEST",
+    "total_listed": 37,
+    "eligible_OPTION_count": 9,
+    "eligible_rule": "marketStatus == OPEN and configModes[mode] exists and status == ACTIVE",
+    "eligible_assets": [
+      {
+        "symbol": "IDXUSDT",
+        "label": "IDX/USDT",
+        "payout_OPTION": "96"
+      },
+      {
+        "symbol": "BTCUSDX",
+        "label": "BITCOIN",
+        "payout_OPTION": "90"
+      },
+      {
+        "symbol": "MEMXUSDT",
+        "label": "MEMX/USDT",
+        "payout_OPTION": "96"
+      },
+      {
+        "symbol": "ETHUSDX",
+        "label": "ETHEREUM",
+        "payout_OPTION": "90"
+      },
+      {
+        "symbol": "CRXUSDT",
+        "label": "Crypto Index",
+        "payout_OPTION": "90"
+      },
+      {
+        "symbol": "SOLUSDX",
+        "label": "SOLANA",
+        "payout_OPTION": "90"
+      },
+      {
+        "symbol": "XRPUSDX",
+        "label": "RIPPLE",
+        "payout_OPTION": "90"
+      },
+      {
+        "symbol": "DOGEUSDX",
+        "label": "DOGECOIN",
+        "payout_OPTION": "90"
+      },
+      {
+        "symbol": "BNBUSDX",
+        "label": "BNB",
+        "payout_OPTION": "90"
+      }
+    ],
+    "counterexample": {
+      "symbol": "BTCUSDT",
+      "marketStatus": "OPEN",
+      "OPTION_status": "INACTIVE",
+      "eligible_OPTION": false,
+      "same_as_BTCUSDX": false
+    },
+    "BTCUSDX": {
+      "OPTION": {
+        "status": "ACTIVE",
+        "candleTimeFrames": [
+          "M1",
+          "M5",
+          "M15"
+        ],
+        "payout": "90",
+        "dojiResult": "REFUND"
+      },
+      "RETRACTION_DURATION": {
+        "status": "INACTIVE",
+        "candleTimeFrames": [
+          "M1",
+          "M5",
+          "M15"
+        ],
+        "dojiResult": "LOSS"
+      },
+      "RETRACTION_ENDTIME": {
+        "status": "INACTIVE",
+        "candleTimeFrames": [
+          "M1",
+          "M5",
+          "M15"
+        ],
+        "dojiResult": "LOSS"
+      }
+    },
+    "full37_response_retained": false,
+    "other_symbols_not_reconstructed": 27,
+    "doji_observed": false,
+    "synthetic_illustrative_case": {
+      "evidence_label": "synthetic illustrative row",
+      "case": "OPEN with requested mode missing",
+      "mode_status": "missing",
+      "eligible": false,
+      "symbol": "not assigned; no fictitious observed asset"
+    },
+    "limitations": "Only nine eligible identities plus BTCUSDT retained; payout is a snapshot. Per-symbol mode details beyond BTCUSDX not reconstructed."
+  }
+}

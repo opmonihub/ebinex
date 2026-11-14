@@ -1,0 +1,216 @@
+{
+  "scenario": "Reconexão limpa e comparação entre disponibilidade de transporte, canal e gráfico.",
+  "source_ids": [
+    "capture-reconnect",
+    "capture-context",
+    "source-provider",
+    "source-main"
+  ],
+  "collected_at": "2026-11-14T01:28:00.947Z",
+  "collected_at_precision": "millisecond",
+  "provenance": "observed-traffic",
+  "transformations": [
+    "Projeção documental sanitizada a partir das observações preservadas no design e na memória da sessão; não é frame bruto.",
+    "IDs originais substituídos por aliases estáveis por coleta; valores privados, headers sensíveis e prova removidos.",
+    "Campos ausentes não foram reconstruídos; tipos e horários retidos quando disponíveis."
+  ],
+  "documentary_only": true,
+  "projection": {
+    "at": "2026-11-14T01:28:00.947Z",
+    "chartReady": true,
+    "connected": 1,
+    "environment": "TEST",
+    "heartbeatCounters": {
+      "heartbeatIn": 73,
+      "heartbeatOut": 69
+    },
+    "historyMatchesDemoOrder": true,
+    "orderChannelReady": true,
+    "phase": "HEALTHY",
+    "timeline": [
+      {
+        "at": "2026-11-14T01:27:18.590Z",
+        "clean": true,
+        "code": 1000,
+        "kind": "websocket-close"
+      },
+      {
+        "at": "2026-11-14T01:27:22.024Z",
+        "kind": "websocket-observed"
+      },
+      {
+        "at": "2026-11-14T01:27:22.024Z",
+        "command": "CONNECT",
+        "direction": "out",
+        "headerNames": [
+          "accept-version",
+          "heart-beat"
+        ],
+        "kind": "stomp"
+      },
+      {
+        "at": "2026-11-14T01:27:22.094Z",
+        "command": "CONNECTED",
+        "direction": "in",
+        "headerNames": [
+          "version",
+          "session",
+          "server",
+          "heart-beat",
+          "user-name"
+        ],
+        "kind": "stomp"
+      },
+      {
+        "at": "2026-11-14T01:27:22.158Z",
+        "command": "SUBSCRIBE",
+        "destination": "/user/topic/order-ready",
+        "direction": "out",
+        "headerNames": [
+          "id",
+          "destination"
+        ],
+        "kind": "stomp"
+      },
+      {
+        "at": "2026-11-14T01:27:22.159Z",
+        "body": {},
+        "command": "SEND",
+        "destination": "/user/topic/order-ready",
+        "direction": "out",
+        "headerNames": [
+          "destination",
+          "content-length"
+        ],
+        "kind": "stomp"
+      },
+      {
+        "at": "2026-11-14T01:27:22.161Z",
+        "command": "SUBSCRIBE",
+        "destination": "/user/topic/TEST",
+        "direction": "out",
+        "headerNames": [
+          "x-account-session-generation",
+          "id",
+          "destination"
+        ],
+        "kind": "stomp"
+      },
+      {
+        "at": "2026-11-14T01:27:22.162Z",
+        "command": "SUBSCRIBE",
+        "destination": "/topic/graph:BTCUSDX:M1",
+        "direction": "out",
+        "headerNames": [
+          "id",
+          "destination"
+        ],
+        "kind": "stomp"
+      },
+      {
+        "at": "2026-11-14T01:27:22.162Z",
+        "command": "SUBSCRIBE",
+        "destination": "/topic/notifications:{accountId}:TEST",
+        "direction": "out",
+        "headerNames": [
+          "x-account-session-generation",
+          "id",
+          "destination"
+        ],
+        "kind": "stomp"
+      },
+      {
+        "at": "2026-11-14T01:27:22.163Z",
+        "command": "SUBSCRIBE",
+        "destination": "/user/topic/execute",
+        "direction": "out",
+        "headerNames": [
+          "x-account-session-generation",
+          "id",
+          "destination"
+        ],
+        "kind": "stomp"
+      },
+      {
+        "at": "2026-11-14T01:27:22.173Z",
+        "command": "SUBSCRIBE",
+        "destination": "/topic/book:TEST:BTCUSDX:M1",
+        "direction": "out",
+        "headerNames": [
+          "id",
+          "destination"
+        ],
+        "kind": "stomp"
+      },
+      {
+        "at": "2026-11-14T01:27:22.271Z",
+        "command": "UNSUBSCRIBE",
+        "direction": "out",
+        "headerNames": [
+          "id"
+        ],
+        "kind": "stomp"
+      },
+      {
+        "at": "2026-11-14T01:27:22.276Z",
+        "body": {
+          "event": "order_channel_ready",
+          "serverTime": "<number>"
+        },
+        "command": "MESSAGE",
+        "destination": "/user/topic/order-ready",
+        "direction": "in",
+        "headerNames": [
+          "subscription",
+          "message-id",
+          "destination",
+          "expires",
+          "redelivered",
+          "priority",
+          "persistent",
+          "timestamp",
+          "content-type",
+          "content-length"
+        ],
+        "kind": "stomp"
+      }
+    ],
+    "evidence_label": "observed projection",
+    "after_terminal_only": true,
+    "browser_comparison": {
+      "evidence_label": "observed UI documentary summary",
+      "source_id": "capture-context",
+      "Paseo": {
+        "transportConnected": true,
+        "orderChannelReady": true,
+        "chartReady": false,
+        "chartLoadState": "loading",
+        "iframe": "Financial Chart empty; no widget"
+      },
+      "Chrome": {
+        "chartReady": true,
+        "phase": "HEALTHY"
+      },
+      "Brave": "No debugging connection; no session copied."
+    },
+    "account_context": {
+      "initial_active": "REAL",
+      "explicit_selected": "TEST",
+      "generation_before": 0,
+      "generation_after": 1,
+      "selection_endpoint": "not evidenced"
+    },
+    "heartbeat_negotiated_values": "not retained",
+    "sockjs_negotiation": {
+      "base": "https://ws.ebinex.com/ws",
+      "transport_path": "not retained",
+      "info_capture": "missing",
+      "fallbacks": "unknown",
+      "do_not_infer_wss_url": true
+    },
+    "resume_ready": "source-reference only; not exercised",
+    "ambiguous_send_failure": "not tested",
+    "stale_generation_rejection": "not exercised",
+    "cleanup": "Observers removed after final boundary collection; temporary Chrome closed; no sessions or credentials exported."
+  }
+}
