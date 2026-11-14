@@ -1,6 +1,6 @@
-﻿# Ebinex SDK
+# Ebinex
 
-Biblioteca Python assíncrona para sessão supervisionada e operações na Ebinex TEST.
+SDK Python assíncrono para sessão supervisionada e operações na Ebinex TEST.
 
 **Estado atual:** autenticação, validação de conta TEST, inventário, saldo, candles
 históricos M1/M5/M15, histórico de ordens e conexão SockJS/STOMP têm implementação nativa.

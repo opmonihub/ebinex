@@ -14,7 +14,7 @@ validadas falham explicitamente.
 
 ## Global Constraints
 
-- Trabalhar na pasta solicitada `C:/Users/Felipe/dev/app`.
+- Trabalhar na raiz deste repositório.
 - Criar o scaffold; não afirmar que a integração com a corretora já funciona.
 - Não colocar credenciais reais em código, exemplos ou documentação.
 - Não executar operações financeiras durante a validação do scaffold.
