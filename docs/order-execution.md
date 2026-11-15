@@ -1,11 +1,13 @@
 # Ordens nativas TEST/OPTION/M1
 
+[Índice](README.md) · [API](api-reference.md) · [Cobertura](protocol/coverage.md)
+
 `orders.place(request, *, timing=None)` publica somente com
 `ClientConfig(enable_test_orders=True)`, sessão e conta TEST confirmadas e
 `OrderJournalConfig` protegido. O padrão continua sendo somente consulta.
 O contrato observado omite `interactionProof`; não há aquisição de telemetria
 ou dependência de navegador. A aceitação demo está documentada no
-[resultado nativo](protocol/native-demo-order-result.md). Não constitui suporte
+[resultado nativo](protocol/native-sdk-demo-order-report.json). Não constitui suporte
 oficial, universal ou REAL.
 
 ```python
@@ -37,6 +39,8 @@ A data fictícia acima ilustra o formato; alvos além da próxima vela são
 rejeitados. Sem `timing`, o SDK fixa uma próxima vela e gera identidade uma vez.
 Investimento deve ser inteiro positivo; CALL/PUT tornam-se BULL/BEAR. Ativo,
 configuração OPTION/M1, saldo e preço atual são verificados antes do envio.
+`request.price` deve permanecer `None`: o SDK obtém a cotação nativa atual e
+recusa preços fornecidos pelo consumidor.
 O rótulo USD do saldo não representa o campo de execução `asset=USDT`.
 
 O alvo permanece fixo durante recuperação. A janela fecha pelo menos cinco
@@ -84,8 +88,8 @@ O [teste de carga M1](m1-load-test.md) possui um executor manual separado para
 50 tentativas em cinco lotes de dez, com eventos incrementais, checkpoints e
 reconciliação sem reenvio. Sua execução TEST exige opt-in explícito; o executor
 anterior mantém o limite de duas ordens.
-O [diagnóstico técnico](m1-reliability-debug-2026-11-14.md) registra a investigação
-de concorrência e journal com evidências nativas, sem usar ganho/perda como critério.
+O [diagnóstico](troubleshooting.md#problemas-conhecidos) resume os problemas
+de concorrência e journal, sem usar ganho/perda como critério.
 
 Para um exemplo executável completamente offline, o cenário
 [`test_public_order_path_accepts_pending_and_tracks_terminal`](../tests/unit/test_order_execution.py)

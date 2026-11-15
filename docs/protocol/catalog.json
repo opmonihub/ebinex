@@ -260,7 +260,7 @@
     },
     {
       "id": "design-continuous-summary",
-      "locator": "openspec/changes/implement-option-m1-continuous-session/design.md#context",
+      "locator": "openspec/changes/archive/2026-11-14-implement-option-m1-continuous-session/design.md#context",
       "collected_at": "2026-11-14T00:00:00-03:00",
       "collected_at_precision": "day",
       "collection_method": "Leitura do resumo documental do design; não é nova captura, e o hash identifica somente o bundle referenciado.",
@@ -398,7 +398,7 @@
     },
     {
       "id": "source-native-authorization-followup",
-      "locator": "docs/protocol/native-authorization-followup.md",
+      "locator": "tests/fixtures/protocol/native-authorization-followup.json",
       "collected_at": "2026-11-14T00:00:00Z",
       "collected_at_precision": "day",
       "collection_method": "Public web-indexed official editorial research; direct HTML/bundle acquisition unavailable (403). Inference only, no execution contract.",

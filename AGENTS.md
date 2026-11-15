@@ -11,9 +11,9 @@ respostas simuladas como integração real.
 - `src/ebinex_sdk/`: cliente público, configuração, exceções e modelos.
 - `services/`, `transports/` e `protocols/`, dentro do pacote: regras de domínio,
   I/O HTTP/WebSocket e enquadramento SockJS/STOMP, respectivamente.
-- `tests/unit/`: contratos offline; `tests/integration/`: integrações futuras;
+- `tests/unit/`: contratos offline; `tests/integration/`: consultas nativas opt-in;
   `tests/fixtures/`: respostas sanitizadas.
-- `examples/`: exemplos executáveis; `docs/`: arquitetura e roadmap; `openspec/`:
+- `examples/`: exemplos executáveis; `docs/`: guias e referências em `docs/README.md`; `openspec/`:
   configuração e artefatos de especificação.
 - `tools/`: validação offline e diagnósticos manuais mantidos, separados do runtime.
 
@@ -34,7 +34,7 @@ uv run mypy
 uv run python -m build
 ```
 
-Esses comandos preparam `.venv`, demonstram o scaffold offline, executam testes,
+Esses comandos preparam `.venv`, demonstram os contratos offline, executam testes,
 verificam lint, formatação e tipos, e geram distribuições em `dist/`.
 Não versione ambientes, caches ou distribuições geradas.
 

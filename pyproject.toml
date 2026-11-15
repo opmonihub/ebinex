@@ -47,6 +47,7 @@ include = [
     "tools/",
     "openspec/",
     "README.md",
+    "CONTRIBUTING.md",
     "AGENTS.md",
     "pyproject.toml",
     "uv.lock",

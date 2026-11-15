@@ -76,10 +76,10 @@ A base existente é a spec principal `protocol-catalog` e o catálogo entregue e
   estiver sem solução suportada; não se substitui esse resultado por ordens feitas
   pela interface nem se amplia o escopo para REAL.
 
-## Atualiza??o ap?s execu??o nativa
+## Atualização após execução nativa
 
 Em 2026-11-14 uma ordem TEST/OPTION/M1 foi aceita sem interactionProof e conferida
-por identidade, hist?rico e agenda. O usu?rio pediu concluir o SDK e ajustar
-os pontos necess?rios. O marco passa a exigir opt-in e autoriza??o por sess?o/conta
-TEST nesse contrato observado, sem afirmar suporte oficial ou REAL. O diagn?stico
-n?o substitui a homologa??o pela API p?blica orders.place.
+por identidade, histórico e agenda. O usuário pediu concluir o SDK e ajustar
+os pontos necessários. O marco passa a exigir opt-in e autorização por sessão/conta
+TEST nesse contrato observado, sem afirmar suporte oficial ou REAL. O diagnóstico
+não substitui a homologação pela API pública orders.place.

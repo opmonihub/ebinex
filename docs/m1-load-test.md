@@ -1,5 +1,7 @@
 # Teste manual de carga TEST/OPTION/M1
 
+[Índice](README.md) · [API](api-reference.md) · [Cobertura](protocol/coverage.md)
+
 O executor `tools/native_m1_load_probe.py` observa no máximo 50 tentativas pela
 API pública do SDK. São cinco lotes sequenciais de dez chamadas concorrentes,
 alternando cinco BTCUSDX e cinco ETHUSDX CALL por lote, investimento de 1 unidade

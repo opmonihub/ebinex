@@ -1,5 +1,7 @@
 # Armazenamento protegido
 
+[Índice](README.md) · [API](api-reference.md) · [Cobertura](protocol/coverage.md)
+
 O módulo `ebinex_sdk.storage` oferece persistência local explícita. Ler um token
 cifrado não autentica no broker: o consumidor ainda deve validar identidade,
 conta TEST e validade no servidor antes de liberar prontidão. O módulo não faz

@@ -12,7 +12,7 @@ Python, suporte REAL ou prontidão operacional do SDK.
 
 O [catálogo](../../docs/protocol/README.md) referencia as evidências e valida os
 caminhos offline; veja também [cobertura](../../docs/protocol/coverage.md) e
-[coleta/sanitização](../../docs/protocol/capture-workflow.md). Não salvar HARs
+[coleta/sanitização](../../docs/protocol/README.md#atualizar-fontes). Não salvar HARs
 autenticados, cookies, JWTs, senhas, provas, email/IP, identificadores pessoais ou
 extratos reais. Novas ações demo exigem autorização explícita e contexto TEST
 confirmado; nunca entram na suíte automática padrão.
