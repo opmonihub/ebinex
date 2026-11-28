@@ -10,10 +10,10 @@ from pydantic import ValidationError
 from ebinex_sdk.exceptions import TransportError
 from ebinex_sdk.models.enums import Direction
 from ebinex_sdk.models.order import Order, OrderRequest
-from ebinex_sdk.models.reconciliation import (
-    HistoricalOrder,
-    ReconciliationResult,
-    ReconciliationStatus,
+from ebinex_sdk.models.reconcile import (
+    HistoryOrder,
+    ReconcileResult,
+    ReconcileStatus,
 )
 
 HISTORY_STATUSES = ("PENDING", "OPEN", "CANCELED", "REFUNDED", "WIN", "LOSE")
@@ -47,10 +47,10 @@ def _timestamp(value: Any) -> datetime | None:
     return result.astimezone(UTC)
 
 
-def _parse(data: Any, account_id: str) -> tuple[HistoricalOrder, ...]:
+def _parse(data: Any, account_id: str) -> tuple[HistoryOrder, ...]:
     if not isinstance(data, list):
         raise ValueError("Invalid historical document")
-    orders: list[HistoricalOrder] = []
+    orders: list[HistoryOrder] = []
     for row in data:
         if not isinstance(row, Mapping):
             raise ValueError("Invalid historical row")
@@ -80,7 +80,7 @@ def _parse(data: Any, account_id: str) -> tuple[HistoricalOrder, ...]:
             if seconds == seconds.to_integral_value():
                 duration = int(seconds)
         orders.append(
-            HistoricalOrder(
+            HistoryOrder(
                 id=_identity(row.get("id")),
                 status=status,
                 account_id=account_id,
@@ -102,9 +102,9 @@ def _parse(data: Any, account_id: str) -> tuple[HistoricalOrder, ...]:
     return tuple(orders)
 
 
-def parse_history(data: Any, *, account_id: str) -> tuple[HistoricalOrder, ...]:
+def parse_history(data: Any, *, account_id: str) -> tuple[HistoryOrder, ...]:
     error: TransportError | None = None
-    orders: tuple[HistoricalOrder, ...] = ()
+    orders: tuple[HistoryOrder, ...] = ()
     try:
         orders = _parse(data, account_id)
     except (ValueError, TypeError, InvalidOperation, ValidationError, OverflowError):
@@ -184,11 +184,9 @@ def classify_reconciliation(
     client_order_id: str | None = None,
     complete: bool = False,
     pages_examined: int = 0,
-) -> ReconciliationResult:
-    def result(
-        status: ReconciliationStatus, reason: Any, order: Order | None = None
-    ) -> ReconciliationResult:
-        return ReconciliationResult(
+) -> ReconcileResult:
+    def result(status: ReconcileStatus, reason: Any, order: Order | None = None) -> ReconcileResult:
+        return ReconcileResult(
             status=status,
             reason=reason,
             order=order,
@@ -197,7 +195,7 @@ def classify_reconciliation(
         )
 
     if broker_order_id is None and client_order_id is None:
-        return result(ReconciliationStatus.INCONCLUSIVE, "no_authoritative_match")
+        return result(ReconcileStatus.INCONCLUSIVE, "no_authoritative_match")
     matches: list[Order] = []
     for order in merge_orders(orders):
         broker_match = broker_order_id is not None and order.id == broker_order_id
@@ -209,10 +207,10 @@ def classify_reconciliation(
             or (broker_order_id is not None and not broker_match)
             or (client_order_id is not None and not client_match)
         ):
-            return result(ReconciliationStatus.INCONCLUSIVE, "conflicting_identity")
+            return result(ReconcileStatus.INCONCLUSIVE, "conflicting_identity")
         matches.append(order)
     if len(matches) > 1:
-        return result(ReconciliationStatus.INCONCLUSIVE, "conflicting_identity")
+        return result(ReconcileStatus.INCONCLUSIVE, "conflicting_identity")
     if not matches:
-        return result(ReconciliationStatus.INCONCLUSIVE, "no_authoritative_match")
-    return result(ReconciliationStatus.CONFIRMED, "authoritative_match", matches[0])
+        return result(ReconcileStatus.INCONCLUSIVE, "no_authoritative_match")
+    return result(ReconcileStatus.CONFIRMED, "authoritative_match", matches[0])

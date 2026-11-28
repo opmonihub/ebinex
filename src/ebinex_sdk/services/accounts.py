@@ -1,13 +1,13 @@
 import asyncio
 
 from ebinex_sdk.exceptions import (
-    AuthenticationError,
+    AuthError,
     FeatureNotImplementedError,
     OrderError,
     StorageError,
     TransportError,
 )
-from ebinex_sdk.models import Account, AccountEnvironment, Balance, Profile
+from ebinex_sdk.models import Account, Balance, Environment, Profile
 from ebinex_sdk.services._accounts import (
     AccountRow,
     authentication_headers,
@@ -49,7 +49,7 @@ class AccountService(Service):
         generation, session = context.generation, context.session
         try:
             response = await context.http.request("GET", "/users/listAccounts", headers=headers)
-        except AuthenticationError:
+        except AuthError:
             if context.generation == generation and context.session is session:
                 invalidate_auth(context)
                 await context.clear_persisted_auth()
@@ -68,8 +68,8 @@ class AccountService(Service):
                 raise OrderError("Account switching is blocked during an active attempt.")
             rows = await self._fetch_rows()
             selected = next((row.account for row in rows if row.account.id == account_id), None)
-            if selected is None or selected.environment != AccountEnvironment.TEST:
-                raise AuthenticationError("A confirmed TEST account is required.")
+            if selected is None or selected.environment != Environment.TEST:
+                raise AuthError("A confirmed TEST account is required.")
             if context.account != selected:
                 generation, session, previous = context.generation, context.session, context.account
                 principal = context.principal_id
@@ -131,14 +131,14 @@ class AccountService(Service):
     async def balance(self) -> Balance:
         context = self._context
         selected = context.account
-        if selected is None or selected.environment != AccountEnvironment.TEST:
-            raise AuthenticationError("Select a confirmed TEST account first.")
+        if selected is None or selected.environment != Environment.TEST:
+            raise AuthError("Select a confirmed TEST account first.")
         rows = await self._fetch_rows()
         row = next((row for row in rows if row.account.id == selected.id), None)
-        if row is None or row.account.environment != AccountEnvironment.TEST:
+        if row is None or row.account.environment != Environment.TEST:
             invalidate_auth(context)
             await context.clear_persisted_auth()
-            raise AuthenticationError("Selected TEST account is absent from the server response.")
+            raise AuthError("Selected TEST account is absent from the server response.")
         if row.balance is None:
             raise TransportError("Server response has no account balance.")
         # The active public client maps trading accounts to USD; no auxiliary bank route needed.

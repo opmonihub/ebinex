@@ -5,12 +5,12 @@ from typing import Literal
 from pydantic import AwareDatetime
 
 from ebinex_sdk.models.base import SDKModel
-from ebinex_sdk.models.enums import AccountEnvironment
+from ebinex_sdk.models.enums import Environment
 
 
 class AccountSurface(SDKModel):
     alias: str
-    environment: AccountEnvironment
+    environment: Environment
     execution_selectable: bool
     selected: bool
 
@@ -34,8 +34,8 @@ class AssetSurface(SDKModel):
     modes: tuple[ModeSurface, ...]
 
 
-class OperationSurface(SDKModel):
-    environment: Literal[AccountEnvironment.TEST] = AccountEnvironment.TEST
+class Surface(SDKModel):
+    environment: Literal[Environment.TEST] = Environment.TEST
     generation: int
     observed_at: AwareDatetime
     expires_at: AwareDatetime

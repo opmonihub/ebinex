@@ -7,6 +7,10 @@ name = "ebinex-sdk"
 dynamic = ["version"]
 description = "Biblioteca Python assíncrona para integração com a Ebinex."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Felipe Galvão" }]
+keywords = ["ebinex", "sdk", "async", "trading", "websocket", "stomp"]
 requires-python = ">=3.11"
 dependencies = [
     "cryptography>=46,<48",
@@ -15,12 +19,22 @@ dependencies = [
     "websockets>=15,<18",
 ]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 3 - Alpha",
     "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Typing :: Typed",
 ]
+
+[project.urls]
+Homepage = "https://github.com/opmonihub/ebinex"
+Documentation = "https://github.com/opmonihub/ebinex/blob/main/docs/README.md"
+Repository = "https://github.com/opmonihub/ebinex"
+Issues = "https://github.com/opmonihub/ebinex/issues"
 
 [dependency-groups]
 dev = [
@@ -46,6 +60,7 @@ include = [
     "docs/",
     "tools/",
     "openspec/",
+    "LICENSE",
     "README.md",
     "CONTRIBUTING.md",
     "AGENTS.md",

@@ -6,10 +6,10 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, SecretStr, model_validator
 
-from ebinex_sdk.models.enums import AccountEnvironment
+from ebinex_sdk.models.enums import Environment
 
 
-class ProtectedStorageConfig(BaseModel):
+class StorageConfig(BaseModel):
     """Explicit paths only; the store must also verify resolved paths and permissions."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
@@ -30,11 +30,11 @@ class ProtectedStorageConfig(BaseModel):
         return self
 
 
-class AuthPersistenceConfig(BaseModel):
+class AuthConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     enabled: bool = False
-    storage: ProtectedStorageConfig | None = Field(default=None, repr=False)
+    storage: StorageConfig | None = Field(default=None, repr=False)
 
     @model_validator(mode="after")
     def enabled_requires_storage(self) -> Self:
@@ -43,25 +43,25 @@ class AuthPersistenceConfig(BaseModel):
         return self
 
 
-class OrderJournalConfig(BaseModel):
+class JournalConfig(BaseModel):
     """No in-memory fallback: an absent protected store disables order readiness."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
-    storage: ProtectedStorageConfig | None = Field(default=None, repr=False)
+    storage: StorageConfig | None = Field(default=None, repr=False)
 
 
-class ClientConfig(BaseModel):
+class Config(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     http_base_url: HttpUrl = HttpUrl("https://api.ebinex.com")
     sockjs_base_url: HttpUrl = HttpUrl("https://ws.ebinex.com/ws")
-    environment: AccountEnvironment = AccountEnvironment.TEST
+    environment: Environment = Environment.TEST
     enable_test_orders: bool = Field(default=False, strict=True)
     request_timeout: float = Field(default=30.0, gt=0, allow_inf_nan=False)
     connection_timeout: float = Field(default=30.0, gt=0, allow_inf_nan=False)
-    auth_persistence: AuthPersistenceConfig = Field(default_factory=AuthPersistenceConfig)
-    order_journal: OrderJournalConfig = Field(default_factory=OrderJournalConfig)
+    auth_persistence: AuthConfig = Field(default_factory=AuthConfig)
+    order_journal: JournalConfig = Field(default_factory=JournalConfig)
     asset_cache_ttl: float = Field(default=30.0, gt=0, allow_inf_nan=False)
     balance_cache_ttl: float = Field(default=5.0, gt=0, allow_inf_nan=False)
     clock_sample_ttl: float = Field(default=10.0, gt=0, allow_inf_nan=False)

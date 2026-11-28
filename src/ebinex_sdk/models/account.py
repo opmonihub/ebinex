@@ -3,12 +3,12 @@ from decimal import Decimal
 from pydantic import Field
 
 from ebinex_sdk.models.base import SDKModel
-from ebinex_sdk.models.enums import AccountEnvironment
+from ebinex_sdk.models.enums import Environment
 
 
 class Account(SDKModel):
     id: str = Field(repr=False)
-    environment: AccountEnvironment
+    environment: Environment
     label: str | None = Field(default=None, repr=False)
 
 

@@ -5,7 +5,7 @@ from pydantic import AwareDatetime, Field, computed_field
 from ebinex_sdk.models.base import SDKModel
 
 
-class ConnectionState(StrEnum):
+class ConnState(StrEnum):
     DISCONNECTED = "DISCONNECTED"
     CONNECTING = "CONNECTING"
     SYNCING = "SYNCING"
@@ -15,15 +15,15 @@ class ConnectionState(StrEnum):
     CLOSED = "CLOSED"
 
 
-class BrokerClockEstimate(SDKModel):
+class ClockSample(SDKModel):
     server_time: AwareDatetime
     sampled_at: AwareDatetime
     monotonic_at: float = Field(ge=0, allow_inf_nan=False)
     uncertainty: float = Field(ge=0, allow_inf_nan=False)
 
 
-class ReadinessSnapshot(SDKModel):
-    state: ConnectionState = ConnectionState.DISCONNECTED
+class Readiness(SDKModel):
+    state: ConnState = ConnState.DISCONNECTED
     generation: int = Field(default=0, ge=0)
     authenticated: bool = False
     test_account_confirmed: bool = False
@@ -53,7 +53,7 @@ class ReadinessSnapshot(SDKModel):
             (self.authorization_ready or self.proof_available, "proof_unavailable"),
         )
         reasons = tuple(reason for satisfied, reason in requirements if not satisfied)
-        if self.state != ConnectionState.READY:
+        if self.state != ConnState.READY:
             reasons += ("session_not_ready",)
         return reasons
 

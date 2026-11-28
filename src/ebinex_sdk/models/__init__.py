@@ -1,48 +1,64 @@
 from ebinex_sdk.models.account import Account, Balance, Profile
-from ebinex_sdk.models.enums import AccountEnvironment, Direction
+from ebinex_sdk.models.enums import Direction, Environment
 from ebinex_sdk.models.market import Asset, AssetMode, Candle, MarketEvent
-from ebinex_sdk.models.order import Order, OrderCorrelation, OrderRequest, OrderTiming
-from ebinex_sdk.models.readiness import BrokerClockEstimate, ConnectionState, ReadinessSnapshot
-from ebinex_sdk.models.reconciliation import (
-    HistoricalOrder,
-    ReconciliationInconclusiveError,
-    ReconciliationResult,
-    ReconciliationStatus,
+from ebinex_sdk.models.order import Correlation, Order, OrderRequest, Timing
+from ebinex_sdk.models.readiness import ClockSample, ConnState, Readiness
+from ebinex_sdk.models.reconcile import (
+    HistoryOrder,
+    InconclusiveError,
+    ReconcileResult,
+    ReconcileStatus,
+)
+from ebinex_sdk.models.report import (
+    CandleSlice,
+    FilterOption,
+    Filters,
+    ReportPage,
+    ReportRow,
+    RevenuePoint,
+    Stats,
 )
 from ebinex_sdk.models.session import Session
 from ebinex_sdk.models.surface import (
     AccountSurface,
     AssetSurface,
     ModeSurface,
-    OperationSurface,
+    Surface,
     TimeframeSurface,
 )
 
 __all__ = [
     "Account",
-    "AccountEnvironment",
+    "Environment",
     "AccountSurface",
     "Asset",
     "AssetMode",
     "AssetSurface",
     "Balance",
-    "BrokerClockEstimate",
+    "ClockSample",
     "Candle",
     "Direction",
-    "ConnectionState",
-    "HistoricalOrder",
+    "ConnState",
+    "RevenuePoint",
+    "FilterOption",
+    "HistoryOrder",
     "MarketEvent",
     "ModeSurface",
-    "OperationSurface",
+    "Filters",
+    "ReportRow",
+    "Surface",
+    "ReportPage",
+    "Stats",
     "Order",
-    "OrderCorrelation",
+    "CandleSlice",
+    "Correlation",
     "OrderRequest",
-    "OrderTiming",
+    "Timing",
     "Profile",
-    "ReadinessSnapshot",
-    "ReconciliationInconclusiveError",
-    "ReconciliationResult",
-    "ReconciliationStatus",
+    "Readiness",
+    "InconclusiveError",
+    "ReconcileResult",
+    "ReconcileStatus",
     "Session",
     "TimeframeSurface",
 ]

@@ -18,10 +18,10 @@ from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from pydantic import ValidationError
 
-from ebinex_sdk.config import ProtectedStorageConfig
+from ebinex_sdk.config import StorageConfig
 from ebinex_sdk.exceptions import StorageBusyError, StorageError
 from ebinex_sdk.models.session import Session
-from ebinex_sdk.storage._permissions import assert_private_path, protect_private_path
+from ebinex_sdk.storage._perms import assert_private_path, protect_private_path
 from ebinex_sdk.storage._records import (
     JournalEntry,
     StorageBinding,
@@ -59,10 +59,10 @@ def _replace_durable(source: Path, destination: Path) -> None:
         _sync_directory(destination.parent)
 
 
-class ProtectedStore:
+class Store:
     """No constructor I/O. Async methods serialize and offload durable operations."""
 
-    def __init__(self, config: ProtectedStorageConfig) -> None:
+    def __init__(self, config: StorageConfig) -> None:
         self._config = config
         self._mutex = asyncio.Lock()
         self._directory: Path | None = None
@@ -71,7 +71,7 @@ class ProtectedStore:
         self._metadata: _StoreMetadata | None = None
 
     def __repr__(self) -> str:
-        return f"ProtectedStore(open={self._owner_fd is not None})"
+        return f"Store(open={self._owner_fd is not None})"
 
     async def _run(self, operation: Callable[[], _T], *, opening: bool = False) -> _T:
         async with self._mutex:

@@ -3,7 +3,7 @@
 ## Escopo e estrutura
 
 O `ebinex-sdk` é uma biblioteca Python 3.11+ assíncrona com autenticação,
-consultas, streaming e execução nativa TEST/OPTION/M1. A execução exige opt-in,
+consultas, streaming e execução nativa TEST/OPTION (M1/M5/M15). A execução exige opt-in,
 prontidão, deadline e journal protegido; REAL não é suportado. Métodos fora do
 recorte implementado levantam `FeatureNotImplementedError`. Nunca apresente
 respostas simuladas como integração real.
@@ -26,7 +26,7 @@ Execute na raiz, usando `uv` e a resolução de `uv.lock`:
 
 ```powershell
 uv sync
-uv run python examples/inspect_scaffold.py
+uv run python examples/offline.py
 uv run pytest
 uv run ruff check .
 uv run ruff format --check .

@@ -7,9 +7,10 @@
 | Autenticação TEST | Login, confirmação de identidade/conta e restauração protegida no servidor |
 | Contas | Listagem, seleção TEST e saldo; REAL somente inspecionável |
 | Mercado | Inventário dinâmico e snapshot de suporte por conta, ativo, modalidade e timeframe |
-| OPTION M1 | Candles históricos, stream e execução TEST com opt-in e journal |
-| OPTION M5/M15 | Candles históricos e stream; exigem configuração ativa. Sem publicação pública Python |
-| H1/D1 e retrações | Sem contrato de candles ou execução liberado |
+| OPTION M1/M5/M15 | Candles históricos, stream e execução TEST com opt-in e journal (M1 homologado nativo; M5/M15 observados no navegador com mesmo contrato) |
+| Gráfico M30/H1/D1 | Candles históricos HTTP (`limit` até 2000); H4 retorna HTTP 500 e permanece recusado; sem stream ou execução |
+| Relatórios `/report/*` | `orders.report`, `orders.filters`, `orders.stats`, `orders.revenue` e `orders.composition` em TEST |
+| Retrações | Sem contrato de execução liberado (INACTIVE) |
 | Perfil e logout remoto | `FeatureNotImplementedError` |
 | Ticker e livro | `FeatureNotImplementedError` |
 | REAL | Seleção e execução recusadas |
@@ -34,7 +35,3 @@ Operações M5/M15 observadas no navegador não homologam envio Python. Doji,
 rejeição autoritativa e renovação natural de token não foram provocados.
 Ausência no histórico não prova ausência de publicação. Sucesso offline não é
 integração real nem garantia de disponibilidade ou suporte oficial da plataforma.
-
-O [catálogo estruturado](README.md) conserva fontes e lacunas por contrato.
-Seus metadados conservadores de prontidão não habilitam o runtime nem são
-promovidos automaticamente por relatórios posteriores.

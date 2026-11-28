@@ -18,7 +18,7 @@ class FeatureNotImplementedError(EbinexError, NotImplementedError):
         super().__init__(f"{feature}: integração ainda não implementada neste scaffold.")
 
 
-class AuthenticationError(EbinexError):
+class AuthError(EbinexError):
     """Falha de autenticação ou credenciais ausentes."""
 
 
@@ -26,7 +26,7 @@ class TransportError(EbinexError):
     """Falha de transporte HTTP ou WebSocket."""
 
 
-class UnsupportedMarketError(TransportError):
+class MarketError(TransportError):
     """A modalidade ou timeframe não possui contrato de mercado ativo e verificado."""
 
 
@@ -34,7 +34,7 @@ class OrderError(EbinexError):
     """Falha no ciclo de vida de uma ordem."""
 
 
-class OrderSubmissionUnknownError(OrderError):
+class OrderUnknownError(OrderError):
     """Não foi possível determinar se a corretora aceitou uma ordem enviada."""
 
 
@@ -67,11 +67,11 @@ class StorageBusyError(StorageError):
     """Outro processo é proprietário do armazenamento."""
 
 
-class InterventionRequiredError(AuthenticationError):
+class ChallengeError(AuthError):
     """É necessária intervenção explícita, por exemplo CAPTCHA ou 2FA."""
 
 
-class OrderScheduleMismatchError(OrderError):
+class ScheduleMismatchError(OrderError):
     """A ordem existe, mas a agenda aceita diverge do alvo pretendido."""
 
     def __init__(self, order: "Order") -> None:
@@ -81,7 +81,7 @@ class OrderScheduleMismatchError(OrderError):
         )
 
 
-class OrderScheduleUnverifiedError(OrderError):
+class ScheduleUnverifiedError(OrderError):
     """A ordem existe, mas o horário autoritativo ainda não foi comprovado."""
 
     def __init__(self, order: "Order") -> None:

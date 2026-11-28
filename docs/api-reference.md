@@ -18,12 +18,12 @@ EbinexClient(credentials=None, config=None, *, http=None, websocket=None,
 | `await client.connect()` | Restaura/autentica, confirma TEST, carrega inventário e sincroniza realtime |
 | `await client.disconnect()` | Encerra recursos e libera stores próprios; preserva arquivos protegidos |
 | `async with client` | Conecta na entrada e desconecta na saída |
-| `client.is_connected` | `bool`: STOMP estabelecido |
-| `client.readiness` | `ReadinessSnapshot` imutável; requisitos e motivos, incluindo `orders_ready` |
+| `client.connected` | `bool`: STOMP estabelecido |
+| `client.readiness` | `Readiness` imutável; requisitos e motivos, incluindo `orders_ready` |
 | `await client.auth.login(credentials)` | `Session`: login explícito e confirmação de identidade/TEST |
-| `await client.auth.authenticate(credentials=None)` | `Session`: restaura primeiro; credenciais permitem login quando aplicável |
+| `await client.auth.ensure(credentials=None)` | `Session`: restaura primeiro; credenciais permitem login quando aplicável |
 | `await client.auth.restore()` | `Session \| None`: restaura e valida no servidor |
-| `await client.auth.invalidate_local()` | Invalida autenticação local e persistida; preserva journal |
+| `await client.auth.clear()` | Invalida autenticação local e persistida; preserva journal |
 
 Clientes encerrados exigem uma nova instância. `auth.logout()` levanta
 `FeatureNotImplementedError`: invalidação local não é revogação remota.
@@ -44,26 +44,23 @@ são privados. `accounts.profile()` continua sem implementação homologada.
 
 | API | Retorno e comportamento |
 | --- | --- |
-| `await client.market.list_assets(*, mode="OPTION", timeframe=None)` | `tuple[Asset, ...]`: ativos elegíveis pelo filtro; `mode=None` inclui todo o inventário |
-| `await client.market.get_asset(symbol)` | `Asset`: busca exata no inventário completo |
-| `await client.market.get_timeframes(symbol, *, mode="OPTION")` | `tuple[str, ...]`: configuração de modalidade ativa; ausência/inatividade é erro |
-| `await client.market.operation_surface()` | `OperationSurface`: snapshot de contas por aliases, ativos e suporte por timeframe |
-| `await client.market.get_candles(symbol, timeframe, *, start, end, limit=500, mode="OPTION")` | `tuple[Candle, ...]`: OHLCV `Decimal`, datas UTC e lacunas explícitas |
-| `client.market.stream_candles(symbol, timeframe, *, mode="OPTION")` | `AsyncIterator[Candle]`: atualizações; consumir com `async for` e fechar ao interromper |
+| `await client.market.assets(*, mode="OPTION", timeframe=None)` | `tuple[Asset, ...]`: ativos elegíveis pelo filtro; `mode=None` inclui todo o inventário |
+| `await client.market.asset(symbol)` | `Asset`: busca exata no inventário completo |
+| `await client.market.timeframes(symbol, *, mode="OPTION")` | `tuple[str, ...]`: configuração de modalidade ativa; ausência/inatividade é erro |
+| `await client.market.surface()` | `Surface`: snapshot de contas por aliases, ativos e suporte por timeframe |
+| `await client.market.candles(symbol, timeframe, *, start=None, end=None, limit=500, mode="OPTION")` | `tuple[Candle, ...]`: OHLCV `Decimal`, datas UTC e lacunas explícitas |
+| `client.market.stream(symbol, timeframe, *, mode="OPTION")` | `AsyncIterator[Candle]`: atualizações; consumir com `async for` e fechar ao interromper |
 
-Candles aceitam OPTION M1/M5/M15. M5/M15 exigem configuração OPEN/ACTIVE para o
-ativo; H1/D1 e retrações não têm suporte de candles. `CandleGapError`, importado
-de `ebinex_sdk.services.market`, expõe dados reais e intervalos ausentes.
-`stream_ticker()` e `stream_order_book()` levantam `FeatureNotImplementedError`.
+Candles aceitam OPTION M1/M5/M15/M30/H1/D1 (H4 retorna HTTP 500 no servidor e permanece recusado). M5/M15 exigem configuração OPEN/ACTIVE para o ativo; M30/H1/D1 exigem ativo presente no inventário. Streams aceitam apenas M1/M5/M15. `CandleGapError`, importado de `ebinex_sdk.services.market`, expõe dados reais e intervalos ausentes. `stream_ticker()` e `stream_order_book()` levantam `FeatureNotImplementedError`.
 Configurações e elegibilidade são dinâmicas. `get_asset` usa símbolo exato;
-`get_timeframes` recusa modalidade ausente/inativa com `UnsupportedMarketError`.
+`get_timeframes` recusa modalidade ausente/inativa com `MarketError`.
 Um ativo OPEN sem modalidade ACTIVE não é elegível. Aliases da superfície valem
 somente naquele snapshot e não são IDs para selecionar conta.
 
 ## Limites de candles
 
-`start` e `end` exigem fuso, precisão de milissegundos e `start < end`.
-`limit` aceita de 1 a 500. Retornos usam OHLCV `Decimal`, datas UTC e ordenação
+`start` e `end` são opcionais (quando omitidos, o SDK calcula a janela alinhada ao último candle até `limit`); quando fornecidos, exigem fuso, precisão de milissegundos e `start < end`.
+`limit` aceita de 1 a 2000. Retornos usam OHLCV `Decimal`, datas UTC e ordenação
 crescente; dados inválidos são erro, sem descarte silencioso. Uma resposta vazia
 ou curta não prova completude do intervalo.
 
@@ -79,7 +76,7 @@ Ao interromper um loop, feche o gerador, por exemplo com `aclosing`:
 ```python
 from contextlib import aclosing
 
-async with aclosing(client.market.stream_candles("BTCUSDX", "M1")) as candles:
+async with aclosing(client.market.stream("BTCUSDX", "M1")) as candles:
     async for candle in candles:
         process_current_candle(candle)
         if should_stop():
@@ -90,24 +87,27 @@ async with aclosing(client.market.stream_candles("BTCUSDX", "M1")) as candles:
 
 | API | Retorno e comportamento |
 | --- | --- |
-| `await client.orders.place(request, *, timing=None)` | `Order`: aceite autoritativo TEST/OPTION/M1; não aguarda liquidação |
-| `await client.orders.history(*, symbols=..., ...)` | `tuple[Order, ...]`: recorte de histórico, possivelmente parcial |
-| `await client.orders.get(order_id, *, symbols=..., ...)` | `Order`: ID exato; pode usar estado já conhecido, sem regredir terminal |
-| `await client.orders.wait_result(order_id, *, symbols=..., ...)` | `Order`: estado terminal confirmado dentro dos limites |
-| `await client.orders.reconcile(*, broker_order_id=None, client_order_id=None, symbols=..., ...)` | `ReconciliationResult`: ao menos um ID exato obrigatório |
-| `client.orders.diagnostics` | Contadores e últimas latências, sem IDs privados; não são percentis |
+| `await client.orders.place(request, *, timing=None)` | `Order`: aceite autoritativo TEST/OPTION (M1/M5/M15); não aguarda liquidação |
+| `await client.orders.history(*, symbols=None, timeframes=None, ...)` | `tuple[Order, ...]`: recorte de histórico via `GET /orders`, possivelmente parcial |
+| `await client.orders.get(order_id, *, symbols=None, timeframes=None, ...)` | `Order`: ID exato; pode usar estado já conhecido, sem regredir terminal |
+| `await client.orders.wait(order_id, *, symbols=None, timeframes=None, ...)` | `Order`: estado terminal confirmado dentro dos limites |
+| `await client.orders.reconcile(*, broker_order_id=None, client_order_id=None, symbols=None, timeframes=None, ...)` | `ReconcileResult`: ao menos um ID exato obrigatório |
+| `await client.orders.report(*, date_from=None, date_to=None, ...)` | `ReportPage`: relatório paginado via `GET /report/operations` (sem `clientOrderId`) |
+| `await client.orders.filters()` | `Filters`: filtros disponíveis via `GET /report/operationFilters` |
+| `await client.orders.stats(*, ...)` | `Stats`: contagens, receita e assertividade via `GET /report/operationsStatistics` |
+| `await client.orders.revenue(*, ...)` | `tuple[RevenuePoint, ...]`: série diária via `GET /report/operationsRevenue` |
+| `await client.orders.composition(order_id, *, before=20, after=20)` | `tuple[CandleSlice, ...]`: candles em torno da ordem via `GET /orders/{id}/candlesComposition` |
+| `client.orders.metrics` | Contadores e últimas latências, sem IDs privados; não são percentis |
 
 `place` exige `request.price=None`: o SDK obtém a cotação nativa atual e recusa
 preços fornecidos pelo consumidor.
 
-`symbols` é obrigatório nas buscas que consultam histórico, apesar do default
-`None` nas assinaturas. Use tupla explícita, por exemplo `("BTCUSDX", "ETHUSDX")`.
-`timeframes=("M1",)`, `page_size=100`, `max_pages=10` e `timeout=10.0` são os
-defaults comuns. `history` também recebe `limit=100` e filtro `statuses`.
+Quando `symbols=None`, `history`/`reconcile` resolvem automaticamente os símbolos do inventário atual (e `get`/`wait_result` usam primeiro o símbolo/timeframe do cache/journal da ordem). Tupla vazia `symbols=()` continua sendo erro.
+`timeframes=None` usa `("M1", "M5", "M15")` por padrão; `page_size=100`, `max_pages=10` e `timeout=10.0` são os defaults comuns. `history` também recebe `limit=100` e filtro `statuses`.
 `wait_result` recebe `poll_interval=0.5` e `max_polls=10`, limitado a 100 polls.
 Uma espera M1 pode precisar de orçamento explícito maior que o default de dez segundos.
 
-`ReconciliationStatus.CONFIRMED` pode indicar PENDING/OPEN, sem liquidação.
+`ReconcileStatus.CONFIRMED` pode indicar PENDING/OPEN, sem liquidação.
 `INCONCLUSIVE` preserva a ambiguidade; `REJECTED` está reservado a evidência
 autoritativa ainda não homologada nesse caminho. Ausência não autoriza reenvio.
 Veja [execução](order-execution.md).
@@ -130,17 +130,17 @@ confirmação autoritativa. Timeout não permite repetir a publicação.
 
 | Grupo | Tipos principais |
 | --- | --- |
-| Autenticação e conta | `Credentials`, `Session`, `Account`, `AccountEnvironment`, `Balance` |
-| Mercado | `Asset`, `AssetMode`, `Candle`, `OperationSurface` e projeções `*Surface` |
-| Execução | `OrderRequest`, `Direction`, `OrderTiming`, `OrderCorrelation`, `Order`, `HistoricalOrder` |
-| Estado | `ReadinessSnapshot`, `ConnectionState`, `BrokerClockEstimate`, `ReconciliationResult`, `ReconciliationStatus` |
+| Autenticação e conta | `Credentials`, `Session`, `Account`, `Environment`, `Balance` |
+| Mercado | `Asset`, `AssetMode`, `Candle`, `Surface` e projeções `*Surface` |
+| Execução | `OrderRequest`, `Direction`, `Timing`, `Correlation`, `Order`, `HistoryOrder` |
+| Estado | `Readiness`, `ConnState`, `ClockSample`, `ReconcileResult`, `ReconcileStatus` |
 
-Os modelos preservam `Decimal`, datas com fuso e imutabilidade. `OrderTiming`
+Os modelos preservam `Decimal`, datas com fuso e imutabilidade. `Timing`
 exige identidade estável e alvo UTC alinhado a M1; construir o modelo não agenda
 uma publicação. IDs ocultos no `repr` podem aparecer em serialização explícita.
 
-Erros derivam de `EbinexError`. Os grupos principais são `AuthenticationError`,
-`TransportError`, `OrderError` e `StorageError`. `InterventionRequiredError`
+Erros derivam de `EbinexError`. Os grupos principais são `AuthError`,
+`TransportError`, `OrderError` e `StorageError`. `ChallengeError`
 sinaliza desafio. Erros de deadline, conflito, agenda e envio ambíguo têm tipos
 próprios. A [referência de diagnóstico](troubleshooting.md) explica como reagir
 sem perder a identidade ou inferir que uma ordem nunca foi enviada.

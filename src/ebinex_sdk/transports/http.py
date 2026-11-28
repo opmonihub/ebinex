@@ -10,8 +10,8 @@ from typing import Any, NoReturn, Protocol
 
 import httpx
 
-from ebinex_sdk.config import ClientConfig
-from ebinex_sdk.exceptions import AuthenticationError, InterventionRequiredError, TransportError
+from ebinex_sdk.config import Config
+from ebinex_sdk.exceptions import AuthError, ChallengeError, TransportError
 
 
 class RateLimitError(TransportError):
@@ -114,7 +114,7 @@ class HttpxTransport:
 
     def __init__(
         self,
-        config: ClientConfig,
+        config: Config,
         *,
         transport: httpx.AsyncBaseTransport | None = None,
         allowed_origins: tuple[str, ...] = (),
@@ -202,7 +202,7 @@ class HttpxTransport:
         headers: Mapping[str, str] | None,
     ) -> Any:
         url = self._resolve_url(path)
-        error: TransportError | AuthenticationError | None = None
+        error: TransportError | AuthError | None = None
         response: httpx.Response | None = None
         try:
             client = self._get_client()
@@ -232,11 +232,9 @@ class HttpxTransport:
             raise error
         assert response is not None
         if response.status_code >= 400 and _requires_intervention(response.content):
-            raise InterventionRequiredError(
-                "Authentication challenge requires explicit intervention."
-            )
+            raise ChallengeError("Authentication challenge requires explicit intervention.")
         if response.status_code in (401, 403):
-            raise AuthenticationError("HTTP authentication was refused.")
+            raise AuthError("HTTP authentication was refused.")
         if response.status_code == 429:
             raise RateLimitError("HTTP rate limit reached.")
         if not 200 <= response.status_code < 300:

@@ -2,8 +2,8 @@
 
 [Índice](README.md) · [Guia inicial](getting-started.md) · [Execução](order-execution.md)
 
-`ClientConfig`, `Credentials`, `AuthPersistenceConfig`, `OrderJournalConfig` e
-`ProtectedStorageConfig` são modelos Pydantic imutáveis, com campos extras
+`Config`, `Credentials`, `AuthConfig`, `JournalConfig` e
+`StorageConfig` são modelos Pydantic imutáveis, com campos extras
 recusados. Construí-los não faz I/O. O SDK não lê `.env` ou variáveis de ambiente
 para preencher a configuração.
 
@@ -12,13 +12,13 @@ para preencher a configuração.
 Passe `Credentials(email=..., password=SecretStr(...))` ao cliente ou à
 autenticação explícita. `code_2fa` e `captcha_code` são campos secretos opcionais;
 não implementam aquisição ou resolução automática de desafios.
-`InterventionRequiredError` sinaliza necessidade de intervenção.
+`ChallengeError` sinaliza necessidade de intervenção.
 
-`AccountEnvironment.TEST` é o ambiente padrão. A listagem e a superfície podem
+`Environment.TEST` é o ambiente padrão. A listagem e a superfície podem
 mostrar a existência de contas REAL; sua seleção e execução são recusadas pelo
 runtime. Aliases da superfície não substituem IDs de `accounts.list()`.
 
-`.env.example` documenta nomes ilustrativos. O exemplo `read_market.py` e o teste
+`.env.example` documenta nomes ilustrativos. O exemplo `market.py` e o teste
 de integração leem variáveis explícitas do processo após seus opt-ins; isso não
 altera o contrato da biblioteca. Não inclua credenciais em argumentos, código,
 relatórios ou commits.
@@ -67,20 +67,20 @@ estar preparadas conforme [armazenamento protegido](protected-storage.md).
 from pathlib import Path
 
 from ebinex_sdk import (
-    AuthPersistenceConfig,
-    ClientConfig,
-    OrderJournalConfig,
-    ProtectedStorageConfig,
+    AuthConfig,
+    Config,
+    JournalConfig,
+    StorageConfig,
 )
 
-storage = ProtectedStorageConfig(
+storage = StorageConfig(
     data_directory=Path("C:/PrivateData/ebinex"),
     key_file=Path("C:/SecureKeys/ebinex.storage-key"),
 )
-config = ClientConfig(
+config = Config(
     enable_test_orders=True,
-    auth_persistence=AuthPersistenceConfig(enabled=True, storage=storage),
-    order_journal=OrderJournalConfig(storage=storage),
+    auth_persistence=AuthConfig(enabled=True, storage=storage),
+    order_journal=JournalConfig(storage=storage),
 )
 ```
 
@@ -102,10 +102,10 @@ publicá-la no contexto. Expiração, revogação ou divergência retiram autent
 e prontidão, preservando tentativas. Chave incorreta, corrupção ou erro de
 armazenamento não provocam fallback para novo login.
 
-`auth.authenticate(credentials=None)` tenta restaurar primeiro. Credenciais
+`auth.ensure(credentials=None)` tenta restaurar primeiro. Credenciais
 explícitas permitem um login quando não há sessão utilizável; sem credenciais,
 falha. Não há renovação natural ou loop de login implementado.
-`auth.invalidate_local()` remove autenticação local/persistida, sem revogação
+`auth.clear()` remove autenticação local/persistida, sem revogação
 remota nem exclusão do journal. `auth.logout()` permanece não implementado.
 
 `disconnect()` libera recursos e preserva dados em disco. Para reabrir a sessão,

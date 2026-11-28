@@ -4,9 +4,9 @@ from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 
 from ebinex_sdk._context import ClientContext
-from ebinex_sdk.exceptions import AuthenticationError, TransportError
-from ebinex_sdk.models import Account, AccountEnvironment
-from ebinex_sdk.models.readiness import ConnectionState
+from ebinex_sdk.exceptions import AuthError, TransportError
+from ebinex_sdk.models import Account, Environment
+from ebinex_sdk.models.readiness import ConnState
 
 
 @dataclass(frozen=True)
@@ -46,15 +46,15 @@ def parse_accounts(data: object) -> tuple[AccountRow, ...]:
             if amount is None or not amount.is_finite():
                 raise TransportError("Invalid account balance.")
         rows.append(
-            AccountRow(Account(id=account_id, environment=AccountEnvironment(environment)), amount)
+            AccountRow(Account(id=account_id, environment=Environment(environment)), amount)
         )
     return tuple(rows)
 
 
 def invalidate_auth(context: ClientContext) -> None:
     context.generation += 1
-    if context.state != ConnectionState.CLOSED:
-        context.state = ConnectionState.AUTH_REQUIRED
+    if context.state != ConnState.CLOSED:
+        context.state = ConnState.AUTH_REQUIRED
     context.session = None
     context.principal_id = None
     context.account = None
@@ -68,14 +68,14 @@ def invalidate_auth(context: ClientContext) -> None:
 
 
 def authentication_headers(context: ClientContext) -> dict[str, str]:
-    if context.state == ConnectionState.CLOSED:
-        raise AuthenticationError("This client is closed; construct a new client.")
+    if context.state == ConnState.CLOSED:
+        raise AuthError("This client is closed; construct a new client.")
     session = context.session
     if session is None:
-        raise AuthenticationError("A validated session is required.")
+        raise AuthError("A validated session is required.")
     if session.expires_at is not None and session.expires_at <= context.clock.utcnow():
         invalidate_auth(context)
-        raise AuthenticationError("Session expired; explicit authentication is required.")
-    if context.config.environment != AccountEnvironment.TEST:
-        raise AuthenticationError("Only TEST queries are enabled in this implementation.")
+        raise AuthError("Session expired; explicit authentication is required.")
+    if context.config.environment != Environment.TEST:
+        raise AuthError("Only TEST queries are enabled in this implementation.")
     return {"Authorization": "Bearer " + session.access_token.get_secret_value()}

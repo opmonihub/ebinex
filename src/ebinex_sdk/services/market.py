@@ -12,20 +12,20 @@ from typing import Any
 from pydantic import ValidationError
 
 from ebinex_sdk._context import ClientContext
-from ebinex_sdk.config import ClientConfig
+from ebinex_sdk.config import Config
 from ebinex_sdk.exceptions import (
-    AuthenticationError,
+    AuthError,
     FeatureNotImplementedError,
+    MarketError,
     TransportError,
-    UnsupportedMarketError,
 )
-from ebinex_sdk.models import AccountEnvironment, Asset, AssetMode, Candle, MarketEvent
-from ebinex_sdk.models.readiness import ConnectionState
+from ebinex_sdk.models import Asset, AssetMode, Candle, Environment, MarketEvent
+from ebinex_sdk.models.readiness import ConnState
 from ebinex_sdk.models.surface import (
     AccountSurface,
     AssetSurface,
     ModeSurface,
-    OperationSurface,
+    Surface,
     TimeframeSurface,
 )
 from ebinex_sdk.services._accounts import invalidate_auth
@@ -36,7 +36,16 @@ _MODES = frozenset({"OPTION", "RETRACTION_DURATION", "RETRACTION_ENDTIME"})
 _TIMEFRAME = re.compile(r"[SMHDW][1-9][0-9]*\Z")
 _Scope = tuple[int, str, int]
 _EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
-_CANDLE_SECONDS = {"M1": 60, "M5": 300, "M15": 900}
+_TRADE_CANDLE_SECONDS = {"M1": 60, "M5": 300, "M15": 900}
+_CANDLE_SECONDS = {
+    "M1": 60,
+    "M5": 300,
+    "M15": 900,
+    "M30": 1800,
+    "H1": 3600,
+    "D1": 86400,
+}
+_MAX_CANDLE_LIMIT = 2000
 
 
 class CandleGapError(TransportError):
@@ -213,7 +222,7 @@ def _parse_inventory(document: Any) -> tuple[Asset, ...]:
 
 
 class MarketService(Service):
-    def __init__(self, config: ClientConfig, *, context: ClientContext | None = None) -> None:
+    def __init__(self, config: Config, *, context: ClientContext | None = None) -> None:
         super().__init__(config, context=context)
         self._cache: tuple[Asset, ...] | None = None
         self._cache_scope: _Scope | None = None
@@ -222,14 +231,14 @@ class MarketService(Service):
         self._refresh_task: asyncio.Task[None] | None = None
         self._refresh_stopped = False
 
-    async def operation_surface(self) -> OperationSurface:
+    async def surface(self) -> Surface:
         """Return account aliases and dynamic configuration in one scoped snapshot."""
         scope, _ = self._scope()
         accounts = await AccountService(self._config, context=self._context).list()
         assets = await self._inventory()
         if self._scope()[0] != scope:
             raise TransportError("Operation surface belongs to an obsolete context.")
-        counters: dict[AccountEnvironment, int] = {}
+        counters: dict[Environment, int] = {}
         projected_accounts: list[AccountSurface] = []
         for account in accounts:
             counters[account.environment] = counters.get(account.environment, 0) + 1
@@ -237,7 +246,7 @@ class MarketService(Service):
                 AccountSurface(
                     alias=f"account-{account.environment.value.lower()}-{counters[account.environment]}",
                     environment=account.environment,
-                    execution_selectable=account.environment == AccountEnvironment.TEST,
+                    execution_selectable=account.environment == Environment.TEST,
                     selected=account == self._context.account,
                 )
             )
@@ -255,11 +264,13 @@ class MarketService(Service):
                                 timeframe=frame,
                                 query_supported=active
                                 and name == "OPTION"
-                                and frame in _CANDLE_SECONDS,
+                                and frame in _TRADE_CANDLE_SECONDS,
                                 stream_supported=active
                                 and name == "OPTION"
-                                and frame in _CANDLE_SECONDS,
-                                execution_supported=active and name == "OPTION" and frame == "M1",
+                                and frame in _TRADE_CANDLE_SECONDS,
+                                execution_supported=active
+                                and name == "OPTION"
+                                and frame in _TRADE_CANDLE_SECONDS,
                             )
                             for frame in mode.timeframes
                         ),
@@ -273,7 +284,7 @@ class MarketService(Service):
                 )
             )
         now = self._context.clock.utcnow()
-        return OperationSurface(
+        return Surface(
             generation=scope[0],
             observed_at=now,
             expires_at=now
@@ -286,16 +297,16 @@ class MarketService(Service):
 
     def _scope(self) -> tuple[_Scope, dict[str, str]]:
         context = self._context
-        if context.state == ConnectionState.CLOSED:
+        if context.state == ConnState.CLOSED:
             raise TransportError("Market context is closed.")
         session = context.session
         if session is None or (
             session.expires_at is not None and session.expires_at <= context.clock.utcnow()
         ):
-            raise AuthenticationError("A valid session is required for market inventory.")
+            raise AuthError("A valid session is required for market inventory.")
         account = context.account
-        if account is None or account.environment != AccountEnvironment.TEST:
-            raise AuthenticationError("A confirmed TEST account is required for market inventory.")
+        if account is None or account.environment != Environment.TEST:
+            raise AuthError("A confirmed TEST account is required for market inventory.")
         return (context.generation, account.id, id(session)), {
             "Authorization": f"Bearer {session.access_token.get_secret_value()}",
             "accountId": account.id,
@@ -329,7 +340,7 @@ class MarketService(Service):
                     "/orders/availableSymbols",
                     headers=headers,
                 )
-            except AuthenticationError:
+            except AuthError:
                 if self._context.generation == scope[0] and id(self._context.session) == scope[2]:
                     self._cache = None
                     self._cache_scope = None
@@ -362,14 +373,14 @@ class MarketService(Service):
             await sleep(max(self._config.asset_cache_ttl / 2, 0.1))
             try:
                 await self._inventory(force=True)
-            except AuthenticationError:
+            except AuthError:
                 self._cache = None
                 self._cache_scope = None
                 return
             except TransportError:
                 self._cache = None
                 self._cache_scope = None
-                if self._context.state == ConnectionState.CLOSED:
+                if self._context.state == ConnState.CLOSED:
                     return
 
     async def _stop_refresh(self) -> None:
@@ -384,7 +395,7 @@ class MarketService(Service):
         self._cache = None
         self._cache_scope = None
 
-    async def list_assets(
+    async def assets(
         self,
         *,
         mode: str | None = "OPTION",
@@ -407,7 +418,7 @@ class MarketService(Service):
             and (timeframe is None or timeframe in asset.modes[mode].timeframes)
         )
 
-    async def get_asset(self, symbol: str) -> Asset:
+    async def asset(self, symbol: str) -> Asset:
         assets = await self._inventory()
         self._start_refresh()
         for asset in assets:
@@ -415,38 +426,56 @@ class MarketService(Service):
                 return asset
         raise TransportError("Asset symbol was not found in the current inventory.")
 
-    async def get_timeframes(self, symbol: str, *, mode: str = "OPTION") -> tuple[str, ...]:
+    async def timeframes(self, symbol: str, *, mode: str = "OPTION") -> tuple[str, ...]:
         if mode not in _MODES:
             raise TransportError("Unsupported asset operation mode.")
-        asset = await self.get_asset(symbol)
+        asset = await self.asset(symbol)
         configuration = asset.modes.get(mode)
         if (
             asset.market_status != "OPEN"
             or configuration is None
             or configuration.status != "ACTIVE"
         ):
-            raise UnsupportedMarketError("The requested asset mode is not active.")
+            raise MarketError("The requested asset mode is not active.")
         return configuration.timeframes
 
-    async def get_candles(
+    async def candles(
         self,
         symbol: str,
         timeframe: str,
         *,
-        start: datetime,
-        end: datetime,
+        start: datetime | None = None,
+        end: datetime | None = None,
         limit: int = 500,
         mode: str = "OPTION",
     ) -> tuple[Candle, ...]:
         if not isinstance(timeframe, str) or timeframe not in _CANDLE_SECONDS or mode != "OPTION":
-            raise UnsupportedMarketError("The requested candle mode/timeframe is not verified.")
+            raise MarketError("The requested candle mode/timeframe is not verified.")
         error: TransportError | None = None
         start_ms = end_ms = 0
         try:
             symbol = _text(symbol)
-            if type(limit) is not int or not 1 <= limit <= 500:
+            if type(limit) is not int or not 1 <= limit <= _MAX_CANDLE_LIMIT:
                 raise ValueError("Unsupported candle request")
-            start_ms, end_ms = _epoch_milliseconds(start), _epoch_milliseconds(end)
+            if end is None:
+                now = (
+                    self._context.realtime.broker_clock.now()
+                    if self._context.realtime.broker_clock.ready
+                    else self._context.clock.utcnow()
+                )
+                end_dt = now.astimezone(UTC).replace(microsecond=(now.microsecond // 1000) * 1000)
+            else:
+                end_dt = end
+            end_ms = _epoch_milliseconds(end_dt)
+            if start is None:
+                interval_ms = _CANDLE_SECONDS[timeframe] * 1000
+                end_bucket_ms = (end_ms // interval_ms) * interval_ms
+                if end_ms > end_bucket_ms and limit > 1:
+                    start_ms = end_bucket_ms - (limit - 1) * interval_ms
+                else:
+                    start_ms = end_bucket_ms - limit * interval_ms
+            else:
+                start_ms = _epoch_milliseconds(start)
             if start_ms >= end_ms:
                 raise ValueError("Invalid candle range")
         except (ValueError, TypeError, OverflowError, AttributeError):
@@ -454,8 +483,11 @@ class MarketService(Service):
         if error is not None:
             raise error
         scope, headers = self._scope()
-        if timeframe != "M1" and timeframe not in await self.get_timeframes(symbol, mode=mode):
-            raise UnsupportedMarketError("The requested timeframe is not active for this asset.")
+        if timeframe in {"M5", "M15"}:
+            if timeframe not in await self.timeframes(symbol, mode=mode):
+                raise MarketError("The requested timeframe is not active for this asset.")
+        elif timeframe in {"M30", "H1", "D1"}:
+            await self.asset(symbol)
         if self._scope()[0] != scope:
             raise TransportError("Market context changed during timeframe validation.")
         try:
@@ -471,7 +503,7 @@ class MarketService(Service):
                     "limit": str(limit),
                 },
             )
-        except AuthenticationError:
+        except AuthError:
             if self._context.generation == scope[0] and id(self._context.session) == scope[2]:
                 invalidate_auth(self._context)
                 await self._context.clear_persisted_auth()
@@ -497,19 +529,21 @@ class MarketService(Service):
             raise CandleGapError(candles, gaps)
         return candles
 
-    def stream_candles(
-        self, symbol: str, timeframe: str, *, mode: str = "OPTION"
-    ) -> AsyncIterator[Candle]:
-        if not isinstance(timeframe, str) or timeframe not in _CANDLE_SECONDS or mode != "OPTION":
-            raise UnsupportedMarketError("The requested candle mode/timeframe is not verified.")
+    def stream(self, symbol: str, timeframe: str, *, mode: str = "OPTION") -> AsyncIterator[Candle]:
+        if (
+            not isinstance(timeframe, str)
+            or timeframe not in _TRADE_CANDLE_SECONDS
+            or mode != "OPTION"
+        ):
+            raise MarketError("The requested candle mode/timeframe is not verified.")
         if not isinstance(symbol, str) or re.fullmatch(r"[A-Za-z0-9_-]+", symbol) is None:
             raise TransportError("Invalid candle stream parameters.")
         return self._stream_candles(symbol, timeframe)
 
     async def _stream_candles(self, symbol: str, timeframe: str) -> AsyncIterator[Candle]:
         scope, _ = self._scope()
-        if timeframe != "M1" and timeframe not in await self.get_timeframes(symbol):
-            raise UnsupportedMarketError("The requested timeframe is not active for this asset.")
+        if timeframe != "M1" and timeframe not in await self.timeframes(symbol):
+            raise MarketError("The requested timeframe is not active for this asset.")
         if self._scope()[0] != scope:
             raise TransportError("Market context changed during timeframe validation.")
         events = self._context.realtime.listen_market(f"/topic/graph:{symbol}:{timeframe}")
@@ -571,8 +605,8 @@ class MarketService(Service):
         finally:
             await events.aclose()
 
-    def stream_ticker(self, symbol: str) -> AsyncIterator[MarketEvent]:
-        raise FeatureNotImplementedError("market.stream_ticker")
+    def ticker(self, symbol: str) -> AsyncIterator[MarketEvent]:
+        raise FeatureNotImplementedError("market.ticker")
 
-    def stream_order_book(self, symbol: str) -> AsyncIterator[MarketEvent]:
-        raise FeatureNotImplementedError("market.stream_order_book")
+    def book(self, symbol: str) -> AsyncIterator[MarketEvent]:
+        raise FeatureNotImplementedError("market.book")

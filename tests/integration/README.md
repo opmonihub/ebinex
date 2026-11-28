@@ -1,6 +1,6 @@
 # Integração
 
-O teste [test_native_read_only.py](test_native_read_only.py) verifica login,
+O teste [test_live.py](test_live.py) verifica login,
 conta TEST, saldo e inventário por HTTP nativo. Não envia ordens. A suíte padrão
 o ignora e impede rede externa nos demais testes.
 

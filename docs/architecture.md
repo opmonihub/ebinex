@@ -44,7 +44,7 @@ limpeza. Clientes fechados exigem uma nova instância.
 
 ## Execução e persistência
 
-A execução é restrita a TEST/OPTION/M1. O coordenador fixa uma única próxima vela,
+A execução é restrita a TEST/OPTION (M1/M5/M15). O coordenador fixa uma única próxima vela,
 confere prontidão, conta, geração, elegibilidade, saldo, preço e deadline.
 Serializa preparo/publicação até o aceite autoritativo; liquidações continuam
 concorrentes. Deadlines são preservados na fila, sem deslocar sinais para outra vela.
@@ -61,5 +61,5 @@ adulteração ou permissões inseguras falham sem fallback. Detalhes operacionai
 estão em [armazenamento protegido](protected-storage.md).
 
 Dinheiro usa `Decimal`; datas públicas têm fuso. Estratégias, indicadores e
-escolha de sinais pertencem ao consumidor. O [catálogo](protocol/README.md) e
-as fixtures são dados de referência; não introduzem dependência de navegador no runtime.
+escolha de sinais pertencem ao consumidor. A [cobertura](protocol/coverage.md)
+resume os escopos validados; o runtime não depende de navegador.

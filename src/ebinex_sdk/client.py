@@ -4,11 +4,11 @@ from types import TracebackType
 from typing import Self
 
 from ebinex_sdk._context import ClientContext, Clock, OrderJournal, SessionStore
-from ebinex_sdk.config import ClientConfig, Credentials
-from ebinex_sdk.models.readiness import ReadinessSnapshot
+from ebinex_sdk.config import Config, Credentials
+from ebinex_sdk.models.readiness import Readiness
 from ebinex_sdk.services import AccountService, AuthService, MarketService, OrderService
 from ebinex_sdk.transports.http import HttpTransport
-from ebinex_sdk.transports.websocket import WebSocketTransport
+from ebinex_sdk.transports.ws import WebSocketTransport
 
 
 class EbinexClient:
@@ -17,7 +17,7 @@ class EbinexClient:
     def __init__(
         self,
         credentials: Credentials | None = None,
-        config: ClientConfig | None = None,
+        config: Config | None = None,
         *,
         http: HttpTransport | None = None,
         websocket: WebSocketTransport | None = None,
@@ -26,7 +26,7 @@ class EbinexClient:
         auth_store: SessionStore | None = None,
         journal: OrderJournal | None = None,
     ) -> None:
-        self.config = config if config is not None else ClientConfig()
+        self.config = config if config is not None else Config()
         self._credentials = credentials
         self._connect_lock = asyncio.Lock()
         self._context = ClientContext(
@@ -46,11 +46,11 @@ class EbinexClient:
         self.orders._execution.accounts = self.accounts
 
     @property
-    def is_connected(self) -> bool:
+    def connected(self) -> bool:
         return self._context.stomp_connected
 
     @property
-    def readiness(self) -> ReadinessSnapshot:
+    def readiness(self) -> Readiness:
         return self._context.readiness
 
     async def connect(self) -> None:
@@ -58,8 +58,8 @@ class EbinexClient:
             started = self._context.clock.monotonic()
             try:
                 if self._context._realtime is None:
-                    await self.auth.authenticate(self._credentials)
-                    await self.market.list_assets()
+                    await self.auth.ensure(self._credentials)
+                    await self.market.assets()
                 self.orders._execution.install()
                 await self._context.realtime.start()
                 if self.config.enable_test_orders and not self._context.reconciliation_ready:

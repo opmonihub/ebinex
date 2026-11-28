@@ -11,23 +11,24 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
-from ebinex_sdk._broker_clock import EntryDeadline
+from ebinex_sdk._clock import EntryDeadline
 from ebinex_sdk._realtime import ReceivedEvent
 from ebinex_sdk.exceptions import (
     OrderConflictError,
     OrderDeadlineError,
     OrderError,
-    OrderScheduleMismatchError,
-    OrderScheduleUnverifiedError,
-    OrderSubmissionUnknownError,
+    OrderUnknownError,
+    ScheduleMismatchError,
+    ScheduleUnverifiedError,
     StorageError,
     TransportError,
 )
-from ebinex_sdk.models import AccountEnvironment, Order, OrderCorrelation, OrderRequest, OrderTiming
-from ebinex_sdk.models.readiness import ConnectionState
+from ebinex_sdk.models import Correlation, Environment, Order, OrderRequest, Timing
+from ebinex_sdk.models.readiness import ConnState
 from ebinex_sdk.services._accounts import authentication_headers
 from ebinex_sdk.services._history import TERMINAL_STATUSES, merge_orders
-from ebinex_sdk.services._order_wire import (
+from ebinex_sdk.services._wire import (
+    OPTION_DURATION,
     build_option_payload,
     parse_default_asset,
     parse_order_event,
@@ -35,14 +36,14 @@ from ebinex_sdk.services._order_wire import (
 )
 from ebinex_sdk.services.accounts import AccountService
 from ebinex_sdk.services.market import MarketService
-from ebinex_sdk.storage import JournalEntry, ProtectedStore, StorageBinding
+from ebinex_sdk.storage import JournalEntry, StorageBinding, Store
 
 if TYPE_CHECKING:
     from ebinex_sdk.services.orders import OrderService
 
 
 @dataclass(frozen=True)
-class ExecutionDiagnostics:
+class Metrics:
     """Counters and elapsed milliseconds only; no account, order or signal identities."""
 
     dispatches: int = 0
@@ -68,7 +69,7 @@ class _Flight:
     task: asyncio.Task[Order]
 
 
-class OrderExecution:
+class Executor:
     def __init__(self, service: OrderService) -> None:
         self.service = service
         self.context = service._context
@@ -93,10 +94,12 @@ class OrderExecution:
         self._event_error = False
         self._binding: StorageBinding | None = None
         self._closer: asyncio.Task[None] | None = None
+        self._wire_asset: str | None = None
+        self._wire_asset_scope: tuple[int, str, int] | None = None
 
     @property
-    def diagnostics(self) -> ExecutionDiagnostics:
-        return ExecutionDiagnostics(**self._metrics)
+    def metrics(self) -> Metrics:
+        return Metrics(**self._metrics)
 
     def _metric(self, name: str, value: int = 1, *, total: bool = True) -> None:
         self._metrics[name] = self._metrics.get(name, 0) + value if total else value
@@ -110,7 +113,7 @@ class OrderExecution:
         supervisor.order_handler = self.offer
         supervisor._reconcile = self.recover
 
-    def _storage(self) -> tuple[ProtectedStore, StorageBinding]:
+    def _storage(self) -> tuple[Store, StorageBinding]:
         store, binding = self.context.journal_storage, self.context._auth_binding
         if store is None or binding is None:
             raise StorageError("Execution requires protected storage with a verified TEST binding.")
@@ -168,7 +171,7 @@ class OrderExecution:
             projected = order.model_copy(
                 update={
                     "intended_entry_at": entry.intended_entry_at,
-                    "correlation": OrderCorrelation(
+                    "correlation": Correlation(
                         signal_id=entry.signal_id,
                         client_order_id=entry.client_order_id,
                         generation=entry.generation,
@@ -259,9 +262,9 @@ class OrderExecution:
         config = self.service._config
         if (
             not config.enable_test_orders
-            or config.environment != AccountEnvironment.TEST
+            or config.environment != Environment.TEST
             or request.mode != "OPTION"
-            or request.timeframe != "M1"
+            or request.timeframe not in OPTION_DURATION
             or not isinstance(request.investment, Decimal)
             or not request.investment.is_finite()
             or request.investment <= 0
@@ -269,10 +272,11 @@ class OrderExecution:
             or request.price is not None
         ):
             raise OrderError(
-                "Only opted-in TEST OPTION/M1 integer investments with live prices are supported."
+                "Only opted-in TEST OPTION (M1/M5/M15) integer investments "
+                "with live prices are supported."
             )
 
-    async def place(self, request: OrderRequest, timing: OrderTiming | None) -> Order:
+    async def place(self, request: OrderRequest, timing: Timing | None) -> Order:
         self._check_request(request)
         if self._closed:
             raise OrderError("Execution client is closed.")
@@ -301,7 +305,9 @@ class OrderExecution:
         if len(self._flights) >= self.service._config.max_pending_signals:
             raise OrderError("The bounded signal queue is full.")
         try:
-            deadline = self.context.realtime.signal_clock.deadline(timing)
+            deadline = self.context.realtime.signal_clock.deadline(
+                timing, timeframe=request.timeframe
+            )
         except OrderError:
             self._metric("deadlines")
             if timing is not None:
@@ -359,7 +365,7 @@ class OrderExecution:
 
     async def _ready(self, deadline: EntryDeadline) -> None:
         while not self.context.readiness.orders_ready:
-            if self.context.state in {ConnectionState.AUTH_REQUIRED, ConnectionState.CLOSED}:
+            if self.context.state in {ConnState.AUTH_REQUIRED, ConnState.CLOSED}:
                 raise OrderError("Execution requires an authenticated live TEST session.")
             remaining = deadline.remaining(self.context.clock)
             if remaining <= 0:
@@ -404,6 +410,28 @@ class OrderExecution:
             raise StorageError("Execution requires a new client after journal failure.")
         if epoch != self._submission_epoch:
             raise OrderError("An earlier queued submission requires observation before proceeding.")
+
+    async def _default_wire_asset(self, scope: tuple[int, str, int], account_id: str) -> str:
+        if self._wire_asset is not None and self._wire_asset_scope == scope:
+            return self._wire_asset
+        parameters = await self.context.http.request(
+            "GET",
+            "/parameters",
+            headers={
+                **authentication_headers(self.context),
+                "accountId": account_id,
+            },
+        )
+        asset = parse_default_asset(parameters)
+        if (
+            self.context.generation == scope[0]
+            and self.context.account is not None
+            and self.context.account.id == scope[1]
+            and id(self.context.session) == scope[2]
+        ):
+            self._wire_asset = asset
+            self._wire_asset_scope = scope
+        return asset
 
     async def _execute_owned(
         self,
@@ -457,28 +485,22 @@ class OrderExecution:
             )
             if account is None or session is None or transport is None:
                 raise OrderError("Execution context is incomplete.")
-            asset = await self.market.get_asset(request.symbol)
+            asset = await self.market.asset(request.symbol)
             mode = asset.modes.get("OPTION")
             if (
                 asset.market_status != "OPEN"
                 or mode is None
                 or mode.status != "ACTIVE"
-                or "M1" not in mode.timeframes
+                or request.timeframe not in mode.timeframes
             ):
-                raise OrderError("Asset is not currently eligible for OPTION/M1.")
+                raise OrderError(f"Asset is not currently eligible for OPTION/{request.timeframe}.")
             balance = await self.accounts.balance()
             if balance.account_id != account.id or balance.amount < request.investment:
                 raise OrderError("Confirmed TEST balance is insufficient.")
-            parameters = await self.context.http.request(
-                "GET",
-                "/parameters",
-                headers={
-                    **authentication_headers(self.context),
-                    "accountId": account.id,
-                },
+            wire_asset = await self._default_wire_asset(
+                (generation, account.id, id(session)), account.id
             )
-            wire_asset = parse_default_asset(parameters)
-            quote = self.market.stream_candles(request.symbol, "M1")
+            quote = self.market.stream(request.symbol, request.timeframe)
             async with asyncio.timeout(
                 min(self.service._config.request_timeout, deadline.remaining(self.context.clock))
             ):
@@ -518,12 +540,18 @@ class OrderExecution:
                     or current_asset.market_status != "OPEN"
                     or current_mode is None
                     or current_mode.status != "ACTIVE"
-                    or "M1" not in current_mode.timeframes
+                    or request.timeframe not in current_mode.timeframes
                 ):
                     raise OrderError("Current asset configuration no longer permits execution.")
                 now = supervisor.broker_clock.now()
-                if candle.timestamp != now.replace(second=0, microsecond=0):
-                    raise OrderError("Execution price is not from the current broker minute.")
+                interval_minutes = OPTION_DURATION[request.timeframe] // 60
+                expected_candle = now.replace(
+                    minute=(now.minute // interval_minutes) * interval_minutes,
+                    second=0,
+                    microsecond=0,
+                )
+                if candle.timestamp != expected_candle:
+                    raise OrderError("Execution price is not from the current broker candle.")
 
             preflight()
             self._metric(
@@ -572,7 +600,7 @@ class OrderExecution:
                 self._submission_epoch += 1
             await self._finish_cancel(entry, dispatched)
             raise
-        except (OrderScheduleMismatchError, OrderScheduleUnverifiedError):
+        except (ScheduleMismatchError, ScheduleUnverifiedError):
             self._submission_epoch += 1
             raise
         except Exception as error:
@@ -591,7 +619,7 @@ class OrderExecution:
                 if known is not None:
                     return self._schedule(known, entry)
                 self._metric("unknown")
-                raise OrderSubmissionUnknownError(
+                raise OrderUnknownError(
                     "Order dispatch outcome is unknown; retry forbidden."
                 ) from None
             raise
@@ -638,7 +666,7 @@ class OrderExecution:
             return validate_option_schedule(
                 order, entry_at=entry.intended_entry_at, timeframe=entry.request.timeframe
             )
-        except (OrderScheduleMismatchError, OrderScheduleUnverifiedError):
+        except (ScheduleMismatchError, ScheduleUnverifiedError):
             self.context.reconciliation_ready = False
             raise
 
@@ -665,7 +693,7 @@ class OrderExecution:
         if final_order is not None:
             return self._schedule(final_order, entry)
         await self._finish_cancel(entry, True)
-        raise OrderSubmissionUnknownError("No authoritative acceptance was found; retry forbidden.")
+        raise OrderUnknownError("No authoritative acceptance was found; retry forbidden.")
 
     async def _existing(self, entry: JournalEntry) -> Order:
         if entry.state in {"INTENDED", "NOT_SENT"}:
@@ -674,9 +702,7 @@ class OrderExecution:
         if accepted is None:
             accepted = await self._history(entry)
         if accepted is None:
-            raise OrderSubmissionUnknownError(
-                "The existing attempt remains inconclusive; retry forbidden."
-            )
+            raise OrderUnknownError("The existing attempt remains inconclusive; retry forbidden.")
         return self._schedule(accepted, entry)
 
     async def recover(self) -> bool:

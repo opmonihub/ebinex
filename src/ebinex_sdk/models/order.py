@@ -8,7 +8,7 @@ from ebinex_sdk.models.base import SDKModel
 from ebinex_sdk.models.enums import Direction
 
 
-class OrderTiming(SDKModel):
+class Timing(SDKModel):
     signal_id: str = Field(min_length=1, repr=False)
     entry_at: AwareDatetime
     valid_until: AwareDatetime | None = None
@@ -25,7 +25,7 @@ class OrderTiming(SDKModel):
     def target_is_m1_aligned(cls, value: AwareDatetime) -> AwareDatetime:
         value = value.astimezone(UTC)
         if value.second or value.microsecond:
-            raise ValueError("Entry target must align with a UTC M1 boundary")
+            raise ValueError("Entry target must align with a UTC minute boundary")
         return value
 
     @field_validator("valid_until")
@@ -34,7 +34,7 @@ class OrderTiming(SDKModel):
         return value.astimezone(UTC) if value is not None else None
 
 
-class OrderCorrelation(SDKModel):
+class Correlation(SDKModel):
     signal_id: str = Field(min_length=1, repr=False)
     client_order_id: str = Field(min_length=1, repr=False)
     generation: int = Field(default=0, ge=0)
@@ -62,7 +62,7 @@ class Order(SDKModel):
     account_id: str = Field(repr=False)
     request: OrderRequest | None = None
     profit: Decimal | None = None
-    correlation: OrderCorrelation | None = Field(default=None, repr=False)
+    correlation: Correlation | None = Field(default=None, repr=False)
     client_order_id: str | None = Field(default=None, repr=False)
     intended_entry_at: AwareDatetime | None = None
     accepted_entry_at: AwareDatetime | None = None

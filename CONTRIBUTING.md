@@ -7,14 +7,12 @@ Leia [AGENTS.md](AGENTS.md), a [arquitetura](docs/architecture.md) e o
 
 ```powershell
 uv sync --locked
-uv run --locked python examples/inspect_scaffold.py
+uv run --locked python examples/offline.py
 uv run --locked pytest
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked mypy
 uv run --locked python -m build
-uv run --locked python -m tools.validate_protocol_catalog
-uv run --locked python -m tools.validate_protocol_catalog --check-schema
 ```
 
 O exemplo e a suíte padrão são offline. Integrações são ignoradas sem
@@ -29,7 +27,7 @@ com fuso. Use quatro espaços, linhas de até 100 caracteres, Ruff e MyPy estrit
 Teste validações, estados e falhas relevantes à mudança.
 
 I/O pertence aos transportes, enquadramento aos codecs e domínio aos serviços.
-O núcleo não depende de navegador. TEST/OPTION/M1 é o recorte de execução;
+O núcleo não depende de navegador. TEST/OPTION (M1/M5/M15) é o recorte de execução;
 funcionalidades sem contrato verificado falham explicitamente. Dados sintéticos
 nunca são apresentados como tráfego nativo.
 
@@ -41,8 +39,7 @@ Preserve fontes estruturadas usadas pelas fixtures. O histórico Git guarda
 investigações anteriores; não duplique relatórios e planos na documentação de uso.
 Confira links locais e inclusão dos documentos no sdist.
 
-Requisitos ficam em [openspec/specs/](openspec/specs/), e changes concluídas em
-[openspec/changes/archive/](openspec/changes/archive/). Valide artefatos alterados
+Requisitos ficam em [openspec/specs/](openspec/specs/). Valide artefatos alterados
 com o CLI OpenSpec antes de arquivar.
 
 Revise o diff antes de publicar. Não versione ambientes, caches, `dist/`, logs,

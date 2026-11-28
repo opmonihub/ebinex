@@ -6,14 +6,14 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Protocol
 
-from ebinex_sdk._realtime import RealtimeSupervisor
-from ebinex_sdk.config import ClientConfig
-from ebinex_sdk.exceptions import AuthenticationError, StorageError
-from ebinex_sdk.models import Account, AccountEnvironment, Session
-from ebinex_sdk.models.readiness import ConnectionState, ReadinessSnapshot
-from ebinex_sdk.storage import ProtectedStore, StorageBinding, StoredSession
+from ebinex_sdk._realtime import Realtime
+from ebinex_sdk.config import Config
+from ebinex_sdk.exceptions import AuthError, StorageError
+from ebinex_sdk.models import Account, Environment, Session
+from ebinex_sdk.models.readiness import ConnState, Readiness
+from ebinex_sdk.storage import StorageBinding, Store, StoredSession
 from ebinex_sdk.transports.http import HttpTransport
-from ebinex_sdk.transports.websocket import WebSocketTransport
+from ebinex_sdk.transports.ws import WebSocketTransport
 
 
 class Clock(Protocol):
@@ -53,7 +53,7 @@ class _ProtectedJournal:
 class ClientContext:
     def __init__(
         self,
-        config: ClientConfig,
+        config: Config,
         *,
         http: HttpTransport | None = None,
         websocket: WebSocketTransport | None = None,
@@ -77,7 +77,7 @@ class ClientContext:
         self.account_lock = asyncio.Lock()
         self.active_attempts: int = 0
         self.generation = 0
-        self.state = ConnectionState.DISCONNECTED
+        self.state = ConnState.DISCONNECTED
         self.stomp_connected = False
         self.heartbeat_ready = False
         self.clock_ready = False
@@ -85,21 +85,21 @@ class ClientContext:
         self.handshake_ready = False
         self.reconciliation_ready = False
         self.proof_available = False
-        self.auth_storage: ProtectedStore | None = None
-        self.journal_storage: ProtectedStore | None = None
-        self._owned_stores: list[ProtectedStore] = []
+        self.auth_storage: Store | None = None
+        self.journal_storage: Store | None = None
+        self._owned_stores: list[Store] = []
         self._storage_ready = False
         self._storage_lock = asyncio.Lock()
         self._protected_journal: _ProtectedJournal | None = None
         self._auth_binding: StorageBinding | None = None
         self._close_task: asyncio.Task[None] | None = None
-        self._realtime: RealtimeSupervisor | None = None
+        self._realtime: Realtime | None = None
 
     @property
-    def realtime(self) -> RealtimeSupervisor:
+    def realtime(self) -> Realtime:
         if self._realtime is None:
             injected = self.websocket
-            self._realtime = RealtimeSupervisor(
+            self._realtime = Realtime(
                 self,
                 transport_factory=(
                     self.websocket_factory
@@ -114,8 +114,8 @@ class ClientContext:
     async def prepare_stores(self) -> None:
         """Acquire configured storage lazily; identical configs share one owner."""
         async with self._storage_lock:
-            if self.state == ConnectionState.CLOSED:
-                raise AuthenticationError("This client is closed; construct a new client.")
+            if self.state == ConnState.CLOSED:
+                raise AuthError("This client is closed; construct a new client.")
             if self._storage_ready:
                 return
             auth_config = (
@@ -128,7 +128,7 @@ class ClientContext:
                 journal_config is not None and self.journal is not None
             ):
                 raise StorageError("Configured and injected storage roles conflict")
-            stores: list[tuple[object, ProtectedStore]] = []
+            stores: list[tuple[object, Store]] = []
             try:
                 for role, settings in (("auth", auth_config), ("journal", journal_config)):
                     if settings is None:
@@ -137,7 +137,7 @@ class ClientContext:
                         (store for existing, store in stores if existing == settings), None
                     )
                     if store is None:
-                        store = ProtectedStore(settings)
+                        store = Store(settings)
                         stores.append((settings, store))
                         self._owned_stores.append(store)
                         await store.open()
@@ -147,8 +147,8 @@ class ClientContext:
                         self.journal_storage = store
                         self._protected_journal = _ProtectedJournal()
                         self.journal = self._protected_journal
-                if self.readiness.state == ConnectionState.CLOSED:
-                    raise AuthenticationError("Client closed while acquiring protected storage.")
+                if self.readiness.state == ConnState.CLOSED:
+                    raise AuthError("Client closed while acquiring protected storage.")
                 self._storage_ready = True
             except BaseException:
                 await self._close_stores()
@@ -217,16 +217,16 @@ class ClientContext:
         return self._http
 
     @property
-    def readiness(self) -> ReadinessSnapshot:
+    def readiness(self) -> Readiness:
         authenticated = self.session is not None
         if self.session is not None and self.session.expires_at is not None:
             authenticated = self.session.expires_at > self.clock.utcnow()
-        return ReadinessSnapshot(
+        return Readiness(
             state=self.state,
             generation=self.generation,
             authenticated=authenticated,
             test_account_confirmed=(
-                self.account is not None and self.account.environment == AccountEnvironment.TEST
+                self.account is not None and self.account.environment == Environment.TEST
             ),
             stomp_connected=self.stomp_connected,
             heartbeat_ready=self.heartbeat_ready,
@@ -240,13 +240,13 @@ class ClientContext:
             proof_available=self.proof_available,
             authorization_ready=(
                 self.config.enable_test_orders
-                and self.config.environment == AccountEnvironment.TEST
+                and self.config.environment == Environment.TEST
                 and authenticated
                 and self.session is not None
                 and bool(self.session.access_token.get_secret_value().strip())
                 and self.account is not None
-                and self.account.environment == AccountEnvironment.TEST
-                and self.state != ConnectionState.CLOSED
+                and self.account.environment == Environment.TEST
+                and self.state != ConnState.CLOSED
             ),
         )
 
@@ -271,7 +271,7 @@ class ClientContext:
             await self._close_remaining_resources()
 
     async def _close_remaining_resources(self) -> None:
-        self.state = ConnectionState.CLOSED
+        self.state = ConnState.CLOSED
         self.generation += 1
         self.stomp_connected = False
         self.heartbeat_ready = False

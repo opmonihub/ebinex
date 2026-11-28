@@ -32,15 +32,15 @@ Consulte [configuração](configuration.md) e [arquitetura](architecture.md).
 
 | Erro ou condição | Interpretação e ação |
 | --- | --- |
-| `InterventionRequiredError` | Desafio de autenticação; aguarde intervenção pelo fluxo normal |
-| `AuthenticationError` | Verifique a sessão/conta; restauração precisa de validação no servidor |
-| `UnsupportedMarketError` | Consulte configuração atual e escopo suportado; descoberta não habilita execução |
+| `ChallengeError` | Desafio de autenticação; aguarde intervenção pelo fluxo normal |
+| `AuthError` | Verifique a sessão/conta; restauração precisa de validação no servidor |
+| `MarketError` | Consulte configuração atual e escopo suportado; descoberta não habilita execução |
 | `CandleGapError` | Use `candles` e `gaps` para decidir sobre a série; não preencha dados silenciosamente |
 | `OrderDeadlineError` | A janela fixa expirou; confira o estado persistido antes de concluir NOT_SENT |
 | `OrderConflictError` | Mesma identidade com intenção diferente; preserve a tentativa original |
-| `OrderSubmissionUnknownError` | Dispatch pode ter ocorrido; reconcilie pelos mesmos IDs, sem nova publicação |
-| `ReconciliationInconclusiveError` | Busca limitada não confirmou a identidade; `.result` preserva o diagnóstico |
-| `OrderScheduleMismatchError` / `OrderScheduleUnverifiedError` | A ordem existe em `.order`; acompanhe-a e confira agenda, sem substituí-la |
+| `OrderUnknownError` | Dispatch pode ter ocorrido; reconcilie pelos mesmos IDs, sem nova publicação |
+| `InconclusiveError` | Busca limitada não confirmou a identidade; `.result` preserva o diagnóstico |
+| `ScheduleMismatchError` / `ScheduleUnverifiedError` | A ordem existe em `.order`; acompanhe-a e confira agenda, sem substituí-la |
 | `StorageBusyError` | Outro processo possui o store; encerre o proprietário normalmente, sem apagar o lock |
 | `StorageError` | Interrompa novos envios; preserve journal e investigue `reason`, código e domínio seguros |
 | `FeatureNotImplementedError` | Método fora do recorte implementado; confira a matriz de cobertura |
@@ -62,13 +62,12 @@ O procedimento está em [backup e recuperação](protected-storage.md#backup-e-r
    transforma retroativamente uma execução com erros em execução limpa.
 
 Chamadas que o SDK comprovou como NOT_SENT permanecem distintas de UNKNOWN.
-A [carga M1](m1-load-test.md) usa esse fato para decidir continuidade; uma
-exceção genérica de ordem não basta para estabelecer ausência de publicação.
+Uma exceção genérica de ordem não basta para estabelecer ausência de publicação.
 
 ## Logs e relatórios
 
 Registre etapa, horário UTC, duração monotônica, categoria fixa e requisitos de
-prontidão. `orders.diagnostics` fornece contagens e últimas amostras; percentis
+prontidão. `orders.metrics` fornece contagens e últimas amostras; percentis
 exigem medições por tentativa. Para storage, permita somente categorias fixas e
 códigos numéricos de `native_code`/`native_code_domain`.
 
@@ -77,9 +76,8 @@ IDs e segredos podem aparecer em serialização explícita mesmo quando ocultos 
 `repr`. Em erros Pydantic, use `errors(include_input=False)` para diagnóstico
 estruturado; `errors()` e `json()` padrão podem conservar entradas recebidas.
 
-O executor de carga mantém JSONL incremental e checkpoints atômicos. Logs locais
-são ignorados pelo Git. Registros históricos removidos da documentação de uso
-podem ser recuperados no histórico Git.
+Logs locais são ignorados pelo Git. Registros históricos removidos da
+documentação de uso podem ser recuperados no histórico Git.
 
 ## Problemas conhecidos
 

@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 
-from ebinex_sdk import Account, AccountEnvironment, AuthenticationError, ClientConfig, Session
+from ebinex_sdk import Account, AuthError, Config, Environment, Session
 from ebinex_sdk._context import ClientContext
-from ebinex_sdk.models import ConnectionState
+from ebinex_sdk.models import ConnState
 from ebinex_sdk.protocols import stomp
 
 
@@ -109,9 +109,9 @@ class FakeTransport:
 
 
 def context(**options: Any) -> ClientContext:
-    ctx = ClientContext(ClientConfig(**options), clock=FakeClock())
+    ctx = ClientContext(Config(**options), clock=FakeClock())
     ctx.session = Session(access_token="synthetic-token")
-    ctx.account = Account(id="synthetic-account", environment=AccountEnvironment.TEST)
+    ctx.account = Account(id="synthetic-account", environment=Environment.TEST)
     return ctx
 
 
@@ -124,16 +124,16 @@ async def spin_until(condition: Any) -> None:
 
 
 async def test_start_synchronizes_queries_with_one_reader_but_no_order_authorization() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(), FakeTransport()
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     await supervisor.start()
     assert ctx.stomp_connected
     assert ctx.handshake_ready
     assert ctx.subscriptions_ready
     assert ctx.clock_ready
-    assert ctx.state == ConnectionState.READY
+    assert ctx.state == ConnState.READY
     assert not ctx.readiness.orders_ready
     assert transport.max_readers == 1
     sends = [frame for frame in transport.frames if frame.command == "SEND"]
@@ -149,10 +149,10 @@ async def test_start_synchronizes_queries_with_one_reader_but_no_order_authoriza
 
 async def test_missing_handshake_times_out_and_cleans_tasks_and_socket() -> None:
     from ebinex_sdk import TransportError
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(connection_timeout=0.02), FakeTransport(ready=False)
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     with pytest.raises(TransportError):
         await supervisor.start()
     assert transport.closed
@@ -162,10 +162,10 @@ async def test_missing_handshake_times_out_and_cleans_tasks_and_socket() -> None
 
 
 async def test_dispatch_is_scoped_to_current_subscription_and_generation() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(), FakeTransport()
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     await supervisor.start()
     transport.message(
         "/user/topic/TEST",
@@ -182,10 +182,10 @@ async def test_dispatch_is_scoped_to_current_subscription_and_generation() -> No
 
 
 async def test_order_event_overflow_removes_readiness_and_requires_reconciliation() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(event_queue_size=1), FakeTransport()
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     await supervisor.start()
     ctx.reconciliation_ready = True
     for event in ("first", "second"):
@@ -198,7 +198,7 @@ async def test_order_event_overflow_removes_readiness_and_requires_reconciliatio
 
 
 async def test_disconnect_recovers_with_new_generation_and_restores_subscriptions() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx = context()
     transports = [FakeTransport(), FakeTransport()]
@@ -212,7 +212,7 @@ async def test_disconnect_recovers_with_new_generation_and_restores_subscription
     async def reconcile() -> bool:
         return True
 
-    supervisor = RealtimeSupervisor(
+    supervisor = Realtime(
         ctx,
         transport_factory=lambda: next(supplied),
         sleep=sleep,
@@ -222,7 +222,7 @@ async def test_disconnect_recovers_with_new_generation_and_restores_subscription
     await supervisor.start()
     generation = ctx.generation
     transports[0].incoming.put_nowait(OSError("synthetic-private"))
-    await spin_until(lambda: ctx.generation > generation and ctx.state == ConnectionState.READY)
+    await spin_until(lambda: ctx.generation > generation and ctx.state == ConnState.READY)
     assert delays and delays[0] > 0
     assert transports[0].closed
     assert set(transports[1].subscriptions) == set(transports[0].subscriptions)
@@ -231,7 +231,7 @@ async def test_disconnect_recovers_with_new_generation_and_restores_subscription
 
 
 async def test_cancelled_transport_reader_recovers_without_cancelling_supervisor() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx = context()
     transports = [FakeTransport(), FakeTransport()]
@@ -240,14 +240,14 @@ async def test_cancelled_transport_reader_recovers_without_cancelling_supervisor
     async def backoff(delay: float) -> None:
         await asyncio.sleep(0)
 
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: next(supplied), sleep=backoff)
+    supervisor = Realtime(ctx, transport_factory=lambda: next(supplied), sleep=backoff)
     try:
         await supervisor.start()
         generation = ctx.generation
         # Concrete transport.close cancels its recv child, which cancels the
         # reader worker without any cancellation of the supervisor owner.
         transports[0].incoming.put_nowait(asyncio.CancelledError())
-        await spin_until(lambda: ctx.generation > generation and ctx.state == ConnectionState.READY)
+        await spin_until(lambda: ctx.generation > generation and ctx.state == ConnState.READY)
         assert supervisor.running
         assert transports[0].closed
     finally:
@@ -255,7 +255,7 @@ async def test_cancelled_transport_reader_recovers_without_cancelling_supervisor
 
 
 async def test_cancelled_transport_open_recovers_without_cancelling_supervisor() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     class CancelledOpen(FakeTransport):
         async def connect(self, token: object) -> None:
@@ -267,7 +267,7 @@ async def test_cancelled_transport_open_recovers_without_cancelling_supervisor()
     async def backoff(delay: float) -> None:
         await asyncio.sleep(0)
 
-    supervisor = RealtimeSupervisor(
+    supervisor = Realtime(
         context(connection_timeout=0.05), transport_factory=lambda: next(supplied), sleep=backoff
     )
     try:
@@ -280,34 +280,34 @@ async def test_cancelled_transport_open_recovers_without_cancelling_supervisor()
 
 
 async def test_authentication_failure_stops_retries_and_preserves_intervention_state() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx = context()
     calls = 0
 
     class Refused(FakeTransport):
         async def connect(self, token: object) -> None:
-            raise AuthenticationError("synthetic-private")
+            raise AuthError("synthetic-private")
 
     def factory() -> FakeTransport:
         nonlocal calls
         calls += 1
         return Refused()
 
-    supervisor = RealtimeSupervisor(ctx, transport_factory=factory)
-    with pytest.raises(AuthenticationError):
+    supervisor = Realtime(ctx, transport_factory=factory)
+    with pytest.raises(AuthError):
         await supervisor.start()
     assert calls == 1
-    assert ctx.state == ConnectionState.AUTH_REQUIRED
+    assert ctx.state == ConnState.AUTH_REQUIRED
     assert not supervisor.running
     await supervisor.stop()
 
 
 async def test_cancelled_start_and_stop_during_backoff_leave_no_reconnect() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(), FakeTransport(ready=False)
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     pending = asyncio.create_task(supervisor.start())
     await spin_until(lambda: bool(transport.frames))
     pending.cancel()
@@ -318,10 +318,10 @@ async def test_cancelled_start_and_stop_during_backoff_leave_no_reconnect() -> N
 
 
 async def test_destination_listeners_receive_independent_bounded_copies() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(), FakeTransport()
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     await supervisor.start()
     first, second = supervisor.listen("/user/topic/TEST"), supervisor.listen("/user/topic/TEST")
     first_read, second_read = asyncio.create_task(anext(first)), asyncio.create_task(anext(second))
@@ -337,10 +337,10 @@ async def test_destination_listeners_receive_independent_bounded_copies() -> Non
 
 
 async def test_stop_releases_pending_event_consumers() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(), FakeTransport()
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     await supervisor.start()
     reader = asyncio.create_task(supervisor.receive_event())
     await asyncio.sleep(0)
@@ -351,7 +351,7 @@ async def test_stop_releases_pending_event_consumers() -> None:
 
 
 async def test_stop_during_backoff_cancels_wait_without_extra_connection() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(), FakeTransport()
     entered = asyncio.Event()
@@ -366,7 +366,7 @@ async def test_stop_during_backoff_cancels_wait_without_extra_connection() -> No
         entered.set()
         await asyncio.Event().wait()
 
-    supervisor = RealtimeSupervisor(ctx, transport_factory=factory, sleep=sleep)
+    supervisor = Realtime(ctx, transport_factory=factory, sleep=sleep)
     await supervisor.start()
     transport.incoming.put_nowait(OSError("synthetic"))
     await entered.wait()
@@ -377,7 +377,7 @@ async def test_stop_during_backoff_cancels_wait_without_extra_connection() -> No
 
 
 async def test_negotiated_silence_removes_readiness_and_starts_recovery() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(), FakeTransport()
     entered = asyncio.Event()
@@ -386,19 +386,19 @@ async def test_negotiated_silence_removes_readiness_and_starts_recovery() -> Non
         entered.set()
         await asyncio.Event().wait()
 
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport, sleep=sleep)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport, sleep=sleep)
     await supervisor.start()
     ctx.clock.advance(8)
     await asyncio.wait_for(entered.wait(), 2)
     assert not ctx.stomp_connected
     assert not ctx.heartbeat_ready
-    assert ctx.state == ConnectionState.RECOVERING
+    assert ctx.state == ConnState.RECOVERING
     await supervisor.stop()
 
 
 async def test_correlations_are_removed_after_missing_receipt_timeout() -> None:
     from ebinex_sdk import TransportError
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx = context(connection_timeout=0.03, request_timeout=0.01)
 
@@ -408,7 +408,7 @@ async def test_correlations_are_removed_after_missing_receipt_timeout() -> None:
                 await super().send(message)
 
     transport = NoReceipt()
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     with pytest.raises(TransportError):
         await supervisor.start()
     assert not supervisor._receipts
@@ -416,7 +416,7 @@ async def test_correlations_are_removed_after_missing_receipt_timeout() -> None:
 
 
 async def test_silent_clock_probe_does_not_delay_heartbeat_failure() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(clock_sample_ttl=2), FakeTransport()
     recovering = asyncio.Event()
@@ -425,7 +425,7 @@ async def test_silent_clock_probe_does_not_delay_heartbeat_failure() -> None:
         recovering.set()
         await asyncio.Event().wait()
 
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport, sleep=backoff)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport, sleep=backoff)
     await supervisor.start()
     transport.answer_ready = False
     ctx.clock.advance(1.1)
@@ -438,7 +438,7 @@ async def test_silent_clock_probe_does_not_delay_heartbeat_failure() -> None:
 
 async def test_unknown_resume_nonce_cannot_complete_sync() -> None:
     from ebinex_sdk import TransportError
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     class WrongNonce(FakeTransport):
         def message(self, destination: str, body: dict[str, Any], **headers: str) -> None:
@@ -447,9 +447,7 @@ async def test_unknown_resume_nonce_cannot_complete_sync() -> None:
             super().message(destination, body, **headers)
 
     transport = WrongNonce()
-    supervisor = RealtimeSupervisor(
-        context(connection_timeout=0.02), transport_factory=lambda: transport
-    )
+    supervisor = Realtime(context(connection_timeout=0.02), transport_factory=lambda: transport)
     with pytest.raises(TransportError):
         await supervisor.start()
     assert transport.closed
@@ -457,10 +455,10 @@ async def test_unknown_resume_nonce_cannot_complete_sync() -> None:
 
 async def test_overflow_is_explicit_to_consumers() -> None:
     from ebinex_sdk import TransportError
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(event_queue_size=1), FakeTransport()
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     await supervisor.start()
     for value in ("first", "lost"):
         transport.message("/user/topic/TEST", {"event": value})
@@ -471,7 +469,7 @@ async def test_overflow_is_explicit_to_consumers() -> None:
 
 
 async def test_continuous_network_failures_have_positive_capped_backoff() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx = context(retry_initial_delay=0.1, retry_max_delay=0.2)
     delays: list[float] = []
@@ -488,7 +486,7 @@ async def test_continuous_network_failures_have_positive_capped_backoff() -> Non
             await asyncio.Event().wait()
         await asyncio.sleep(0)
 
-    supervisor = RealtimeSupervisor(ctx, transport_factory=Refused, sleep=sleep, jitter=lambda: 0)
+    supervisor = Realtime(ctx, transport_factory=Refused, sleep=sleep, jitter=lambda: 0)
     starting = asyncio.create_task(supervisor.start())
     await blocked.wait()
     assert delays == [0.1, 0.2, 0.2, 0.2]
@@ -498,7 +496,7 @@ async def test_continuous_network_failures_have_positive_capped_backoff() -> Non
 
 
 async def test_heartbeat_is_sent_only_after_negotiated_idle_interval() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(), FakeTransport()
     heartbeat = asyncio.Event()
@@ -512,7 +510,7 @@ async def test_heartbeat_is_sent_only_after_negotiated_idle_interval() -> None:
         await original_send(message)
 
     transport.send = record
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     await supervisor.start()
     assert not heartbeat.is_set()
     ctx.clock.advance(5)
@@ -523,7 +521,7 @@ async def test_heartbeat_is_sent_only_after_negotiated_idle_interval() -> None:
 
 
 async def test_old_subscription_identity_is_ignored_after_reconnect() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx = context()
     transports = [FakeTransport(), FakeTransport()]
@@ -532,12 +530,12 @@ async def test_old_subscription_identity_is_ignored_after_reconnect() -> None:
     async def sleep(delay: float) -> None:
         await asyncio.sleep(0)
 
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: next(supply), sleep=sleep)
+    supervisor = Realtime(ctx, transport_factory=lambda: next(supply), sleep=sleep)
     await supervisor.start()
     old_identity = transports[0].subscriptions["/user/topic/TEST"]
     generation = ctx.generation
     transports[0].incoming.put_nowait(OSError())
-    await spin_until(lambda: ctx.generation > generation and ctx.state == ConnectionState.READY)
+    await spin_until(lambda: ctx.generation > generation and ctx.state == ConnState.READY)
     transports[1].emit(
         stomp.StompFrame(
             "MESSAGE",
@@ -554,7 +552,7 @@ async def test_old_subscription_identity_is_ignored_after_reconnect() -> None:
 
 
 async def test_authoritative_gap_reconciliation_flushes_stale_buffer_before_ready() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(event_queue_size=1), FakeTransport()
     resolved = asyncio.Event()
@@ -567,7 +565,7 @@ async def test_authoritative_gap_reconciliation_flushes_stale_buffer_before_read
             await resolved.wait()
         return True
 
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport, reconcile=reconcile)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport, reconcile=reconcile)
     await supervisor.start()
     transport.message("/user/topic/TEST", {"event": "old"})
     transport.message("/user/topic/TEST", {"event": "lost"})
@@ -583,7 +581,7 @@ async def test_authoritative_gap_reconciliation_flushes_stale_buffer_before_read
 
 
 async def test_repeated_start_waits_for_recovery_instead_of_returning_old_success() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx = context()
     first, second = FakeTransport(), FakeTransport(ready=False)
@@ -592,7 +590,7 @@ async def test_repeated_start_waits_for_recovery_instead_of_returning_old_succes
     async def sleep(delay: float) -> None:
         await asyncio.sleep(0)
 
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: next(supplied), sleep=sleep)
+    supervisor = Realtime(ctx, transport_factory=lambda: next(supplied), sleep=sleep)
     await supervisor.start()
     first.incoming.put_nowait(OSError())
     await spin_until(lambda: bool(second.frames))
@@ -615,21 +613,21 @@ async def test_repeated_start_waits_for_recovery_instead_of_returning_old_succes
         },
     )
     await asyncio.wait_for(resumed, 1)
-    assert ctx.state == ConnectionState.READY
+    assert ctx.state == ConnState.READY
     await supervisor.stop()
 
 
 async def test_start_after_auth_expiration_cannot_return_prior_success() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(), FakeTransport()
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     await supervisor.start()
     ctx.session = Session(
         access_token="synthetic-token",
         expires_at=ctx.clock.utcnow() - timedelta(seconds=1),
     )
-    with pytest.raises(AuthenticationError):
+    with pytest.raises(AuthError):
         await supervisor.start()
     assert not ctx.stomp_connected
     assert not ctx.handshake_ready
@@ -638,7 +636,7 @@ async def test_start_after_auth_expiration_cannot_return_prior_success() -> None
 
 
 async def test_stop_waits_for_cleanup_despite_repeated_cancellation() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     entered, release = asyncio.Event(), asyncio.Event()
 
@@ -649,7 +647,7 @@ async def test_stop_waits_for_cleanup_despite_repeated_cancellation() -> None:
             await super().close()
 
     ctx, transport = context(), SlowClose()
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     await supervisor.start()
     stopping = asyncio.create_task(supervisor.stop())
     await entered.wait()
@@ -668,21 +666,21 @@ async def test_stop_waits_for_cleanup_despite_repeated_cancellation() -> None:
 
 async def test_supervisor_cannot_start_a_context_closed_before_it_was_created() -> None:
     from ebinex_sdk import TransportError
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     ctx, transport = context(), FakeTransport()
-    ctx.state = ConnectionState.CLOSED
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    ctx.state = ConnState.CLOSED
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     with pytest.raises(TransportError):
         await supervisor.start()
     assert not supervisor.running
     assert not transport.frames
-    assert ctx.state == ConnectionState.CLOSED
+    assert ctx.state == ConnState.CLOSED
     await supervisor.stop()
 
 
 async def test_context_close_does_not_close_supervisor_owned_socket_twice() -> None:
-    from ebinex_sdk._realtime import RealtimeSupervisor
+    from ebinex_sdk._realtime import Realtime
 
     class SingleClose(FakeTransport):
         close_count = 0
@@ -694,7 +692,7 @@ async def test_context_close_does_not_close_supervisor_owned_socket_twice() -> N
             await super().close()
 
     ctx, transport = context(), SingleClose()
-    supervisor = RealtimeSupervisor(ctx, transport_factory=lambda: transport)
+    supervisor = Realtime(ctx, transport_factory=lambda: transport)
     ctx._realtime = supervisor
     await supervisor.start()
     await ctx.close()

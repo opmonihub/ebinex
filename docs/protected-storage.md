@@ -97,11 +97,11 @@ Exemplo com caminhos fictícios; a chave já deve ter sido provisionada:
 ```python
 from pathlib import Path
 
-from ebinex_sdk.config import ProtectedStorageConfig
-from ebinex_sdk.storage import ProtectedStore
+from ebinex_sdk.config import StorageConfig
+from ebinex_sdk.storage import Store
 
-store = ProtectedStore(
-    ProtectedStorageConfig(
+store = Store(
+    StorageConfig(
         data_directory=Path("/var/lib/ebinex-sdk/private-data"),
         key_file=Path("/run/secrets/ebinex-sdk/aes256.key"),
     )

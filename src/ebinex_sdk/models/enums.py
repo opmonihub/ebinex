@@ -1,7 +1,7 @@
 from enum import StrEnum
 
 
-class AccountEnvironment(StrEnum):
+class Environment(StrEnum):
     TEST = "TEST"
     REAL = "REAL"
 

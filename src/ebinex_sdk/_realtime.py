@@ -18,16 +18,16 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from ebinex_sdk._broker_clock import BrokerClock, BrokerClockUnavailableError
-from ebinex_sdk.exceptions import AuthenticationError, TransportError
-from ebinex_sdk.models import AccountEnvironment, ConnectionState
+from ebinex_sdk._clock import BrokerClock, ClockError
+from ebinex_sdk.exceptions import AuthError, TransportError
+from ebinex_sdk.models import ConnState, Environment
 from ebinex_sdk.protocols.sockjs import SockJSDecoder, encode_messages
 from ebinex_sdk.protocols.stomp import StompDecoder, StompFrame, encode_frame
-from ebinex_sdk.transports.websocket import CheckedWebSocketTransport, WebsocketsTransport
+from ebinex_sdk.transports.ws import CheckedWebSocketTransport, WsTransport
 
 if TYPE_CHECKING:
     from ebinex_sdk._context import ClientContext
-    from ebinex_sdk.transports.websocket import WebSocketTransport
+    from ebinex_sdk.transports.ws import WebSocketTransport
 
 _ORDER_READY = "/user/topic/order-ready"
 _RESUME_READY = "/user/topic/resume-ready"
@@ -58,7 +58,7 @@ class ReceivedEvent:
     generation: int
 
 
-class RealtimeSupervisor:
+class Realtime:
     def __init__(
         self,
         context: ClientContext,
@@ -110,28 +110,28 @@ class RealtimeSupervisor:
         self._market_failed: set[asyncio.Queue[ReceivedEvent | TransportError]] = set()
 
     def _default_transport(self) -> WebSocketTransport:
-        return WebsocketsTransport(self.context.config, self.context.http)
+        return WsTransport(self.context.config, self.context.http)
 
     @property
     def running(self) -> bool:
         return self._runner is not None and not self._runner.done()
 
     async def start(self) -> None:
-        if self._closed or self.context.state == ConnectionState.CLOSED:
+        if self._closed or self.context.state == ConnState.CLOSED:
             raise TransportError("Realtime supervisor is closed.")
         if not self.context.readiness.authenticated:
             self._clear_ready()
-            self.context.state = ConnectionState.AUTH_REQUIRED
+            self.context.state = ConnState.AUTH_REQUIRED
             if self._runner is not None:
                 self._runner.cancel()
                 await asyncio.gather(self._runner, return_exceptions=True)
-            raise AuthenticationError("Realtime authentication is required.")
+            raise AuthError("Realtime authentication is required.")
         if self._runner is None:
             self._initial = asyncio.get_running_loop().create_future()
             self._runner = asyncio.create_task(self._run())
         elif self._runner.done():
-            if self.context.state == ConnectionState.AUTH_REQUIRED:
-                raise AuthenticationError("Realtime authentication is required.")
+            if self.context.state == ConnState.AUTH_REQUIRED:
+                raise AuthError("Realtime authentication is required.")
             raise TransportError("Realtime supervisor is no longer running.")
         elif self._initial is not None and self._initial.done() and not self._queries_ready():
             self._initial = asyncio.get_running_loop().create_future()
@@ -161,7 +161,7 @@ class RealtimeSupervisor:
     def _queries_ready(self) -> bool:
         ctx = self.context
         return (
-            ctx.state == ConnectionState.READY
+            ctx.state == ConnState.READY
             and ctx.readiness.authenticated
             and ctx.stomp_connected
             and ctx.handshake_ready
@@ -178,13 +178,11 @@ class RealtimeSupervisor:
         while not self._closed:
             try:
                 await self._connection()
-            except AuthenticationError:
+            except AuthError:
                 self._clear_ready()
-                self.context.state = ConnectionState.AUTH_REQUIRED
+                self.context.state = ConnState.AUTH_REQUIRED
                 if self._initial is not None and not self._initial.done():
-                    self._initial.set_exception(
-                        AuthenticationError("Realtime authentication is required.")
-                    )
+                    self._initial.set_exception(AuthError("Realtime authentication is required."))
                 return
             except (Exception, asyncio.CancelledError) as error:
                 owner = asyncio.current_task()
@@ -195,7 +193,7 @@ class RealtimeSupervisor:
                 self._clear_ready()
                 if self._closed:
                     return
-                self.context.state = ConnectionState.RECOVERING
+                self.context.state = ConnState.RECOVERING
                 failures = 1 if self._synchronized else failures + 1
             finally:
                 await self._cleanup_connection()
@@ -219,13 +217,13 @@ class RealtimeSupervisor:
             ctx.session is None
             or not ctx.readiness.authenticated
             or ctx.account is None
-            or ctx.account.environment != AccountEnvironment.TEST
+            or ctx.account.environment != Environment.TEST
         ):
-            raise AuthenticationError("An authenticated TEST account is required for realtime.")
+            raise AuthError("An authenticated TEST account is required for realtime.")
         self._clear_ready()
         ctx.generation += 1
         generation = self._connection_generation = ctx.generation
-        ctx.state = ConnectionState.CONNECTING
+        ctx.state = ConnState.CONNECTING
         self._transport = self._factory()
         ctx.websocket = self._transport
         self._opened = asyncio.get_running_loop().create_future()
@@ -280,7 +278,7 @@ class RealtimeSupervisor:
             )
             self.context.stomp_connected = True
             self.context.heartbeat_ready = self._incoming > 0
-            self.context.state = ConnectionState.SYNCING
+            self.context.state = ConnState.SYNCING
             account = self.context.account
             assert account is not None
             destinations = (
@@ -301,7 +299,7 @@ class RealtimeSupervisor:
             if self._reconcile is not None:
                 self.context.reconciliation_ready = await self._reconcile()
             self._check_generation(generation)
-            self.context.state = ConnectionState.READY
+            self.context.state = ConnState.READY
             self._synchronized = True
             self._notify_query_ready()
 
@@ -541,7 +539,7 @@ class RealtimeSupervisor:
                     wall_received_at=wall,
                 )
                 self._notify_query_ready()
-            except (ValueError, OverflowError, BrokerClockUnavailableError):
+            except (ValueError, OverflowError, ClockError):
                 self.context.clock_ready = False
                 self.broker_clock.invalidate()
                 raise TransportError("Invalid broker time sample.") from None
@@ -637,7 +635,7 @@ class RealtimeSupervisor:
         except asyncio.QueueFull:
             self.event_gap = True
             self.context.reconciliation_ready = False
-            self.context.state = ConnectionState.SYNCING
+            self.context.state = ConnState.SYNCING
             if self._reconcile is not None and (self._gap_task is None or self._gap_task.done()):
                 self._gap_task = asyncio.create_task(self._recover_gap(generation))
 
@@ -650,7 +648,7 @@ class RealtimeSupervisor:
             if result:
                 self._drain_events()
                 self.event_gap = False
-                self.context.state = ConnectionState.READY
+                self.context.state = ConnState.READY
                 self._notify_query_ready()
         except Exception:
             self.context.reconciliation_ready = False
@@ -671,7 +669,7 @@ class RealtimeSupervisor:
             self._check_generation(generation)
             current = self.context.clock.monotonic()
             if not self.context.readiness.authenticated:
-                raise AuthenticationError("Realtime authentication expired.")
+                raise AuthError("Realtime authentication expired.")
             if self._incoming and current - self._last_received > self._incoming * 1.5:
                 raise TransportError("Realtime heartbeat lease expired.")
             self.context.heartbeat_ready = self._incoming > 0
@@ -779,7 +777,7 @@ class RealtimeSupervisor:
     async def _stop(self) -> None:
         self._closed = True
         self._clear_ready()
-        self.context.state = ConnectionState.CLOSED
+        self.context.state = ConnState.CLOSED
         if self._runner is not None:
             self._runner.cancel()
             await asyncio.gather(self._runner, return_exceptions=True)
