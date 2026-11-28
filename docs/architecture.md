@@ -17,7 +17,7 @@ O núcleo não depende de navegador, interface gráfica ou servidor HTTP.
 | `storage/` | AES-GCM, permissões, lock exclusivo e persistência durável |
 | `_context.py` | Sessão, conta, geração, dependências e recursos compartilhados |
 | `_realtime.py` | Leitor único, inscrições, heartbeat, relógio e recuperação |
-| `_broker_clock.py` | Amostras do servidor, incerteza e deadline monotônico |
+| `_clock.py` | Amostras do servidor, incerteza e deadline monotônico |
 | `tools/` | Validação offline e diagnósticos manuais, fora do wheel |
 
 ## Ciclo de vida
@@ -30,7 +30,7 @@ exclusivo com uma instância `websocket` injetada.
 
 O supervisor mantém um leitor por conexão, receipts das inscrições, heartbeat
 negociado e probes de prontidão. Reconexões usam backoff limitado e jitter;
-eventos de gerações anteriores são isolados. `is_connected` indica STOMP;
+eventos de gerações anteriores são isolados. `connected` indica STOMP;
 `readiness` discrimina requisitos. Uma sessão de leitura READY pode manter
 `orders_ready=False` por ausência de opt-in ou journal.
 

@@ -1,3 +1,4 @@
+from ebinex_sdk._clock import ClockError
 from ebinex_sdk._version import __version__
 from ebinex_sdk.client import EbinexClient
 from ebinex_sdk.config import (
@@ -58,6 +59,8 @@ from ebinex_sdk.models import (
     TimeframeSurface,
     Timing,
 )
+from ebinex_sdk.services._execution import Metrics
+from ebinex_sdk.services.market import CandleGapError
 
 __all__ = [
     "Account",
@@ -71,6 +74,8 @@ __all__ = [
     "Balance",
     "ClockSample",
     "Candle",
+    "CandleGapError",
+    "ClockError",
     "Config",
     "ConnState",
     "Credentials",
@@ -113,5 +118,6 @@ __all__ = [
     "StorageError",
     "TransportError",
     "MarketError",
+    "Metrics",
     "__version__",
 ]

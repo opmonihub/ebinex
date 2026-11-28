@@ -65,7 +65,7 @@ if __name__ == "__main__":
 ```
 
 `orders_ready=False` é esperado neste exemplo: o opt-in de ordens e o journal
-não foram configurados. `is_connected` informa STOMP estabelecido; `readiness`
+não foram configurados. `connected` informa STOMP estabelecido; `readiness`
 discrimina os requisitos da sessão. Também é possível usar
 `async with EbinexClient(...) as client` para conectar e encerrar pelo contexto.
 Depois de `disconnect()`, crie outra instância para uma nova sessão.

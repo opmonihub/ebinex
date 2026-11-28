@@ -51,9 +51,9 @@ são privados. `accounts.profile()` continua sem implementação homologada.
 | `await client.market.candles(symbol, timeframe, *, start=None, end=None, limit=500, mode="OPTION")` | `tuple[Candle, ...]`: OHLCV `Decimal`, datas UTC e lacunas explícitas |
 | `client.market.stream(symbol, timeframe, *, mode="OPTION")` | `AsyncIterator[Candle]`: atualizações; consumir com `async for` e fechar ao interromper |
 
-Candles aceitam OPTION M1/M5/M15/M30/H1/D1 (H4 retorna HTTP 500 no servidor e permanece recusado). M5/M15 exigem configuração OPEN/ACTIVE para o ativo; M30/H1/D1 exigem ativo presente no inventário. Streams aceitam apenas M1/M5/M15. `CandleGapError`, importado de `ebinex_sdk.services.market`, expõe dados reais e intervalos ausentes. `stream_ticker()` e `stream_order_book()` levantam `FeatureNotImplementedError`.
-Configurações e elegibilidade são dinâmicas. `get_asset` usa símbolo exato;
-`get_timeframes` recusa modalidade ausente/inativa com `MarketError`.
+Candles aceitam OPTION M1/M5/M15/M30/H1/D1 (H4 retorna HTTP 500 no servidor e permanece recusado). M5/M15 exigem configuração OPEN/ACTIVE para o ativo; M30/H1/D1 exigem ativo presente no inventário. Streams aceitam apenas M1/M5/M15. `CandleGapError` (importável de `ebinex_sdk` ou `ebinex_sdk.services.market`) expõe dados reais e intervalos ausentes. `market.ticker()` e `market.book()` levantam `FeatureNotImplementedError`.
+Configurações e elegibilidade são dinâmicas. `asset` usa símbolo exato;
+`timeframes` recusa modalidade ausente/inativa com `MarketError`.
 Um ativo OPEN sem modalidade ACTIVE não é elegível. Aliases da superfície valem
 somente naquele snapshot e não são IDs para selecionar conta.
 
@@ -102,9 +102,9 @@ async with aclosing(client.market.stream("BTCUSDX", "M1")) as candles:
 `place` exige `request.price=None`: o SDK obtém a cotação nativa atual e recusa
 preços fornecidos pelo consumidor.
 
-Quando `symbols=None`, `history`/`reconcile` resolvem automaticamente os símbolos do inventário atual (e `get`/`wait_result` usam primeiro o símbolo/timeframe do cache/journal da ordem). Tupla vazia `symbols=()` continua sendo erro.
+Quando `symbols=None`, `history`/`reconcile` resolvem automaticamente os símbolos do inventário atual (e `get`/`wait` usam primeiro o símbolo/timeframe do cache/journal da ordem). Tupla vazia `symbols=()` continua sendo erro.
 `timeframes=None` usa `("M1", "M5", "M15")` por padrão; `page_size=100`, `max_pages=10` e `timeout=10.0` são os defaults comuns. `history` também recebe `limit=100` e filtro `statuses`.
-`wait_result` recebe `poll_interval=0.5` e `max_polls=10`, limitado a 100 polls.
+`wait` recebe `poll_interval=0.5` e `max_polls=10`, limitado a 100 polls.
 Uma espera M1 pode precisar de orçamento explícito maior que o default de dez segundos.
 
 `ReconcileStatus.CONFIRMED` pode indicar PENDING/OPEN, sem liquidação.
@@ -134,9 +134,10 @@ confirmação autoritativa. Timeout não permite repetir a publicação.
 | Mercado | `Asset`, `AssetMode`, `Candle`, `Surface` e projeções `*Surface` |
 | Execução | `OrderRequest`, `Direction`, `Timing`, `Correlation`, `Order`, `HistoryOrder` |
 | Estado | `Readiness`, `ConnState`, `ClockSample`, `ReconcileResult`, `ReconcileStatus` |
+| Relatórios | `ReportPage`, `ReportRow`, `Filters`, `FilterOption`, `Stats`, `RevenuePoint`, `CandleSlice` |
 
 Os modelos preservam `Decimal`, datas com fuso e imutabilidade. `Timing`
-exige identidade estável e alvo UTC alinhado a M1; construir o modelo não agenda
+exige identidade estável e alvo UTC alinhado ao limite de minuto; construir o modelo não agenda
 uma publicação. IDs ocultos no `repr` podem aparecer em serialização explícita.
 
 Erros derivam de `EbinexError`. Os grupos principais são `AuthError`,

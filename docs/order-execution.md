@@ -36,7 +36,7 @@ timing = Timing(
 A data fictícia acima ilustra o formato; alvos além da próxima vela são
 rejeitados. Sem `timing`, o SDK fixa uma próxima vela e gera identidade uma vez.
 Investimento deve ser inteiro positivo; CALL/PUT tornam-se BULL/BEAR. Ativo,
-configuração OPTION/M1, saldo e preço atual são verificados antes do envio.
+configuração OPTION (M1/M5/M15), saldo e preço atual são verificados antes do envio.
 `request.price` deve permanecer `None`: o SDK obtém a cotação nativa atual e
 recusa preços fornecidos pelo consumidor.
 O rótulo USD do saldo não representa o campo de execução `asset=USDT`.
@@ -62,7 +62,7 @@ gera `OrderConflictError`. Uma identidade ambígua nunca autoriza retry, mesmo
 após restart. O SDK não promete execução exactly-once no servidor.
 
 `place` retorna aceitação autoritativa, normalmente PENDING. RECEIPT STOMP
-isolado não basta. `get`, `wait_result` e `reconcile` acompanham IDs exatos,
+isolado não basta. `get`, `wait` e `reconcile` acompanham IDs exatos,
 preservando OPEN e estados terminais sem regressão. Busca sem resultado
 permanece inconclusiva. Não há inferência de WIN/LOSE pelo preço.
 

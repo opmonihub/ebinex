@@ -4,7 +4,7 @@
 
 ## Conexão e prontidão
 
-`is_connected=True` confirma STOMP estabelecido. Para entender um bloqueio,
+`connected=True` confirma STOMP estabelecido. Para entender um bloqueio,
 consulte `client.readiness`: estado, geração e requisitos são um snapshot
 imutável, sem identidade privada. READY de consultas e autorização de ordens
 são requisitos distintos.
