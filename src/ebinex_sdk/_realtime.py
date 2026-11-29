@@ -297,11 +297,53 @@ class Realtime:
                 raise TransportError("Broker clock is not sufficiently fresh or precise.")
             self.context.handshake_ready = True
             if self._reconcile is not None:
-                self.context.reconciliation_ready = await self._reconcile()
-            self._check_generation(generation)
+                self.context.reconciliation_ready = await self._reconcile_with_keepalive(generation)
+                await self._ensure_fresh_clock(generation)
+            else:
+                self._check_generation(generation)
             self.context.state = ConnState.READY
             self._synchronized = True
             self._notify_query_ready()
+
+    async def _heartbeat_keepalive(self, generation: int) -> None:
+        interval = min(self._outgoing / 2, 1.0)
+        while not self._closed:
+            await asyncio.sleep(interval)
+            self._check_generation(generation)
+            current = self.context.clock.monotonic()
+            if self._outgoing and current - self._last_sent >= self._outgoing:
+                assert self._transport is not None
+                await self._transport.send(encode_messages(("\n",)))
+                self._last_sent = self.context.clock.monotonic()
+
+    async def _reconcile_with_keepalive(self, generation: int) -> bool:
+        assert self._reconcile is not None
+        keepalive = (
+            asyncio.create_task(self._heartbeat_keepalive(generation))
+            if self._outgoing > 0
+            else None
+        )
+        try:
+            return await self._reconcile()
+        finally:
+            if keepalive is not None:
+                keepalive.cancel()
+                await asyncio.gather(keepalive, return_exceptions=True)
+
+    async def _ensure_fresh_clock(self, generation: int) -> None:
+        sample = self.broker_clock.snapshot()
+        aging = (
+            not self.broker_clock.ready
+            or sample is None
+            or self.context.clock.monotonic() - sample.monotonic_at
+            >= self.context.config.clock_sample_ttl / 2
+        )
+        if aging:
+            await self._clock_probe()
+        self._check_generation(generation)
+        self.context.clock_ready = self.broker_clock.ready
+        if not self.context.clock_ready:
+            raise TransportError("Broker clock is not sufficiently fresh or precise.")
 
     def _check_generation(self, generation: int) -> None:
         if self._closed or generation != self.context.generation:
@@ -646,6 +688,7 @@ class Realtime:
             self._check_generation(generation)
             self.context.reconciliation_ready = result
             if result:
+                await self._ensure_fresh_clock(generation)
                 self._drain_events()
                 self.event_gap = False
                 self.context.state = ConnState.READY

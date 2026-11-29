@@ -710,3 +710,98 @@ def test_heartbeat_directional_negotiation_and_invalid_values() -> None:
     for value in ("-1,5", "NaN,1", "5", "1,2,3", "1.2,3"):
         with pytest.raises(TransportError):
             negotiate_heartbeat("5000,5000", value)
+
+
+async def test_slow_reconcile_refreshes_expired_clock_and_resolves_initial() -> None:
+    from ebinex_sdk._realtime import Realtime
+
+    ctx = context(clock_sample_ttl=10.0, connection_timeout=5.0)
+    clock = ctx.clock
+    assert isinstance(clock, FakeClock)
+
+    class DynamicClockTransport(FakeTransport):
+        async def send(self, message: str) -> None:
+            for value in json.loads(message):
+                for frame in stomp.decode_frames(value):
+                    self.frames.append(frame)
+                    if (
+                        frame.command == "SEND"
+                        and frame.headers["destination"] == "/user/topic/order-ready"
+                    ):
+                        payload = json.loads(frame.body)
+                        self.message(
+                            "/user/topic/order-ready",
+                            {
+                                "event": "order_channel_ready",
+                                "serverTime": int(clock.utcnow().timestamp() * 1000),
+                                **({"nonce": payload["nonce"]} if "nonce" in payload else {}),
+                            },
+                        )
+                        continue
+            # Handle CONNECT / SUBSCRIBE / resume-ready via parent without duplicating order-ready
+            filtered = [
+                value
+                for value in json.loads(message)
+                if not any(
+                    f.command == "SEND" and f.headers["destination"] == "/user/topic/order-ready"
+                    for f in stomp.decode_frames(value)
+                )
+            ]
+            if filtered:
+                await super().send(json.dumps(filtered))
+
+    transport = DynamicClockTransport()
+
+    async def slow_reconcile() -> bool:
+        clock.advance(15.0)
+        return True
+
+    supervisor = Realtime(ctx, transport_factory=lambda: transport, reconcile=slow_reconcile)
+    try:
+        await supervisor.start()
+        assert ctx.state == ConnState.READY
+        assert ctx.clock_ready is True
+        assert supervisor.broker_clock.ready is True
+        assert ctx.reconciliation_ready is True
+        order_ready_sends = [
+            f
+            for f in transport.frames
+            if f.command == "SEND" and f.headers["destination"] == "/user/topic/order-ready"
+        ]
+        assert len(order_ready_sends) >= 2
+    finally:
+        await supervisor.stop()
+
+
+async def test_slow_reconcile_sends_stomp_heartbeats_while_running() -> None:
+    from ebinex_sdk._realtime import Realtime
+
+    ctx = context(clock_sample_ttl=10.0, connection_timeout=5.0)
+    clock = ctx.clock
+    assert isinstance(clock, FakeClock)
+
+    class HeartbeatRecordingTransport(FakeTransport):
+        def __init__(self) -> None:
+            super().__init__(heartbeat="50,50")
+            self.raw_sent: list[str] = []
+
+        async def send(self, message: str) -> None:
+            self.raw_sent.append(message)
+            if message == '["\\n"]':
+                return
+            await super().send(message)
+
+    transport = HeartbeatRecordingTransport()
+
+    async def slow_reconcile() -> bool:
+        clock.advance(6.0)
+        await asyncio.sleep(1.1)
+        return True
+
+    supervisor = Realtime(ctx, transport_factory=lambda: transport, reconcile=slow_reconcile)
+    try:
+        await supervisor.start()
+        assert ctx.state == ConnState.READY
+        assert any(msg == '["\\n"]' for msg in transport.raw_sent)
+    finally:
+        await supervisor.stop()

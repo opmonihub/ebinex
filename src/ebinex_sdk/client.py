@@ -68,7 +68,7 @@ class EbinexClient:
                     await supervisor._resume_probe()
                     await supervisor._clock_probe()
                     reconciled = await self.orders._execution.recover()
-                    supervisor._check_generation(generation)
+                    await supervisor._ensure_fresh_clock(generation)
                     self._context.reconciliation_ready = reconciled
                 elapsed = round((self._context.clock.monotonic() - started) * 1000)
                 self.orders._execution._metric("startup_ms", elapsed, total=False)

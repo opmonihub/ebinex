@@ -714,7 +714,7 @@ class Executor:
         self._event_error = False
         for entry in entries:
             self._remember(entry)
-            if entry.state in {"DISPATCHING", "UNKNOWN", "ACCEPTED", "TERMINAL"}:
+            if entry.state in {"DISPATCHING", "UNKNOWN", "ACCEPTED"}:
                 try:
                     accepted = await self._history(entry)
                 except (TransportError, OrderError):

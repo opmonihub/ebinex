@@ -751,3 +751,97 @@ async def test_journal_refuses_snapshot_with_private_raw_extension(tmp_path: Pat
         assert broker.orders_sent == 1
     finally:
         await client.disconnect()
+
+
+async def test_recover_skips_history_queries_for_terminal_journal_entries(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from ebinex_sdk.services._execution import Executor
+    from ebinex_sdk.storage import JournalEntry, StorageBinding, Store
+
+    first, _, _ = await connected(tmp_path)
+    try:
+        storage_cfg = first.config.order_journal.storage
+        assert storage_cfg is not None
+    finally:
+        await first.disconnect()
+
+    binding = StorageBinding(identity="synthetic-user", account_id="synthetic-account")
+    store = Store(storage_cfg)
+    await store.open()
+    try:
+        base_entry_at = timing().entry_at
+        for idx in range(120):
+            signal_id = f"term-{idx}"
+            client_order_id = f"cid-term-{idx}"
+            req = request()
+            intent = Executor._intent(req, base_entry_at.isoformat())
+            snapshot = (
+                Order(
+                    id=f"broker-term-{idx}",
+                    account_id="synthetic-account",
+                    status="WIN",
+                    client_order_id=client_order_id,
+                    request=req,
+                    intended_entry_at=base_entry_at,
+                    accepted_entry_at=base_entry_at,
+                    accepted_duration=60,
+                    profit=Decimal("0.8"),
+                )
+                if idx < 115
+                else None
+            )
+            await store.write_journal(
+                binding,
+                JournalEntry(
+                    signal_id=signal_id,
+                    client_order_id=client_order_id,
+                    intent_hash=intent,
+                    state="TERMINAL",
+                    request=req,
+                    intended_entry_at=base_entry_at,
+                    generation=1,
+                    broker_order_id=f"broker-term-{idx}",
+                    accepted_entry_at=base_entry_at if snapshot is not None else None,
+                    accepted_duration=60 if snapshot is not None else None,
+                    order_snapshot=snapshot,
+                ),
+            )
+        accepted_req = request()
+        await store.write_journal(
+            binding,
+            JournalEntry(
+                signal_id="open-1",
+                client_order_id="cid-open-1",
+                intent_hash=Executor._intent(accepted_req, base_entry_at.isoformat()),
+                state="ACCEPTED",
+                request=accepted_req,
+                intended_entry_at=base_entry_at,
+                generation=1,
+                broker_order_id="broker-open-1",
+                accepted_entry_at=base_entry_at,
+                accepted_duration=60,
+            ),
+        )
+    finally:
+        await store.close()
+
+    history_calls: list[tuple[str, str]] = []
+    original_history = Executor._history
+
+    async def spy_history(self: Executor, entry: JournalEntry) -> Order | None:
+        history_calls.append((entry.signal_id, entry.state))
+        return await original_history(self, entry)
+
+    monkeypatch.setattr(Executor, "_history", spy_history)
+
+    client, _, _ = await connected(tmp_path)
+    try:
+        assert client.readiness.orders_ready
+        assert history_calls == [("open-1", "ACCEPTED")]
+        assert len(client.orders._execution._records) == 121
+        cached = client.orders._execution.cached("broker-term-0")
+        assert cached is not None and cached.status == "WIN"
+    finally:
+        await client.disconnect()
